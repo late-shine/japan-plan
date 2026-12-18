@@ -1,0 +1,2741 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japan Dream — Complete Plan | Shahriya & Ashraful</title>
+<meta name="description" content="Japan Dream — Complete Study & Life Plan for Shahriya and Ashraful. Maizuru KOSEN, Kyoto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@300;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ══════════════════════════════════════════════════════════
+     ASTRA — cinematic astronomy theme
+     Content untouched · design layer only
+     ══════════════════════════════════════════════════════════ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root, html[data-theme="dark"] {
+    color-scheme: dark;
+    /* surfaces */
+    --void:    #04050b;
+    --void2:   #080a17;
+    --glass:   rgba(14, 17, 36, 0.62);
+    --glass2:  rgba(22, 26, 52, 0.55);
+    --line:    rgba(160, 175, 255, 0.12);
+    --line2:   rgba(160, 175, 255, 0.22);
+    /* text */
+    --text:    #d9dcf2;
+    --text2:   #a3a8c9;
+    --ink:     #f3f1ff;   /* strong text (used inline in content) */
+    --ink2:    #a9b6ff;   /* soft starlight blue (used inline) */
+    --muted:   #7f84a8;
+    /* signals */
+    --accent:  #ff7a5c;   /* red giant */
+    --gold:    #f6c56b;   /* solar */
+    --green:   #6ee7b7;   /* aurora */
+    --warn:    #f6c56b;
+    --green-bg: rgba(110, 231, 183, 0.07);
+    --warn-bg:  rgba(246, 197, 107, 0.07);
+    --red-bg:   rgba(255, 122, 92, 0.08);
+    --blue-bg:  rgba(169, 182, 255, 0.07);
+    --card:     var(--glass);
+    --border:   var(--line);
+    --paper:    var(--void);
+    --glow:     0 0 0 1px var(--line), 0 30px 80px -40px rgba(80, 100, 255, 0.35);
+    --star-rgb: 225, 230, 255;
+    --star-accent-rgb: 255, 170, 140;
+    --nebula-a: rgba(70, 60, 180, 0.28);
+    --nebula-b: rgba(190, 80, 90, 0.14);
+    --nebula-c: rgba(40, 120, 170, 0.16);
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+    --void:    #eeeae0;
+    --void2:   #e6e1d4;
+    --glass:   rgba(250, 247, 240, 0.78);
+    --glass2:  rgba(243, 239, 229, 0.8);
+    --line:    rgba(30, 30, 70, 0.12);
+    --line2:   rgba(30, 30, 70, 0.22);
+    --text:    #25243f;
+    --text2:   #4d4c6b;
+    --ink:     #141338;
+    --ink2:    #3b3a8f;
+    --muted:   #6f6d85;
+    --accent:  #b5341d;
+    --gold:    #9a5f00;
+    --green:   #16694a;
+    --warn:    #8a4b0a;
+    --green-bg: rgba(22, 105, 74, 0.07);
+    --warn-bg:  rgba(154, 95, 0, 0.08);
+    --red-bg:   rgba(181, 52, 29, 0.07);
+    --blue-bg:  rgba(59, 58, 143, 0.06);
+    --glow:     0 0 0 1px var(--line), 0 30px 60px -40px rgba(30, 30, 90, 0.25);
+    --star-rgb: 30, 32, 80;
+    --star-accent-rgb: 181, 52, 29;
+    --nebula-a: rgba(80, 80, 170, 0.10);
+    --nebula-b: rgba(181, 52, 29, 0.06);
+    --nebula-c: rgba(40, 110, 150, 0.07);
+  }
+
+  html { scroll-behavior: smooth; background: var(--void); }
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    background: var(--void);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background .6s ease, color .6s ease;
+  }
+  ::selection { background: rgba(169, 182, 255, 0.3); color: var(--ink); }
+  strong { color: var(--ink); font-weight: 600; }
+  em { color: var(--ink2); }
+  a { color: var(--ink2); }
+
+  /* ── Cosmos layers ── */
+  .nebula {
+    position: fixed; inset: -10%; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(40% 35% at 78% 22%, var(--nebula-a), transparent 70%),
+      radial-gradient(30% 30% at 15% 80%, var(--nebula-b), transparent 70%),
+      radial-gradient(45% 40% at 55% 95%, var(--nebula-c), transparent 70%),
+      radial-gradient(120% 90% at 50% 0%, var(--void2), var(--void) 70%);
+    transform: translate3d(var(--nx, 0), var(--ny, 0), 0);
+    transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+  }
+  #cosmos { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
+  .grain {
+    position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .vignette {
+    position: fixed; inset: 0; z-index: 2; pointer-events: none;
+    background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%);
+  }
+  html[data-theme="light"] .vignette { background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgba(60,50,30,.12) 100%); }
+  .cursor-halo {
+    position: fixed; left: 0; top: 0; width: 420px; height: 420px; margin: -210px 0 0 -210px;
+    border-radius: 50%; z-index: 2; pointer-events: none;
+    background: radial-gradient(circle, rgba(169,182,255,.035), transparent 65%);
+    transform: translate3d(-999px, -999px, 0); transition: opacity .4s; mix-blend-mode: screen;
+  }
+  html[data-theme="light"] .cursor-halo { mix-blend-mode: multiply; background: radial-gradient(circle, rgba(59,58,143,.06), transparent 65%); }
+
+  /* ── Scroll progress (orbit line) ── */
+  .orbit-progress { position: fixed; left: 0; top: 0; height: 2px; z-index: 60; width: 100%; pointer-events: none; }
+  .orbit-progress i {
+    display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+    background: linear-gradient(90deg, transparent, var(--ink2) 40%, var(--accent));
+    box-shadow: 0 0 12px var(--ink2);
+  }
+
+  /* ── Layout ── */
+  .layout {
+    position: relative; z-index: 3;
+    display: grid;
+    grid-template-columns: 272px 1fr;
+    min-height: 100vh;
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  /* ── Sidebar (star chart index) ── */
+  .sidebar {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    padding: 34px 0 48px;
+    background: linear-gradient(180deg, rgba(8,10,23,.55), rgba(8,10,23,.25));
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-right: 1px solid var(--line);
+    scrollbar-width: thin; scrollbar-color: var(--line2) transparent;
+  }
+  html[data-theme="light"] .sidebar { background: linear-gradient(180deg, rgba(250,247,240,.7), rgba(250,247,240,.45)); }
+  .sidebar-logo { padding: 0 26px 26px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+  .sidebar-logo .flag { font-size: 1.3em; filter: saturate(.9); }
+  .sidebar-logo .title {
+    display: block; font-family: 'Cormorant Garamond', serif; color: var(--ink);
+    font-size: 1.45em; font-weight: 500; line-height: 1.1; margin-top: 12px; letter-spacing: .005em;
+  }
+  .sidebar-logo .subtitle {
+    display: block; color: var(--muted); font-family: 'JetBrains Mono', monospace;
+    font-size: .64em; margin-top: 10px; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .nav-section-label {
+    font-family: 'JetBrains Mono', monospace; font-size: .6em; font-weight: 500;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--muted);
+    padding: 20px 26px 6px; display: flex; align-items: center; gap: 10px;
+  }
+  .nav-section-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line2), transparent); }
+  .sidebar nav a {
+    position: relative; display: flex; align-items: center; gap: 11px;
+    padding: 7px 26px; color: var(--text2); text-decoration: none;
+    font-size: .8em; font-weight: 500; letter-spacing: .01em;
+    transition: color .25s, padding-left .35s cubic-bezier(.2,.7,.2,1), background .25s;
+  }
+  .sidebar nav a::before {
+    content: ''; position: absolute; left: 12px; top: 50%; width: 4px; height: 4px; margin-top: -2px;
+    border-radius: 50%; background: var(--ink2); opacity: 0; transform: scale(.3);
+    box-shadow: 0 0 10px 2px var(--ink2); transition: opacity .3s, transform .3s;
+  }
+  .sidebar nav a:hover, .sidebar nav a.active { color: var(--ink); padding-left: 32px; background: linear-gradient(90deg, var(--blue-bg), transparent); }
+  .sidebar nav a:hover::before, .sidebar nav a.active::before { opacity: 1; transform: scale(1); }
+  .sidebar nav a.active { color: var(--ink); }
+  .sidebar nav a .icon { opacity: .75; font-size: .9em; filter: grayscale(.35); transition: filter .3s, opacity .3s; }
+  .sidebar nav a:hover .icon, .sidebar nav a.active .icon { filter: none; opacity: 1; }
+
+  /* ── Main ── */
+  main { padding: 0 56px 100px; max-width: 1000px; width: 100%; }
+
+  /* ── Hero (cinematic opening) ── */
+  .hero {
+    position: relative; min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 120px 0 90px; color: var(--ink);
+  }
+  .hero::before {
+    content: '日本'; position: absolute; right: -10px; top: 22%;
+    font-family: 'Noto Serif JP', serif; font-weight: 300; font-size: clamp(6em, 15vw, 13em);
+    line-height: 1; letter-spacing: .05em; pointer-events: none;
+    color: transparent; -webkit-text-stroke: 1px var(--line2); opacity: .7;
+    writing-mode: vertical-rl;
+  }
+  .hero::after {
+    content: 'SCROLL · 観測を始める'; position: absolute; left: 0; bottom: 28px;
+    font-family: 'JetBrains Mono', monospace; font-size: .62em; letter-spacing: .3em; color: var(--muted);
+    animation: breathe 3.2s ease-in-out infinite;
+  }
+  @keyframes breathe { 0%,100% { opacity: .35; transform: translateY(0) } 50% { opacity: 1; transform: translateY(4px) } }
+  .hero .updated {
+    font-family: 'JetBrains Mono', monospace; font-size: .66em; color: var(--ink2);
+    letter-spacing: .14em; text-transform: uppercase; margin-bottom: 28px; max-width: 640px; line-height: 1.8;
+    display: flex; gap: 12px; align-items: baseline;
+  }
+  .hero .updated::before { content: ''; flex: 0 0 32px; height: 1px; background: var(--ink2); transform: translateY(-3px); }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 400;
+    font-size: clamp(2.8em, 6.4vw, 5.6em); line-height: .98; letter-spacing: -.015em;
+    color: var(--ink); max-width: 780px;
+    text-shadow: 0 0 60px rgba(169,182,255,.25);
+  }
+  .hero h1 br + * , .hero h1 { font-feature-settings: "liga", "dlig"; }
+  .hero .tagline { color: var(--text2); font-size: 1.05em; margin-top: 26px; max-width: 520px; font-weight: 300; }
+  .hero .people-row { display: flex; gap: 10px; margin-top: 40px; flex-wrap: wrap; }
+  .person-chip {
+    background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--line2); border-radius: 40px; padding: 8px 18px;
+    font-size: .78em; color: var(--text); display: flex; align-items: center; gap: 10px;
+    transition: border-color .3s, transform .3s;
+  }
+  .person-chip:hover { border-color: var(--ink2); transform: translateY(-2px); }
+  .person-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px 2px var(--accent); animation: twinkle 2.6s ease-in-out infinite; }
+  .person-chip:nth-child(2) .dot { animation-delay: .8s; background: var(--ink2); box-shadow: 0 0 10px 2px var(--ink2); }
+  .person-chip:nth-child(3) .dot { animation-delay: 1.6s; background: var(--gold); box-shadow: 0 0 10px 2px var(--gold); }
+  @keyframes twinkle { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+
+  /* ── Sections ── */
+  .section { position: relative; padding: 90px 0 20px; }
+  .section + .section { border-top: 0; }
+  .section::before {
+    content: ''; position: absolute; top: 40px; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, var(--line2), transparent 70%);
+  }
+  .section-header { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 34px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace; font-size: .66em; font-weight: 500;
+    color: var(--accent); background: transparent; border: 1px solid rgba(255,122,92,.35);
+    border-radius: 30px; padding: 3px 12px; white-space: nowrap; letter-spacing: .18em;
+  }
+  html[data-theme="light"] .section-num { border-color: rgba(181,52,29,.3); }
+  .section h2 {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(2em, 3.6vw, 2.9em);
+    font-weight: 500; color: var(--ink); line-height: 1.05; letter-spacing: -.01em;
+  }
+  .section h3 {
+    font-family: 'Manrope', sans-serif; font-size: .74em; font-weight: 600; color: var(--ink2);
+    text-transform: uppercase; letter-spacing: .16em; margin: 40px 0 16px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section h3::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line2), transparent); }
+  p { margin-bottom: 14px; color: var(--text); }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1), filter 1s; }
+  .reveal.in { opacity: 1; transform: none; filter: none; }
+
+  /* ── Cards (glass panels) ── */
+  .card {
+    position: relative; overflow: hidden;
+    background: var(--glass); backdrop-filter: blur(16px) saturate(130%); -webkit-backdrop-filter: blur(16px) saturate(130%);
+    border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; margin-bottom: 20px;
+    box-shadow: var(--glow);
+    transition: border-color .4s, transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .card::after, .qr-item::after, .scenario-chip::after, .fear-block::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+    background: radial-gradient(360px circle at var(--mx, -500px) var(--my, -500px), rgba(169,182,255,.10), transparent 60%);
+    opacity: 0; transition: opacity .35s;
+  }
+  .card:hover::after, .qr-item:hover::after, .scenario-chip:hover::after, .fear-block:hover::after { opacity: 1; }
+  .card:hover { border-color: var(--line2); }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+  .card-grid .card { margin-bottom: 0; }
+  .card.green { background: linear-gradient(160deg, var(--green-bg), var(--glass) 70%); border-color: rgba(110,231,183,.22); }
+  .card.warn  { background: linear-gradient(160deg, var(--warn-bg), var(--glass) 70%); border-color: rgba(246,197,107,.22); }
+  .card.red   { background: linear-gradient(160deg, var(--red-bg), var(--glass) 70%); border-color: rgba(255,122,92,.24); }
+  .card.dark  { background: rgba(4,5,11,.7); border-color: var(--line2); }
+  .card.dark p, .card.dark li { color: var(--text2); }
+  .card.dark h4 { color: var(--ink); }
+  .card-label {
+    font-family: 'JetBrains Mono', monospace; font-size: .64em; font-weight: 500;
+    text-transform: uppercase; letter-spacing: .2em; margin-bottom: 10px; color: var(--muted);
+  }
+  .card.green .card-label { color: var(--green); }
+  .card.warn  .card-label { color: var(--warn); }
+  .card.red   .card-label { color: var(--accent); }
+  .card h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; color: var(--ink); margin-bottom: 10px; font-size: 1.4em; line-height: 1.2; }
+
+  /* ── Tables (instrument readouts) ── */
+  .table-wrap {
+    overflow-x: auto; margin: 18px 0 28px; border-radius: 16px; border: 1px solid var(--line);
+    background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--glow); scrollbar-width: thin; scrollbar-color: var(--line2) transparent;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .86em; background: transparent; }
+  thead th {
+    background: rgba(169,182,255,.06); color: var(--ink2);
+    padding: 13px 16px; text-align: left; font-family: 'JetBrains Mono', monospace;
+    font-weight: 500; font-size: .74em; letter-spacing: .12em; text-transform: uppercase;
+    border-bottom: 1px solid var(--line2); white-space: nowrap;
+  }
+  html[data-theme="light"] thead th { background: rgba(59,58,143,.05); }
+  tbody td { padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) td { background: rgba(169,182,255,.025); }
+  tbody tr { transition: background .25s; }
+  tbody tr:hover td { background: rgba(169,182,255,.06); }
+  tbody tr.total td { background: rgba(169,182,255,.09); color: var(--ink); font-weight: 700; border-top: 1px solid var(--line2); }
+  tbody tr.highlight-green td { background: var(--green-bg); font-weight: 600; color: var(--green); }
+  tbody tr.highlight-gold td { background: var(--warn-bg); font-weight: 600; color: var(--gold); }
+  td.amt { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: .95em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.save { color: var(--green); font-weight: 700; }
+  tr.highlight-green td.amt, tr.total td.amt { color: inherit; }
+
+  /* ── Lists ── */
+  ul.plain { list-style: none; padding: 0; }
+  ul.plain li { padding: 8px 0 8px 24px; border-bottom: 1px solid var(--line); position: relative; color: var(--text); font-size: .9em; }
+  ul.plain li::before {
+    content: ''; position: absolute; left: 4px; top: 1.2em; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 8px var(--accent);
+  }
+  ul.plain li:last-child { border-bottom: none; }
+  ul.check { list-style: none; padding: 0; }
+  ul.check li { padding: 7px 0 7px 30px; position: relative; font-size: .9em; color: var(--text); }
+  ul.check li::before {
+    content: ''; position: absolute; left: 0; top: .72em; width: 14px; height: 14px;
+    border: 1px solid var(--ink2); border-radius: 4px; opacity: .7;
+  }
+  ul.check li.done::before {
+    content: '✓'; border-color: var(--green); color: var(--green); font-size: .7em; line-height: 13px; text-align: center;
+    box-shadow: 0 0 10px rgba(110,231,183,.3); opacity: 1;
+  }
+
+  /* ── Scenario chips ── */
+  .scenario-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+  .scenario-chip {
+    position: relative; overflow: hidden; border-radius: 16px; padding: 18px 16px; text-align: center; border: 1px solid;
+    background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    transition: transform .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .scenario-chip:hover { transform: translateY(-3px); }
+  .scenario-chip.best  { border-color: rgba(110,231,183,.4); background: linear-gradient(180deg, rgba(110,231,183,.10), var(--glass)); }
+  .scenario-chip.good  { border-color: rgba(110,231,183,.22); background: linear-gradient(180deg, rgba(110,231,183,.05), var(--glass)); }
+  .scenario-chip.fair  { border-color: rgba(246,197,107,.3); background: linear-gradient(180deg, var(--warn-bg), var(--glass)); }
+  .scenario-chip.worst { border-color: rgba(255,122,92,.32); background: linear-gradient(180deg, var(--red-bg), var(--glass)); }
+  .scenario-chip .label { font-family: 'JetBrains Mono', monospace; font-size: .62em; font-weight: 500; text-transform: uppercase; letter-spacing: .16em; margin-bottom: 8px; display: block; }
+  .scenario-chip.best .label, .scenario-chip.good .label { color: var(--green); }
+  .scenario-chip.fair  .label { color: var(--warn); }
+  .scenario-chip.worst .label { color: var(--accent); }
+  .scenario-chip .yen { font-family: 'Cormorant Garamond', serif; font-size: 1.55em; font-weight: 600; color: var(--ink); line-height: 1.2; }
+  .scenario-chip .bdt { font-family: 'JetBrains Mono', monospace; font-size: .7em; color: var(--muted); margin-top: 4px; }
+  [style*="#065f46"], [style*="#166534"] { color: var(--green) !important; }
+
+  /* ── Callouts (transmissions) ── */
+  .callout {
+    position: relative; border: 1px solid var(--line); border-left: 2px solid; border-radius: 4px 14px 14px 4px;
+    padding: 16px 20px; margin: 18px 0; font-size: .9em; color: var(--text);
+    background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .callout.green { border-left-color: var(--green);  background: linear-gradient(90deg, var(--green-bg), var(--glass) 60%); }
+  .callout.gold  { border-left-color: var(--gold);   background: linear-gradient(90deg, var(--warn-bg), var(--glass) 60%); }
+  .callout.red   { border-left-color: var(--accent); background: linear-gradient(90deg, var(--red-bg), var(--glass) 60%); }
+  .callout.blue  { border-left-color: var(--ink2);   background: linear-gradient(90deg, var(--blue-bg), var(--glass) 60%); }
+  .callout.green strong { color: var(--green); }
+  .callout.gold strong  { color: var(--gold); }
+  .callout.red strong   { color: var(--accent); }
+  .callout.blue strong  { color: var(--ink2); }
+
+  /* ── Timeline (trajectory) ── */
+  .timeline { margin: 18px 0; position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .tl-item { display: grid; grid-template-columns: 150px 1fr; gap: 0; border-bottom: 1px solid var(--line); }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-phase {
+    position: relative; padding: 18px 20px; font-family: 'JetBrains Mono', monospace;
+    font-weight: 500; font-size: .72em; letter-spacing: .06em; color: var(--ink2);
+    border-right: 1px solid var(--line2); background: rgba(169,182,255,.03);
+  }
+  .tl-phase::after {
+    content: ''; position: absolute; right: -4px; top: 24px; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--ink2); box-shadow: 0 0 12px 2px var(--ink2);
+  }
+  .tl-content { padding: 16px 22px; font-size: .88em; color: var(--text); }
+  .tl-content .items { margin-top: 6px; }
+  .tl-content .item { padding: 3px 0 3px 18px; position: relative; }
+  .tl-content .item::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-size: .8em; }
+
+  /* ── Closing (event horizon) ── */
+  .closing {
+    position: relative; overflow: hidden;
+    background: radial-gradient(120% 120% at 100% 0%, rgba(90,80,200,.25), transparent 50%), rgba(4,5,11,.72);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--line2); color: var(--text);
+    padding: 64px 56px; margin-top: 90px; border-radius: 24px;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.12em; line-height: 1.9;
+    box-shadow: 0 60px 140px -60px rgba(90,100,255,.5);
+  }
+  html[data-theme="light"] .closing { background: radial-gradient(120% 120% at 100% 0%, rgba(59,58,143,.10), transparent 50%), rgba(250,247,240,.8); }
+  .closing .quote {
+    font-size: 1.8em; line-height: 1.25; color: var(--ink); font-style: italic; font-weight: 400;
+    margin-bottom: 30px; padding-bottom: 26px; border-bottom: 1px solid var(--line2);
+  }
+  .closing p { color: var(--text2); margin-bottom: 14px; }
+  .closing .steps { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; font-family: 'Manrope', sans-serif; }
+  .closing .step { color: var(--ink2); font-size: .8em; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .closing .step::before { content: '✦ '; color: var(--gold); }
+  .closing p[style] { color: var(--ink2) !important; }
+
+  /* ── Quick reference ── */
+  .quick-ref { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0; }
+  .qr-item {
+    position: relative; overflow: hidden; background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px;
+    transition: border-color .3s, transform .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .qr-item:hover { border-color: var(--line2); transform: translateY(-3px); }
+  .qr-item .qr-label { font-family: 'JetBrains Mono', monospace; font-size: .6em; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .18em; margin-bottom: 8px; }
+  .qr-item .qr-val { font-family: 'Cormorant Garamond', serif; font-size: 1.45em; font-weight: 600; color: var(--ink); line-height: 1.2; }
+  .qr-item .qr-sub { font-size: .76em; color: var(--muted); margin-top: 4px; }
+
+  /* ── Fear blocks ── */
+  .fear-block { position: relative; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 16px; background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .fear-q {
+    background: rgba(169,182,255,.04); padding: 16px 20px; font-family: 'Cormorant Garamond', serif;
+    font-weight: 600; font-size: 1.2em; line-height: 1.35; color: var(--ink);
+    display: flex; gap: 12px; align-items: flex-start; border-bottom: 1px solid var(--line);
+  }
+  .fear-q .icon { color: var(--accent); font-size: .85em; margin-top: 3px; }
+  .fear-a { padding: 16px 20px; background: transparent; font-size: .88em; }
+  .fear-a ul { padding-left: 18px; margin-top: 6px; }
+  .fear-a li { margin-bottom: 5px; color: var(--text); }
+  .fear-a li::marker { color: var(--ink2); }
+
+  /* ── Priority list ── */
+  .priority-list { counter-reset: pri; }
+  .priority-item { counter-increment: pri; display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+  .priority-item:last-child { border-bottom: none; }
+  .priority-num {
+    width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: .85em; color: var(--ink);
+    background: radial-gradient(circle at 35% 30%, rgba(169,182,255,.35), rgba(169,182,255,.05) 70%);
+    border: 1px solid var(--line2); box-shadow: 0 0 24px -4px rgba(169,182,255,.5);
+  }
+  .priority-item .pri-content { font-size: .9em; }
+  .priority-item .pri-content strong { display: block; color: var(--ink); margin-bottom: 4px; font-size: 1.05em; }
+  .priority-item .pri-content p { margin: 0; color: var(--text2); font-size: .95em; }
+
+  /* ── Roadmap years ── */
+  tbody tr.year1 td:first-child { box-shadow: inset 2px 0 0 #8b93ff; }
+  tbody tr.year2 td:first-child { box-shadow: inset 2px 0 0 #b58bff; }
+  tbody tr.year3 td:first-child { box-shadow: inset 2px 0 0 var(--accent); }
+  tbody tr.year4 td:first-child { box-shadow: inset 2px 0 0 var(--gold); }
+  tbody tr.year5 td:first-child { box-shadow: inset 2px 0 0 var(--green); }
+
+  /* ── Field reports ── */
+  .ref-warning {
+    display: flex; gap: 12px; align-items: flex-start;
+    border: 1px dashed rgba(246,197,107,.45); background: var(--warn-bg); color: var(--gold);
+    border-radius: 12px; padding: 12px 16px; margin: 8px 0 18px; font-size: .82em; line-height: 1.6;
+  }
+  .ref-warning .ico { font-size: 1.1em; line-height: 1.4; }
+  .date-tag {
+    display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: .62em; font-weight: 500; letter-spacing: .08em;
+    color: var(--ink2); background: var(--blue-bg); border: 1px solid var(--line2); border-radius: 20px; padding: 2px 10px;
+    vertical-align: middle; margin-left: 8px;
+  }
+  .fr-note { font-size: .8em; color: var(--muted); margin-top: 6px; }
+
+  /* ── Theme toggle ── */
+  .theme-toggle {
+    position: fixed; top: 18px; right: 20px; z-index: 70;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--glass); color: var(--ink); border: 1px solid var(--line2);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-radius: 40px; padding: 8px 16px; font: 500 .72em 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase;
+    cursor: pointer; transition: border-color .3s, transform .3s;
+  }
+  .theme-toggle:hover { border-color: var(--ink2); transform: translateY(-1px); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: relative; height: auto; overflow: visible; padding-bottom: 20px; border-right: 0; border-bottom: 1px solid var(--line); }
+    main { padding: 0 22px 70px; }
+    .hero { min-height: 88vh; padding: 90px 0 80px; }
+    .hero::before { font-size: 5em; right: 0; top: 8%; opacity: .5; }
+    .card-grid { grid-template-columns: 1fr; }
+    .scenario-row { grid-template-columns: 1fr 1fr; }
+    .quick-ref { grid-template-columns: 1fr 1fr; }
+    .closing { padding: 40px 26px; }
+    .closing .steps { grid-template-columns: 1fr; }
+    .tl-item { grid-template-columns: 1fr; }
+    .tl-phase { border-right: 0; border-bottom: 1px solid var(--line); }
+    .tl-phase::after { display: none; }
+    .cursor-halo { display: none; }
+  }
+  @media (max-width: 520px) { .quick-ref { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+    .hero::after, .person-chip .dot { animation: none; }
+  }
+  @media print {
+    #cosmos, .nebula, .grain, .vignette, .cursor-halo, .orbit-progress, .theme-toggle { display: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+  }
+
+  /* ══ LIQUID GLASS · figure gaps · collapsible rail · split compare ══ */
+  :root, html[data-theme="dark"] {
+    --glass: rgba(16, 20, 44, 0.26); --glass2: rgba(24, 28, 58, 0.24);
+    --glass-edge: rgba(255,255,255,.16); --glass-hi: rgba(255,255,255,.13);
+    --glass-table: rgba(8, 10, 26, 0.30);
+  }
+  html[data-theme="light"] {
+    --glass: rgba(252, 249, 242, 0.40); --glass2: rgba(246, 242, 232, 0.42);
+    --glass-edge: rgba(255,255,255,.7); --glass-hi: rgba(255,255,255,.55);
+    --glass-table: rgba(250, 247, 240, 0.55);
+  }
+  .card, .table-wrap, .callout, .timeline, .scenario-chip, .qr-item, .fear-block, .person-chip, .theme-toggle, .closing {
+    backdrop-filter: blur(4px) saturate(165%) brightness(1.08);
+    -webkit-backdrop-filter: blur(4px) saturate(165%) brightness(1.08);
+    border-color: var(--glass-edge);
+    box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 28px rgba(255,255,255,.025), 0 18px 50px -28px rgba(60,80,255,.35);
+  }
+  .card.dark, .closing { background: rgba(4,5,11,.34); }
+  html[data-theme="light"] .card.dark, html[data-theme="light"] .closing { background: rgba(250,247,240,.5); }
+  .table-wrap { background: var(--glass-table); }
+  .card::before, .table-wrap::before, .timeline::before, .scenario-chip::before, .qr-item::before, .fear-block::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+    background: linear-gradient(135deg, var(--glass-hi), transparent 28%, transparent 72%, rgba(255,255,255,.05));
+  }
+  .table-wrap, .timeline { position: relative; }
+  .table-wrap > table, .timeline > .tl-item { position: relative; z-index: 1; }
+  .sidebar {
+    background: linear-gradient(180deg, rgba(8,10,23,.30), rgba(8,10,23,.12));
+    backdrop-filter: blur(8px) saturate(160%); -webkit-backdrop-filter: blur(8px) saturate(160%);
+    overflow-x: hidden;
+  }
+  html[data-theme="light"] .sidebar { background: linear-gradient(180deg, rgba(250,247,240,.5), rgba(250,247,240,.28)); }
+  @supports not (backdrop-filter: blur(1px)) { :root { --glass: rgba(16,20,44,.72); } }
+
+  /* figure gaps: empty scroll space where a formed figure is shown */
+  .figure-gap { height: 160vh; pointer-events: none; }
+  @media (max-width: 900px) { .figure-gap { height: 130vh; } }
+  .figure-gap[data-figure="7"] { height: 200vh; }
+  @media (prefers-reduced-motion: reduce) { .figure-gap { height: 100vh; } }
+  @media print { .figure-gap { display: none; } }
+
+  /* split compare: text · constellation · text */
+  main { container-type: inline-size; }
+  .split { display: grid; grid-template-columns: minmax(0,1fr) 28px minmax(0,1fr); gap: 0 12px; align-items: start; margin-bottom: 10px; }
+  .split-col { min-width: 0; }
+  .split table { font-size: .74em; }
+  .split thead th { white-space: normal; padding: 10px 9px; }
+  .split tbody td { padding: 9px 9px; }
+  .constel {
+    align-self: stretch; margin-top: 46px; min-height: 120px; opacity: .85; animation: twinkle 4s ease-in-out infinite;
+    background:
+      radial-gradient(circle, var(--ink2) 0 1.6px, transparent 2.6px) 50% 0 / 28px 84px repeat-y,
+      radial-gradient(circle, var(--gold) 0 1.2px, transparent 2.2px) 30% 42px / 28px 84px repeat-y,
+      linear-gradient(var(--line2), var(--line2)) 50% 0 / 1px 100% no-repeat;
+    filter: drop-shadow(0 0 5px var(--ink2));
+  }
+  @container (max-width: 860px) { .split { display: block; } .constel { display: none; } }
+
+  /* collapsible sidebar */
+  .sb-toggle {
+    position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; margin: -14px 12px 6px auto; border-radius: 50%; cursor: pointer;
+    color: var(--ink); background: var(--glass); border: 1px solid var(--glass-edge);
+    transition: transform .45s cubic-bezier(.2,.7,.2,1), border-color .3s;
+  }
+  .sb-toggle:hover { border-color: var(--ink2); }
+  .sb-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  @media (max-width: 900px) { .sb-toggle { display: none; } }
+  @media (min-width: 901px) {
+    .layout { transition: grid-template-columns .45s cubic-bezier(.2,.7,.2,1), max-width .45s; }
+    html.sb-collapsed .layout { grid-template-columns: 64px 1fr; max-width: 1580px; }
+    html.sb-collapsed main { max-width: 1300px; }
+    html.sb-collapsed .sb-toggle { margin: -14px auto 10px; transform: rotate(180deg); }
+    html.sb-collapsed .sidebar-logo { padding: 0 0 16px; text-align: center; }
+    html.sb-collapsed .sidebar-logo .title, html.sb-collapsed .sidebar-logo .subtitle { display: none; }
+    html.sb-collapsed .nav-section-label { font-size: 0 !important; padding: 10px 14px 4px; }
+    html.sb-collapsed .sidebar nav a { font-size: 0; justify-content: center; padding: 9px 0; gap: 0; }
+    html.sb-collapsed .sidebar nav a:hover, html.sb-collapsed .sidebar nav a.active { padding-left: 0; }
+    html.sb-collapsed .sidebar nav a::before { left: 6px; }
+    html.sb-collapsed .sidebar nav a .icon { font-size: 17px; }
+  }
+
+  /* ══ Polish layer: theme toggle, captions, arrival, constellation nav, print ══ */
+  .sb-foot { padding: 18px 26px 6px; display: flex; justify-content: flex-start; align-items: center; gap: 10px; }
+  .theme-btn, .dl-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line2); background: var(--glass2); color: var(--text2); display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: color .25s, border-color .25s; }
+  .theme-btn:hover, .dl-btn:hover { color: var(--ink); border-color: var(--ink2); }
+  .theme-btn:focus-visible, .dl-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .dl-btn.dl-busy { opacity: .6; pointer-events: none; }
+  .theme-btn .sun { display: none; } html[data-theme="light"] .theme-btn .sun { display: block; } html[data-theme="light"] .theme-btn .moon { display: none; }
+  @media (min-width: 901px) { html.sb-collapsed .sb-foot { justify-content: center; padding: 14px 0 6px; } }
+  .fig-caption { position: fixed; left: 50%; bottom: 9vh; transform: translate(-50%, 12px); z-index: 3; pointer-events: none; text-align: center; font-family: 'JetBrains Mono', monospace; color: var(--text2); opacity: 0; transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .fig-caption.on { opacity: 1; transform: translate(-50%, 0); }
+  .fig-caption .n { font-size: .66rem; letter-spacing: .32em; text-transform: uppercase; color: var(--ink2); }
+  .fig-caption .t { display: block; margin-top: 6px; font-size: .72rem; letter-spacing: .08em; color: var(--muted); }
+  .fig-caption .t span { font-family: 'Noto Serif JP', serif; margin-left: .6em; color: var(--text2); }
+  @media (min-width: 901px) { .fig-caption { left: calc(50% + 136px); } html.sb-collapsed .fig-caption { left: calc(50% + 32px); } }
+  @media (max-width: 900px) { .fig-caption { bottom: 7vh; width: 90vw; } .fig-caption .n { font-size: .58rem; letter-spacing: .24em; } }
+  html.arriving .hero h1, html.arriving .hero .tagline { animation: heroRise 1.4s cubic-bezier(.2,.7,.2,1) both; }
+  html.arriving .hero .tagline { animation-delay: .25s; }
+  @keyframes heroRise { from { opacity: 0; transform: translateY(28px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+  @media (min-width: 901px) {
+    #sidebarNav { position: relative; }
+    #sidebarNav::before { content: ''; position: absolute; left: 13.5px; top: 40px; bottom: 14px; width: 1px; background: linear-gradient(180deg, transparent, var(--line2) 8%, var(--line2) 92%, transparent); opacity: .7; pointer-events: none; }
+    .sidebar nav a::before { opacity: .35; transform: scale(.55); box-shadow: 0 0 4px 0 var(--ink2); }
+    .sidebar nav a.active::before { opacity: 1; transform: scale(1.5); box-shadow: 0 0 12px 3px var(--ink2), 0 0 24px 6px rgba(169,182,255,.25); }
+    html.sb-collapsed #sidebarNav::before { left: 7.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html.arriving .hero h1, html.arriving .hero .tagline { animation: none; } .fig-caption { transition: none; } }
+  @media print {
+    #cosmos, .nebula, .grain, .vignette, .cursor-halo, .orbit-progress, .fig-caption, .sb-toggle, .sb-foot, .sidebar { display: none !important; }
+    html, body { background: #fff !important; color: #222 !important; }
+    :root, html[data-theme] { --text: #222; --text2: #444; --ink: #000; --ink2: #1d3a8a; --muted: #555; --glass: #fff; --glass2: #fafafa; --line: #ccc; --line2: #bbb; }
+    .layout { display: block !important; max-width: none !important; }
+    main { max-width: none !important; padding: 0 !important; }
+    .card, .table-wrap, .callout, .timeline, .scenario-chip, .qr-item, .fear-block, .closing { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; background: #fff !important; }
+    .section { page-break-before: always; break-before: page; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    table, .card { break-inside: avoid; }
+  }
+</style>
+<script>try{var _t=localStorage.getItem("japan-plan-theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+</head>
+<body>
+<div class="nebula" aria-hidden="true"></div><canvas id="cosmos" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div><div class="cursor-halo" aria-hidden="true"></div><div class="orbit-progress" aria-hidden="true"><i></i></div><div class="fig-caption" id="figCaption" aria-hidden="true"><span class="n"></span><span class="t"></span></div>
+
+<div class="layout">
+
+<!-- ── Sidebar ── -->
+<aside class="sidebar" id="sidebar"><button class="sb-toggle" id="sbToggle" type="button" aria-expanded="true" aria-controls="sidebarNav" aria-label="Collapse sidebar"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2 4 7l5 5"/></svg></button>
+  <div class="sidebar-logo">
+    <span class="flag">🇯🇵</span>
+    <span class="title">Japan Dream<br>Complete Plan</span>
+    <span class="subtitle">Shahriya & Ashraful · Updated Oct 2026</span>
+  </div>
+  <nav id="sidebarNav">
+    <div class="nav-section-label">Foundation</div>
+    <a href="#about"><span class="icon">👥</span> About Us</a>
+    <a href="#academic"><span class="icon">🎓</span> Academic Path (KOSEN)</a>
+    <a href="#jlpt"><span class="icon">📚</span> JLPT N2 Study Plan</a>
+    <a href="#roadmap"><span class="icon">🗺️</span> 4-Year Roadmap</a>
+    <a href="#timeline"><span class="icon">📅</span> Preparation Timeline</a>
+
+    <div class="nav-section-label">Money</div>
+    <a href="#financial"><span class="icon">💰</span> First 3 Months Budget</a>
+    <a href="#tuition"><span class="icon">🧾</span> Tuition (5 Years)</a>
+    <a href="#monthly"><span class="icon">📊</span> Monthly Budget in Japan</a>
+    <a href="#projection"><span class="icon">📈</span> 5-Year Projection</a>
+    <a href="#scholarships"><span class="icon">🏦</span> Scholarships</a>
+    <a href="#mext"><span class="icon">🎖️</span> MEXT Details</a>
+    <a href="#eju"><span class="icon">✈️</span> EJU Delhi Trip</a>
+
+    <div class="nav-section-label">In Japan</div>
+    <a href="#visa"><span class="icon">📋</span> Visa & Legal</a>
+    <a href="#dorm"><span class="icon">🏠</span> Dormitory Life</a>
+    <a href="#work"><span class="icon">💼</span> Part-Time Work</a>
+    <a href="#firstweek"><span class="icon">✅</span> First Week Checklist</a>
+    <a href="#saving"><span class="icon">💡</span> Money-Saving Tips</a>
+    <a href="#kyoto"><span class="icon">🌸</span> Life in Kyoto</a>
+
+    <div class="nav-section-label">Future</div>
+    <a href="#after"><span class="icon">🚀</span> After KOSEN</a>
+    <a href="#pr"><span class="icon">⛩️</span> Permanent Residency</a>
+    <a href="#fears"><span class="icon">💭</span> Fears & Responses</a>
+    <a href="#quickref"><span class="icon">📋</span> Quick Reference</a>
+    <a href="#now"><span class="icon">⚡</span> Do This NOW</a>
+  </nav>
+  <div class="sb-foot"><button class="dl-btn" id="dlBtn" type="button" aria-label="Download this plan as an HTML file" title="Download this plan"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg></button><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light theme"><svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+</aside>
+
+<!-- ── Main ── -->
+<main>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="updated">Last Updated: 21 October 2026 (Permanent Residency roadmap added) · Maizuru KOSEN · Kyoto, Japan</div>
+  <h1>Japan Dream —<br>Complete Study & Life Plan</h1>
+  <p class="tagline">Two friends. One dream. Everything planned — from JLPT study to the first paycheck in Japan.</p>
+  <div class="people-row">
+    <div class="person-chip"><span class="dot"></span> Shahriya — CST Diploma, 18 yrs</div>
+    <div class="person-chip"><span class="dot"></span> Ashraful — CST Diploma, same cohort</div>
+    <div class="person-chip"><span class="dot"></span> Target: Maizuru KOSEN, Kyoto</div>
+  </div>
+</div>
+
+<!-- ══ SECTION 1: ABOUT US ══ -->
+<div class="section" id="about">
+  <div class="section-header">
+    <span class="section-num">§ 01</span>
+    <h2>About Us</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-label" style="color:var(--ink2)">Person 1</div>
+      <h4>Shahriya (You)</h4>
+      <ul class="plain">
+        <li>Age 18, born April 13, 2008</li>
+        <li>CST Diploma — 3 years remaining</li>
+        <li>SSC GPA: 4.44</li>
+        <li>PC: 16GB RAM, 1TB SSD</li>
+        <li>Japanese: Actively learning, targeting N3 → N2</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-label" style="color:var(--ink2)">Person 2</div>
+      <h4>Ashraful (Friend)</h4>
+      <ul class="plain">
+        <li>Age 18, born June 17, 2008</li>
+        <li>Same CST Diploma course</li>
+        <li>SSC GPA: 4.33</li>
+        <li>Laptop: 8GB RAM, 1TB HDD</li>
+        <li>Independently researched and committed to the same goal</li>
+        <li>Shared goal: Go together, share costs, support each other</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout blue">
+    <strong>Why Japan:</strong> Japan was not just a career choice — it was a last hope. After years of finding no passion and no purpose, Japan gave light. Not just for career prospects, but for the nature, the quiet culture, the way people live. This dream still burns. That's why it must succeed.
+  </div>
+</div>
+
+<!-- ══ SECTION 2: ACADEMIC PATH ══ -->
+<div class="section" id="academic">
+  <div class="section-header">
+    <span class="section-num">§ 02</span>
+    <h2>Academic Path — KOSEN</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-label" style="color:var(--ink2)">Target Institution</div>
+    <h4>National Institute of Technology (KOSEN)</h4>
+    <p style="margin:6px 0 0">Preferred: <strong>Maizuru KOSEN (舞鶴工業高等専門学校)</strong>, Kyoto area. Other national KOSEN in Kansai also acceptable.</p>
+  </div>
+
+  <h3>Entry Method</h3>
+  <p><strong>3rd Year Transfer (第3学年編入学)</strong> — for international students who completed 11+ years of schooling. SSC (10 years) + Diploma (4 years) = 14 years → You enter directly in Year 3, skipping Years 1–2 entirely.</p>
+
+  <h3>Admission Requirements — CORRECTED (Joint Entrance Exam, 51 National KOSEN)</h3>
+  <div class="callout red">⚠️ <strong>Correction from earlier version of this plan:</strong> JLPT is <em>not</em> a mandatory requirement and EJU is <em>not</em> optional. It's the reverse — <strong>EJU is the core, non-negotiable gate</strong>; JLPT/NAT/JPT is only counted if you choose to submit it voluntarily. English test scores (TOEFL/TOEIC/IELTS) ARE mandatory, not "some KOSEN accept these."</div>
+
+  <p>All 51 national KOSEN colleges use <strong>one shared joint entrance exam</strong> for privately-financed (self-funded) international students — same selection method and schedule everywhere. Your comprehensive score is built from 5 components:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>Mandatory?</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Application form</td><td class="amt">✅ Yes</td><td>Up to 5 KOSEN/department preferences</td></tr>
+        <tr><td>Interview</td><td class="amt">✅ Yes</td><td>Conducted online</td></tr>
+        <tr><td><strong>EJU score</strong></td><td class="amt">✅ Core requirement</td><td>Must be <strong>Japanese-medium</strong> — see warning below</td></tr>
+        <tr><td>English test score</td><td class="amt">✅ Yes</td><td>TOEFL / TOEIC L&R / IELTS</td></tr>
+        <tr><td>JLPT / NAT / JPT</td><td class="amt">⚪ Optional</td><td>Only counted if voluntarily submitted — not a hard requirement</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4 style="margin-top:20px;font-weight:700;color:var(--ink2)">EJU — What's Actually Required</h4>
+  <ul class="plain">
+    <li>Japanese as a Foreign Language</li>
+    <li>Science — choose 2 of: Physics / Chemistry / Biology</li>
+    <li>Mathematics — Course 2 (advanced)</li>
+  </ul>
+  <div class="callout gold">⚠️ <strong>Critical point:</strong> EJU normally lets you choose Japanese or English medium for Science/Math (the Japanese-language subject itself is always Japanese-only). But <strong>the KOSEN joint exam pamphlet explicitly requires the whole EJU to be sat in Japanese medium</strong> (出題言語は「日本語」). An English-medium EJU score will NOT satisfy the KOSEN requirement — this rules out the "Japanese for language, English for science/math" shortcut for this specific route.</div>
+
+  <h4 style="margin-top:20px;font-weight:700;color:var(--ink2)">Where EJU Is Offered</h4>
+  <p>Japan + 14 countries: South Korea, Taiwan, Vietnam, Philippines, Indonesia, Thailand, Mongolia, Singapore, Myanmar, India, Sri Lanka, Malaysia, Hong Kong, Russia. <strong>Bangladesh is not on this list</strong> — nearest option is <strong>India</strong> (see Section 11 for the Delhi trip plan). Held twice a year (June & November); scores valid for 2 years.</p>
+  <p>Content-wise, the math/science concepts roughly match Japanese high-school level, so a strong CST diploma background should make the underlying concepts manageable. The real difficulty is the <strong>academic Japanese layer</strong> — technical vocabulary in physics/chemistry/math, plus the separate Japanese-language subject (reading/listening/writing), which goes well beyond conversational N2.</p>
+
+  <h4 style="margin-top:20px;font-weight:700;color:var(--ink2)">Language School — Required or Not?</h4>
+  <ul class="plain">
+    <li><strong>Not officially required.</strong> KOSEN only evaluates the outcome (EJU + interview + English test + optional JLPT), not how you got there.</li>
+    <li><strong>Practically near-essential</strong> — EJU isn't offered in Bangladesh, so Japanese-medium academic readiness has to be built before traveling to a test venue.</li>
+    <li><strong>No KOSEN-run prep track exists for self-funded students.</strong> The 1-year JASSO Tokyo prep center is only for MEXT scholarship students — self-funded applicants must arrive exam-ready on their own.</li>
+    <li>Typical language school tuition: <strong>¥600,000–900,000/year</strong> (market rate, not official).</li>
+    <li>From solid N2 → EJU-ready: roughly 6 months–1 year. From zero/basic → EJU-ready: roughly 1.5–2 years. (Rough estimates.)</li>
+  </ul>
+
+  <div class="callout blue">📌 <strong>Financial proof timing corrected:</strong> Bank statements / sponsor letters are <em>not</em> part of the KOSEN entrance exam application itself — that comes later, at the visa/COE stage (see Section 12). Also worth checking: some privately-financed students may qualify for partial/full tuition exemption based on financial hardship + academic merit, on top of JASSO and other scholarships.</div>
+
+  <h4 style="margin-top:20px;font-weight:700;color:var(--ink2)">Outside the Joint Exam</h4>
+  <p>Local public and private KOSEN (outside the 51-national joint system) may run their own AO exams or special selection processes, sometimes treating EJU as a reference rather than a strict Japanese-medium requirement. These are school-specific — no universal rule, needs checking per school.</p>
+
+  <h4 style="margin-top:20px;font-weight:700;color:var(--ink2)">Can This Be Done Remotely From Bangladesh?</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Step</th><th>Remote possible?</th></tr></thead>
+      <tbody>
+        <tr><td>EJU exam itself</td><td>❌ No — must travel to a test country (nearest: India)</td></tr>
+        <tr><td>Interview</td><td>✅ Yes — conducted online</td></tr>
+        <tr><td>Full admission without traveling to Japan</td><td>Possibly, via JASSO's separate "Pre-arrival Admission" system — some schools admit on EJU score + academic records without an in-Japan exam. Not yet confirmed whether a target KOSEN participates.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>After admission: offer → KOSEN issues Certificate of Eligibility (COE) via Japan Immigration → apply for a student (留学) visa at the Japan Embassy in Dhaka → travel to Japan.</p>
+
+  <div class="callout gold">📝 <strong>Open items still to verify:</strong> whether any target KOSEN is on JASSO's Pre-arrival Admission school list · exact financial-proof documents needed at COE/visa stage · shortlist of 3–5 target KOSEN (department fit, location, dorm cost) · current EJU exam dates/registration deadlines for India · precise tuition/fee schedule from shortlisted KOSEN · self-study vs. language school decision for reaching Japanese-medium EJU readiness.</div>
+
+  <h3>Original Requirement Checklist</h3>
+  <ul class="plain">
+    <li>Diploma transcript (all semester marks — CGPA proof)</li>
+    <li>Diploma certificate</li>
+    <li>Application form, personal statement, interview (online)</li>
+    <li>Financial proof documents — required at visa/COE stage, not at exam application (see Section 9)</li>
+  </ul>
+
+  <h3>5-Year Academic Timeline</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Year in Japan</th><th>Course Phase</th><th>Details</th><th>Degree</th></tr></thead>
+      <tbody>
+        <tr class="year1"><td><strong>Year 1</strong></td><td>Regular — 3rd Year</td><td>Engineering fundamentals, dormitory life begins</td><td>—</td></tr>
+        <tr class="year2"><td><strong>Year 2</strong></td><td>Regular — 4th Year</td><td>Deeper technical subjects + lab work</td><td>—</td></tr>
+        <tr class="year3"><td><strong>Year 3</strong></td><td>Regular — 5th Year</td><td>Final year of regular course — thesis project</td><td>Associate Degree (準学士)</td></tr>
+        <tr class="year4"><td><strong>Year 4</strong></td><td>Advanced Course — Year 1 (専攻科)</td><td>New application + admission fee required</td><td>—</td></tr>
+        <tr class="year5"><td><strong>Year 5</strong></td><td>Advanced Course — Year 2</td><td>NIAD-QE exam (国立大学評価機構)</td><td>Bachelor of Engineering (学士)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout gold">
+    <strong>Key note:</strong> The Advanced Course requires a new admission fee and application. Maintain GPA throughout Years 2–4 to qualify for the recommendation track (推薦), which is much easier than the exam track.
+  </div>
+</div>
+
+<!-- ══ SECTION 3: JLPT STUDY PLAN ══ -->
+<div class="section" id="jlpt">
+  <div class="section-header">
+    <span class="section-num">§ 03</span>
+    <h2>JLPT N2 Study Plan — Safe Zone</h2>
+  </div>
+
+  <p>Target: <strong>Vocab 8,000 + Kanji 1,000 + Grammar 600</strong> at N2 level (cumulative from N5). Daily rate: 10 vocab/day, 2 kanji/day, 1 grammar/day.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Level</th><th>Subject</th><th>Cumulative Total</th><th>Daily Rate</th><th>Days (this level)</th><th>Total Days</th><th>Level Complete By</th><th>Bottleneck</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="3"><strong>N5</strong></td>
+          <td>📝 Vocab</td><td>800</td><td>10/day</td><td>80 days</td><td>80 days</td>
+          <td rowspan="3"><strong>80 days (2.6 mo)</strong></td>
+          <td rowspan="3">Vocab + Grammar (tie)</td>
+        </tr>
+        <tr><td>🀄 Kanji</td><td>100</td><td>2/day</td><td>50 days</td><td>50 days</td></tr>
+        <tr><td>📖 Grammar</td><td>80</td><td>1/day</td><td>80 days</td><td>80 days</td></tr>
+
+        <tr>
+          <td rowspan="3"><strong>N4</strong></td>
+          <td>📝 Vocab</td><td>1,500</td><td>10/day</td><td>70 days</td><td>150 days</td>
+          <td rowspan="3"><strong>200 days (6.6 mo)</strong></td>
+          <td rowspan="3">Grammar (slowest)</td>
+        </tr>
+        <tr><td>🀄 Kanji</td><td>300</td><td>2/day</td><td>100 days</td><td>150 days</td></tr>
+        <tr><td>📖 Grammar</td><td>200</td><td>1/day</td><td>120 days</td><td>200 days</td></tr>
+
+        <tr>
+          <td rowspan="3"><strong>N3</strong></td>
+          <td>📝 Vocab</td><td>3,000</td><td>10/day</td><td>150 days</td><td>300 days</td>
+          <td rowspan="3"><strong>350 days (11.6 mo)</strong></td>
+          <td rowspan="3">Grammar (slowest)</td>
+        </tr>
+        <tr><td>🀄 Kanji</td><td>650</td><td>2/day</td><td>175 days</td><td>325 days</td></tr>
+        <tr><td>📖 Grammar</td><td>350</td><td>1/day</td><td>150 days</td><td>350 days</td></tr>
+
+        <tr>
+          <td rowspan="3"><strong>N2</strong></td>
+          <td>📝 Vocab</td><td>8,000</td><td>10/day</td><td>500 days</td><td>800 days</td>
+          <td rowspan="3"><strong>800 days (26.6 mo)</strong></td>
+          <td rowspan="3">Vocab (slowest)</td>
+        </tr>
+        <tr><td>🀄 Kanji</td><td>1,000</td><td>2/day</td><td>175 days</td><td>500 days</td></tr>
+        <tr><td>📖 Grammar</td><td>600</td><td>1/day</td><td>250 days</td><td>600 days</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout green">
+    <strong>Result (Safe Zone):</strong> N5 → N2 fully completed in approximately <strong>800 days (~2 years 3 months)</strong>. Bottleneck at each stage: Grammar slows N4/N3, Vocab becomes the bottleneck at N2 (800 days vs Grammar 600, Kanji 500).
+  </div>
+
+  <div class="split"><div class="split-col"><h3>Exam Costs — JLPT (Narsingdi → Dhaka)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Expense</th><th>Amount (BDT)</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>JLPT Registration Fee (N5–N2)</td><td class="amt">৳3,060</td><td>N2/N1 same or slightly higher</td></tr>
+        <tr><td>Registration correction fee (if needed)</td><td class="amt">৳1,000</td><td>Only if required</td></tr>
+        <tr><td>Transport (Narsingdi → Dhaka, round trip)</td><td class="amt">৳500–800</td><td>Bus / train</td></tr>
+        <tr><td>Food & misc on exam day</td><td class="amt">৳500–1,000</td><td>—</td></tr>
+        <tr class="highlight-green"><td><strong>Total — Normal</strong></td><td class="amt">৳4,500–5,000</td><td>—</td></tr>
+        <tr class="highlight-gold"><td><strong>Total — Safe Zone</strong></td><td class="amt">৳6,000</td><td>With buffer</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  </div><div class="constel" aria-hidden="true"></div><div class="split-col"><h3>Exam Costs — IELTS (if needed)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Expense</th><th>Amount (BDT)</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>IELTS Academic / General</td><td class="amt">৳28,450</td><td>British Council & IDP — same fee</td></tr>
+        <tr><td>IELTS for UKVI (if needed)</td><td class="amt">৳31,970</td><td>UK visa only</td></tr>
+        <tr><td>Transport (round trip)</td><td class="amt">৳500–800</td><td>—</td></tr>
+        <tr><td>Food & misc</td><td class="amt">৳500–1,000</td><td>—</td></tr>
+        <tr class="highlight-gold"><td><strong>Total — Normal</strong></td><td class="amt">৳29,500–30,500</td><td>Note: IELTS is NOT required for MEXT</td></tr>
+      </tbody>
+    </table>
+  </div>
+  </div></div>
+  <div class="callout gold">⚠️ <strong>IELTS is not mandatory for MEXT.</strong> Only pursue IELTS if you have exhausted other options and need it for a backup application. Save money unless required.</div>
+</div>
+
+<!-- ══ SECTION 4: MEXT ══ -->
+<div class="section" id="mext">
+  <div class="section-header">
+    <span class="section-num">§ 04</span>
+    <h2>MEXT Scholarship Details</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card green">
+      <div class="card-label">What MEXT gives you</div>
+      <ul class="plain">
+        <li>Monthly stipend: ¥117,000</li>
+        <li>Full tuition waiver (100%)</li>
+        <li>Round-trip airfare covered</li>
+        <li>Solves every financial problem at once</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <div class="card-label">Why it's hard for us — CORRECTED (verified July 2026)</div>
+      <ul class="plain">
+        <li><strong>Not "preferred" — it's a stated requirement.</strong> The Embassy of Japan in Bangladesh's official academic-qualification line for the Science group (Engineering/Medical Science) reads "GPA 5 both in SSC & HSC / Grade A+ in English, Mathematics, Physics & Chemistry." Humanities/Social Science is GPA 4.5. CST/engineering falls under the Science group → GPA 5.00 applies.</li>
+        <li>Shahriya SSC GPA: 4.44 — below this line</li>
+        <li>Ashraful SSC GPA: 4.33 — same challenge</li>
+        <li><strong>Diploma path (no HSC) — still not officially written down, but now we have real cases:</strong> the embassy's template text assumes the SSC+HSC route and says nothing about diploma students. In our conversations with people from last year's shortlist (see "Field Reports" below), a diploma-track student (who also targeted KOSEN) was shortlisted with SSC GPA 5.00 and a Diploma CGPA of 3.78/4.00. The other exception we found had SSC 5.00 and HSC 4.50. In both cases the SSC result was at the top of the scale — neither was below the 5.00 line at SSC. Small sample, informal reports, not an official rule — still worth confirming directly with the Embassy/SHED.</li>
+        <li><strong>Master's-level MEXT route (University Recommendation) does NOT use SSC/HSC at all.</strong> It requires a minimum GPA of 2.30/3.00 on MEXT's conversion scale, calculated from your most recent degree — for someone entering with a Bachelor's, that's the Bachelor's transcript. This is a genuinely separate pathway, not a workaround of the same rule.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Field Reports — Shortlist Contacts <span class="date-tag">Added 29 Sept 2026</span></h3>
+
+  <div class="ref-warning"><span class="ico">⚠️</span><div><strong>For reference only.</strong> Everything in this block comes from informal conversations with a small number of people. Numbers, routes, systems and requirements can change over time, and one person's experience is not a rule. We will keep updating this as we learn more.</div></div>
+
+  <div class="card">
+    <div class="card-label" style="color:var(--ink2)">Who we talked to</div>
+    <ul class="plain">
+      <li>5–8 people who were selected in the MEXT shortlist exam last year.</li>
+      <li><strong>Preparation level:</strong> none of them had thought about it as much as we have, and none did heavy preparation. They also had no JLPT certificate and no strong portfolio. We are building both (JLPT progress and our own portfolios), so we should already stand out — but the shortlist is only one stage, so this is encouragement, not a guarantee.</li>
+    </ul>
+  </div>
+
+  <div class="card warn">
+    <div class="card-label">The main finding — GPA rule vs. what actually happened</div>
+    <ul class="plain">
+      <li><strong>Official line:</strong> the Bangladesh embassy website asks for GPA 5 in both SSC and HSC. It gives no information about the diploma track.</li>
+      <li><strong>Reality:</strong> during our contacts we found individuals who got an exception in entry. Two cases in particular:</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Case</th><th>SSC</th><th>HSC / Diploma</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A — Diploma track</strong> (also targeted KOSEN)</td><td>GPA 5.00</td><td>Diploma CGPA 3.78 / 4.00</td><td>Selected in the shortlist</td></tr>
+          <tr><td><strong>B — Regular SSC + HSC</strong></td><td>GPA 5.00</td><td>HSC GPA 4.50</td><td>Exception entry (below the "5 in both" line)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+  </div>
+
+  <div class="callout blue">🔎 <strong>What this suggests (carefully):</strong> the "5 in both" line is not applied word-for-word. A diploma student got through with a 3.78/4.00 CGPA in place of an HSC, and Case B got through with HSC 4.50. But in both cases the SSC result was at the top of the scale — so an SSC below 5.00 (ours are 4.44 and 4.33) is still <em>not</em> covered by anything we have seen. Why the exceptions were granted is unknown. Next step: ask these contacts exactly how their exception happened (which office, which document, any written note) and confirm with the Embassy/SHED.</div>
+
+  <div class="callout gold">📌 <strong>What this means practically:</strong> the embassy-recommended KOSEN/Engineering route is a real long shot with SSC 4.44 — not impossible to apply (the "some KOSEN accept directly outside embassy quota" option below still exists), but the perfect-GPA screening line is a documented hurdle, not a myth. The self-funded KOSEN route (Section 2) has no such GPA gate. The MEXT Master's route becomes realistic later, after completing a Bachelor's, since it's judged on Bachelor's CGPA instead. <em>(Update, 29 Sept 2026: the field reports above show the diploma track and a lower HSC can get through, which is a real reason to apply — but they don't yet cover an SSC below 5.00.)</em></div>
+
+  <h3>Document Impact on MEXT Application</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Document</th><th>Required?</th><th>Impact</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Diploma (CST) + CGPA 3.5+</strong></td><td>✅ Essential</td><td>★★★★★ — Main foundation</td></tr>
+        <tr><td><strong>JLPT N2</strong></td><td>⭐ Not required — an advantage</td><td>★★★★☆ — Not a hard requirement (shortlisted contacts had no JLPT — see Field Reports), but it gives us a real edge over other applicants</td></tr>
+        <tr><td><strong>EJU</strong></td><td>⚠️ Not for MEXT itself</td><td>★★★☆☆ — Needed for KOSEN enrollment</td></tr>
+        <tr><td><strong>IELTS</strong></td><td>❌ Not required</td><td>★☆☆☆☆ — Skip unless asked</td></tr>
+        <tr><td><strong>SSC / HSC Certificates</strong></td><td>✅ Required</td><td>★★★★☆ — Corrected: this is the first-pass screening filter (GPA 5.00 line), not a minor factor. Diploma CGPA matters a lot, but likely doesn't erase the SSC screen for the embassy route. Field reports (29 Sept 2026): diploma/lower-HSC exceptions exist, but every case had top SSC.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>MEXT Seats Available (Bangladesh)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Programme</th><th>Seats (Bangladesh)</th><th>Competition Level</th></tr></thead>
+      <tbody>
+        <tr><td>College of Technology (KOSEN track)</td><td class="amt">15 seats</td><td>Very high — hundreds apply</td></tr>
+        <tr><td>Undergraduate</td><td class="amt">25 seats</td><td>High</td></tr>
+        <tr><td>Research (Master's / PhD)</td><td class="amt">30 seats</td><td>High</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Required Documents for MEXT Application</h3>
+  <ul class="check">
+    <li class="done">Application form (SHED / Embassy form)</li>
+    <li class="done">Diploma certificate and transcript</li>
+    <li class="done">SSC and HSC certificates and transcripts</li>
+    <li class="done">JLPT N2 certificate (if obtained)</li>
+    <li class="done">Passport copy</li>
+    <li class="done">Passport-size photos</li>
+    <li class="done">Medical certificate</li>
+    <li class="done">Study Plan (statement of purpose)</li>
+  </ul>
+
+  <div class="callout red">❌ <strong>You can SKIP:</strong> IELTS (not mandatory for MEXT), EJU (not required for MEXT application itself — only for KOSEN enrollment after admission).</div>
+
+  <h3>Strategy on MEXT — CORRECTED</h3>
+  <ul class="plain">
+    <li>KOSEN-track MEXT (embassy route): apply anyway if it's free to do so — the GPA 5.00 line is a real hurdle, but field reports (29 Sept 2026) show a diploma student and a lower-HSC student got through, so it's not an automatic disqualification — just not yet proven for an SSC below 5.00. Treat it as a low-probability free lottery ticket, not the main plan.</li>
+    <li>Some KOSEN accept international students outside the embassy quota directly — this route does bypass the SSC/HSC GPA screen and is worth researching per school.</li>
+    <li><strong>Primary realistic MEXT path: apply at the Master's level after finishing a Bachelor's degree.</strong> This route is judged on Bachelor's CGPA (≥2.30/3.00 on MEXT's scale) and does not re-examine SSC/HSC at all — it's the strongest MEXT option given the SSC scores.</li>
+    <li>If MEXT (any route) doesn't work out: self-fund the KOSEN 3rd-year-transfer route with the optimized budget (Plan B) — this has no GPA gate at all, only EJU + English test + interview.</li>
+    <li>Keep Diploma CGPA above 3.7 (ideally 3.9+) regardless — it matters for JASSO, KOSEN tuition reduction, and the future Bachelor's/Master's MEXT route, even if it can't be confirmed to offset the SSC screen on the embassy undergraduate route.</li>
+  </ul>
+</div>
+
+<!-- ══ SECTION 5: ROADMAP ══ -->
+<div class="figure-gap" data-figure="1" aria-hidden="true"></div>
+<div class="section" id="roadmap">
+  <div class="section-header">
+    <span class="section-num">§ 05</span>
+    <h2>4-Year Roadmap to MEXT / KOSEN</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Period</th><th>Actions</th><th>Goal</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Year 1–2</strong></td><td>Learn Japanese (JLPT N5 → N3) + Study Diploma hard</td><td>Build N2 foundation; CGPA 3.7+</td></tr>
+        <tr><td><strong>Year 3</strong></td><td>Complete JLPT N2 + finish Diploma + secure CGPA 3.5+</td><td>MEXT core preparation complete</td></tr>
+        <tr><td><strong>End of Year 3</strong></td><td>1st MEXT application (JLPT N2 + CGPA 3.5+)</td><td>Take the chance early</td></tr>
+        <tr><td><strong>Year 4</strong></td><td>Wait for MEXT result + if unsuccessful: start EJU + IELTS prep</td><td>Backup plan ready</td></tr>
+        <tr><td><strong>End of Year 4</strong></td><td>If MEXT failed: reapply with EJU + IELTS + stronger profile</td><td>Even stronger application</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ SECTION 6: PREPARATION TIMELINE ══ -->
+<div class="section" id="timeline">
+  <div class="section-header">
+    <span class="section-num">§ 06</span>
+    <h2>Preparation Timeline</h2>
+  </div>
+  <p>You have 3 years before your diploma ends. Use every month.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-phase">Year 1<br><span style="font-weight:400;color:var(--muted)">Current</span></div>
+      <div class="tl-content">
+        <div class="items">
+          <div class="item">Start Japanese from scratch / continue what you've started</div>
+          <div class="item">Target: Hiragana + Katakana mastered. N5 vocab started.</div>
+          <div class="item">CGPA goal: 3.7+ this year</div>
+          <div class="item">Research: Make list of 5–7 national KOSEN to apply to</div>
+          <div class="item">Budget: Start saving, even 1,000–2,000 BDT/month</div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Year 2</div>
+      <div class="tl-content">
+        <div class="items">
+          <div class="item">Japanese: N5 → N4 level. Start N3 preparation.</div>
+          <div class="item">Attempt JLPT N4 exam (December)</div>
+          <div class="item">CGPA goal: Maintain 3.7+</div>
+          <div class="item">Build small projects on GitHub — web apps, CST-related work</div>
+          <div class="item">Start collecting documents: transcripts, certificates, birth cert</div>
+          <div class="item">Save 3,000–5,000 BDT/month minimum</div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Year 3<br><span style="font-weight:400;color:var(--muted)">Final Year</span></div>
+      <div class="tl-content">
+        <div class="items">
+          <div class="item">Japanese: N3 minimum. Aim for N2.</div>
+          <div class="item">Attempt JLPT N3 (July) → if pass, attempt N2 (December)</div>
+          <div class="item">CGPA goal: Final push — finish strong</div>
+          <div class="item">Apply for MEXT (embassy route) — even if GPA isn't perfect, apply</div>
+          <div class="item">Contact 3–5 KOSEN directly via email in Japanese</div>
+          <div class="item">Get all documents officially translated and notarized</div>
+          <div class="item">Family discussion: sponsor's bank documents, salary proof</div>
+          <div class="item">Save aggressively — target 50,000+ BDT saved by graduation</div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">6 Months<br>Before Departure</div>
+      <div class="tl-content">
+        <div class="items">
+          <div class="item">Confirm KOSEN acceptance letter received</div>
+          <div class="item">KOSEN submits COE application on your behalf</div>
+          <div class="item">Sponsor's bank balance established (14–18 lakh BDT in account)</div>
+          <div class="item">Contact Probashi Kallyan Bank for student loan if needed</div>
+          <div class="item">Do NOT book flight yet — wait for visa confirmation</div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">3 Months<br>Before</div>
+      <div class="tl-content">
+        <div class="items">
+          <div class="item">COE arrives from KOSEN</div>
+          <div class="item">Apply for Student Visa at Japan Embassy Dhaka (VFS Global)</div>
+          <div class="item">Include part-time work permission form with visa application</div>
+          <div class="item">Visa received: ~1–2 weeks after application</div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Final Month</div>
+      <div class="tl-content">
+        <div class="items">
+          <div class="item">Book flight (only AFTER visa confirmed)</div>
+          <div class="item">Inform dormitory of arrival date</div>
+          <div class="item">Pack: Laptop, JLPT cert, ALL original documents, clothes for all seasons (Kyoto: cold winters, hot summers)</div>
+          <div class="item">Exchange some yen (enough for 2 weeks) — rest from bank later</div>
+          <div class="item">SIM info: Buy at airport or arrange beforehand (IIJ, NTT Docomo)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 7: FINANCIAL PLAN ══ -->
+<div class="section" id="financial">
+  <div class="section-header">
+    <span class="section-num">§ 07</span>
+    <h2>Financial Plan — First 3 Months in Japan</h2>
+  </div>
+
+  <div class="callout blue"><strong>Exchange rate used:</strong> 1 JPY ≈ 0.70 BDT — verify before departure.</div>
+
+  <div class="split"><div class="split-col"><h3>Plan A — Old Estimate (Private Apartment + Eating Out)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Item</th><th>Yen (¥)</th><th>BDT (~)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Admission fee (one-time, 3rd year entry)</td><td>84,600</td><td class="amt">৳59,000</td></tr>
+        <tr><td>2</td><td>1st year tuition (full, no discount)</td><td>234,600</td><td class="amt">৳164,000</td></tr>
+        <tr><td>3</td><td>Textbooks & study materials</td><td>60,000</td><td class="amt">৳42,000</td></tr>
+        <tr><td>4</td><td>Private apartment advance (deposit + key)</td><td>90,000</td><td class="amt">৳63,000</td></tr>
+        <tr><td>5</td><td>First month's rent (¥30,000/month)</td><td>30,000</td><td class="amt">৳21,000</td></tr>
+        <tr><td>6</td><td>Household goods (new purchase)</td><td>30,000</td><td class="amt">৳21,000</td></tr>
+        <tr><td>7</td><td>3 months food + utilities + transport</td><td>195,000</td><td class="amt">৳136,500</td></tr>
+        <tr><td>8</td><td>Visa + flight + insurance + travel</td><td>165,000</td><td class="amt">৳115,500</td></tr>
+        <tr><td>9</td><td>Emergency buffer + laptop accessories</td><td>250,000</td><td class="amt">৳175,000</td></tr>
+        <tr class="total"><td colspan="2"><strong>TOTAL — Plan A</strong></td><td>~¥1,139,200</td><td class="amt">~৳796,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  </div><div class="constel" aria-hidden="true"></div><div class="split-col"><h3>Plan B — Optimized (Dormitory + Self-Cook + Bicycle) ✅ THE ACTUAL PLAN</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Item</th><th>Yen (¥)</th><th>BDT (~)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Admission fee (one-time)</td><td>84,600</td><td class="amt">৳59,000</td></tr>
+        <tr><td>2</td><td>1st year tuition (full, no discount)</td><td>234,600</td><td class="amt">৳164,000</td></tr>
+        <tr><td>3</td><td>Textbooks & study materials</td><td>60,000</td><td class="amt">৳42,000</td></tr>
+        <tr><td>4</td><td>Dormitory rent (¥700/month × 3 months)</td><td>2,100</td><td class="amt">৳1,500</td></tr>
+        <tr><td>5</td><td>Self-cooked food (3 months)</td><td>60,000</td><td class="amt">৳42,000</td></tr>
+        <tr><td>6</td><td>Dormitory other monthly fees × 3 months</td><td>36,600</td><td class="amt">৳25,600</td></tr>
+        <tr><td>7</td><td>Dormitory student union fee (3 months)</td><td>600</td><td class="amt">৳420</td></tr>
+        <tr><td>8</td><td>Household goods (shared + 100-yen shop)</td><td>5,000</td><td class="amt">৳3,500</td></tr>
+        <tr><td>9</td><td>Second-hand bicycle + registration fee</td><td>10,600</td><td class="amt">৳7,420</td></tr>
+        <tr><td>10</td><td>Water, electricity, gas (3 months)</td><td>15,000</td><td class="amt">৳10,500</td></tr>
+        <tr><td>11</td><td>Mobile + internet + SIM setup (3 months)</td><td>20,000</td><td class="amt">৳14,000</td></tr>
+        <tr><td>12</td><td>Visa + flight + insurance</td><td>165,000</td><td class="amt">৳115,500</td></tr>
+        <tr><td>13</td><td>First 5 days transport (before bicycle)</td><td>3,000</td><td class="amt">৳2,100</td></tr>
+        <tr><td>14</td><td>National Health Insurance (3 months)</td><td>6,000</td><td class="amt">৳4,200</td></tr>
+        <tr><td>15</td><td>Bank account setup & small misc costs</td><td>2,000</td><td class="amt">৳1,400</td></tr>
+        <tr class="total"><td colspan="2"><strong>TOTAL — Plan B</strong></td><td>~¥705,100</td><td class="amt">~৳493,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  </div></div>
+  <div class="callout green">
+    <strong>Plan B saves ~৳303,000 compared to Plan A.</strong> Biggest savings: dormitory vs private apartment (৳82,500 saved), food (৳94,500 saved), no emergency buffer needed (৳175,000 freed). Safe amount to bring: <strong>5 lakh BDT per person.</strong>
+  </div>
+</div>
+
+<!-- ══ SECTION 8: TUITION 5 YEARS ══ -->
+<div class="section" id="tuition">
+  <div class="section-header">
+    <span class="section-num">§ 08</span>
+    <h2>Tuition Fee Structure — All 5 Years</h2>
+  </div>
+  <p>National KOSEN fees are standardized across Japan.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Year</th><th>Course Phase</th><th>Tuition (¥)</th><th>BDT (~)</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr class="year1"><td><strong>Year 1</strong></td><td>Regular 3rd Year</td><td>115,800</td><td class="amt">৳81,000</td><td>High school subsidy reduces by ¥118,800 (3rd year only)</td></tr>
+        <tr class="year2"><td><strong>Year 2</strong></td><td>Regular 4th Year</td><td>234,600</td><td class="amt">৳164,000</td><td>No subsidy — full amount</td></tr>
+        <tr class="year3"><td><strong>Year 3</strong></td><td>Regular 5th Year</td><td>234,600</td><td class="amt">৳164,000</td><td>No subsidy — full amount</td></tr>
+        <tr class="year4"><td><strong>Year 4</strong></td><td>Advanced Course Year 1</td><td>234,600</td><td class="amt">৳164,000</td><td>New admission fee: ¥84,600</td></tr>
+        <tr class="year5"><td><strong>Year 5</strong></td><td>Advanced Course Year 2</td><td>234,600</td><td class="amt">৳164,000</td><td>No extra admission fee</td></tr>
+        <tr class="total"><td colspan="2"><strong>Total Tuition (5 years)</strong></td><td>~¥1,173,000</td><td class="amt">~৳821,000</td><td>Plus 2× admission fees: ¥169,200</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-label" style="color:var(--muted)">Without any scholarships</div>
+      <h4>Total 5-Year Education Cost</h4>
+      <p style="font-size:1.3em;font-weight:700;color:var(--ink)">~11.5–12.2 lakh BDT</p>
+      <p style="font-size:0.85em;color:var(--muted)">Tuition + 2× admission fees + textbooks</p>
+    </div>
+    <div class="card green">
+      <div class="card-label">With 50% tuition reduction every year</div>
+      <h4>Total 5-Year Education Cost</h4>
+      <p style="font-size:1.3em;font-weight:700;color:var(--green)">~6–7 lakh BDT</p>
+      <p style="font-size:0.85em;color:var(--green)">Apply for reduction at enrollment — ~20–30% of international students receive it</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 9: MONTHLY BUDGET ══ -->
+<div class="figure-gap" data-figure="2" aria-hidden="true"></div>
+<div class="section" id="monthly">
+  <div class="section-header">
+    <span class="section-num">§ 09</span>
+    <h2>Monthly Budget in Japan</h2>
+  </div>
+
+  <h3>Monthly Income (Part-Time Conbini Work)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Period</th><th>Hours/Week</th><th>Wage/Hour</th><th>Monthly Income</th></tr></thead>
+      <tbody>
+        <tr><td>During semester</td><td>28 hrs</td><td>¥1,200</td><td class="amt">~¥134,400</td></tr>
+        <tr><td>During holidays</td><td>40 hrs</td><td>¥1,200</td><td class="amt">~¥192,000</td></tr>
+        <tr class="highlight-green"><td colspan="3"><strong>Annual average (10 months semester + 2 holidays)</strong></td><td class="amt">~¥144,000/month</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout blue">Optional: <strong>JASSO Scholarship</strong> adds +¥48,000/month on top of part-time income.</div>
+
+  <h3>Monthly Living Costs (Dormitory Plan, Per Person)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th>Monthly Cost (¥)</th><th>BDT (~)</th></tr></thead>
+      <tbody>
+        <tr><td>Dormitory rent</td><td>700</td><td class="amt">৳490</td></tr>
+        <tr><td>Dormitory other fees</td><td>12,200</td><td class="amt">৳8,540</td></tr>
+        <tr><td>Self-cooked food</td><td>20,000</td><td class="amt">৳14,000</td></tr>
+        <tr><td>Water / gas / electricity</td><td colspan="2">Included in dorm</td></tr>
+        <tr><td>Transport (bicycle maintenance)</td><td>~500</td><td class="amt">৳350</td></tr>
+        <tr><td>Mobile + internet</td><td>~5,000</td><td class="amt">৳3,500</td></tr>
+        <tr><td>National health insurance</td><td>~1,500–2,000</td><td class="amt">৳1,050–1,400</td></tr>
+        <tr><td>Misc (toiletries, etc.)</td><td>~3,000</td><td class="amt">৳2,100</td></tr>
+        <tr class="total"><td><strong>TOTAL MONTHLY COSTS</strong></td><td><strong>~¥43,000–45,000</strong></td><td class="amt"><strong>~৳30,000–31,500</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Monthly Savings by Scenario</h3>
+  <div class="scenario-row">
+    <div class="scenario-chip best">
+      <span class="label">🌟 Best Case</span>
+      <div class="yen">~¥143,000</div>
+      <div class="bdt">~৳100,000/month</div>
+      <div style="font-size:0.72em;color:#065f46;margin-top:6px">50% reduction + JASSO</div>
+    </div>
+    <div class="scenario-chip good">
+      <span class="label">👍 Good</span>
+      <div class="yen">~¥119,000</div>
+      <div class="bdt">~৳83,000/month</div>
+      <div style="font-size:0.72em;color:#166534;margin-top:6px">JASSO only, no reduction</div>
+    </div>
+    <div class="scenario-chip fair">
+      <span class="label">🤝 Fair</span>
+      <div class="yen">~¥76,000</div>
+      <div class="bdt">~৳53,000/month</div>
+      <div style="font-size:0.72em;color:var(--warn);margin-top:6px">50% reduction, no JASSO</div>
+    </div>
+    <div class="scenario-chip worst">
+      <span class="label">⚠️ Worst</span>
+      <div class="yen">~¥35,000</div>
+      <div class="bdt">~৳24,500/month</div>
+      <div style="font-size:0.72em;color:var(--accent);margin-top:6px">No reduction, no JASSO</div>
+    </div>
+  </div>
+  <div class="callout green"><strong>Even in the WORST CASE, monthly savings are positive. You will not go broke. This dream is financially feasible.</strong></div>
+</div>
+
+<!-- ══ SECTION 10: SCHOLARSHIPS ══ -->
+<div class="section" id="scholarships">
+  <div class="section-header">
+    <span class="section-num">§ 10</span>
+    <h2>Scholarships & Financial Aid</h2>
+  </div>
+
+  <h3>A. MEXT (文部科学省) — Government Scholarship</h3>
+  <div class="card green">
+    <ul class="plain">
+      <li>Monthly stipend: ¥117,000 + full tuition waiver + round-trip airfare</li>
+      <li><strong>Embassy route (undergrad/KOSEN), corrected:</strong> the embassy's published Science-group requirement is GPA 5.00 in both SSC & HSC — a confirmed screening line, not a soft preference. SSC 4.44 sits below it. Still free to apply (low-odds lottery), but shouldn't be treated as the main plan. Update 29 Sept 2026: informal reports show exceptions for a diploma student (CGPA 3.78/4.00) and for HSC 4.50 — see §04 Field Reports (reference only).</li>
+      <li>KOSEN direct recommendation: some KOSEN take international students outside the embassy quota, bypassing this GPA screen — research each school individually</li>
+      <li><strong>Master's route (University Recommendation):</strong> uses Bachelor's CGPA (≥2.30/3.00 MEXT scale) instead of SSC/HSC — realistic path after finishing a Bachelor's degree first</li>
+    </ul>
+  </div>
+
+  <h3>B. JASSO Monbukagakusho Honors Scholarship</h3>
+  <div class="card">
+    <ul class="plain">
+      <li>Monthly stipend: ¥48,000</li>
+      <li>Duration: 12 months (renewable annually — must reapply)</li>
+      <li>Eligibility: JLPT N2+ or EJU 200+, GPA ≥ 2.30, financial need</li>
+      <li>Application: Through your KOSEN after enrollment</li>
+      <li>Pre-arrival track: Apply via EJU result before arriving</li>
+      <li>One full year = ¥576,000 total. Renewable if GPA is maintained.</li>
+    </ul>
+  </div>
+
+  <h3>C. KOSEN Tuition Reduction (授業料免除)</h3>
+  <div class="card">
+    <ul class="plain">
+      <li>50% reduction: For students with financial need + decent GPA</li>
+      <li>100% waiver: Rare — usually MEXT recipients</li>
+      <li>Application: Each KOSEN independently — apply at enrollment</li>
+      <li>~20–30% of international students at national KOSEN receive this</li>
+    </ul>
+  </div>
+
+  <h3>D. Bangladesh Probashi Kallyan Bank Student Loan</h3>
+  <div class="card warn">
+    <ul class="plain">
+      <li>Maximum: 10 lakh BDT | Interest rate: 11%/year | Repayment: up to 3 years</li>
+      <li>No collateral required (for language/skill training abroad)</li>
+      <li>Use: Cover visa bank balance + first year costs</li>
+      <li>Monthly repayment on 10 lakh over 3 years: ~৳32,700/month</li>
+      <li>Confirm with the bank that KOSEN qualifies under their scheme</li>
+    </ul>
+  </div>
+
+  <h3>E. Other Scholarships — Researched July 2026</h3>
+
+  <div class="callout red">⚠️ <strong>Common wall for all four below:</strong> each requires "12 years of formal education" (or MEXT-recognized equivalent) for direct undergraduate entry. Shahriya's path is 10 years (SSC) + 4-year Diploma = 14 total years, but not the specific "12 years of general/secondary schooling" these programs mean — no HSC. Kyoto iUP's own FAQ mentions an "Eligibility Screening Process" for applicants with less than 12 years, but this isn't a guaranteed path and needs direct confirmation with each school — don't assume either way. This is exactly the gap the KOSEN 3rd-year transfer route (Section 2) was built to avoid, since KOSEN explicitly accepts 11+ years (SSC + Diploma qualifies). All four become realistic again at the Master's level once a Bachelor's is completed, since graduate admission is normally judged on the Bachelor's record, not SSC/HSC.</div>
+
+  <div class="card">
+    <div class="card-label">KUAS E-Scholarship (Kyoto University of Advanced Science)</div>
+    <ul class="plain">
+      <li>Program: Faculty of Engineering (Mechanical, Electrical, Robotics, Mechatronics, Computer Engineering)</li>
+      <li>Scholarship: Super KUAS (100% tuition + admission fee waiver + ~¥1.2M/year stipend) or 30/50/100% tuition reduction tiers</li>
+      <li>Undergraduate entry requires 12 years of standard education — same barrier as above for the diploma path</li>
+      <li>Selection: high school transcripts, English proficiency (IELTS/TOEFL), personal statement, interview</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-label">Fast Retailing Foundation Scholarship (Uniqlo)</div>
+    <ul class="plain">
+      <li>Covers selected English-taught undergraduate programs (e.g. UTokyo PEAK, Kyoto iUP, Waseda, Tokyo Tech GSEP)</li>
+      <li>Full tuition, admission fees, living allowance (~¥120,000/month), travel allowance</li>
+      <li>Selection: engineering/leadership interest, entrance test performance, interviews — inherits the 12-year requirement of whichever partner program it's tied to</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-label">Tohoku University — FGL Program (IMAC-U)</div>
+    <ul class="plain">
+      <li>Program: International Mechanical and Aerospace Engineering Course, taught in English</li>
+      <li>President's Fellowship: 100% tuition waiver + recommendation for MEXT University Track or JASSO</li>
+      <li>Requirements: SAT or EJU, IELTS/TOEFL, high school transcript, online entrance exam — same 12-year secondary-education expectation</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-label">Kyoto University iUP (International Undergraduate Program)</div>
+    <ul class="plain">
+      <li>Program: Civil, Mechanical, or Electrical/Electronic Engineering, 4.5 years (6-month prep + 4-year degree), taught in English initially</li>
+      <li>Full or partial tuition exemption + stipend up to ¥120,000/month for 4 years</li>
+      <li>Requires 12 years of education (or MEXT-recognized equivalent, e.g. IB) — official FAQ does mention a separate Eligibility Screening Process for &lt;12-year cases, worth emailing the iUP Admissions Office to ask about directly</li>
+      <li>Requirements: entrance screening test, interview, high school academic records</li>
+    </ul>
+  </div>
+
+  <h3>F. Other Scholarships to Research</h3>
+  <ul class="plain">
+    <li>ROTARY Scholarship (Rotary International)</li>
+    <li>OISCA Scholarship</li>
+    <li>Kansai universities' own international student discounts (20–50%)</li>
+    <li>Toyota Foundation, Mitsubishi Corporation scholarships</li>
+    <li>Some KOSEN offer internal grants — ask each school directly</li>
+  </ul>
+</div>
+
+<!-- ══ SECTION 11: EJU DELHI TRIP ══ -->
+<div class="section" id="eju">
+  <div class="section-header">
+    <span class="section-num">§ 11</span>
+    <h2>EJU Delhi Trip Plan (6 Days) — Budget: ৳60,000</h2>
+  </div>
+  <p>EJU (Japan University Admission test) is sat at authorized centers — the nearest is in New Delhi, India. Here's the 6-day trip budget.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Expense Type</th><th>Cost (BDT)</th><th>Source & Notes</th></tr></thead>
+      <tbody>
+        <tr><td>EJU exam fee (3 subjects)</td><td class="amt">৳2,000</td><td>MOSAI official fee ₹1,350 (~৳1,850) + ৳150 bank charge buffer</td></tr>
+        <tr><td>India visa (IVAC processing fee)</td><td class="amt">৳1,500</td><td>IVAC Bangladesh official. Visa fee itself is free.</td></tr>
+        <tr><td>Dhaka–Delhi round trip flight</td><td class="amt">৳25,000</td><td>Trip.com: round trip from $163. Priced higher for June fluctuation.</td></tr>
+        <tr><td>Hostel (5 nights, shared dorm)</td><td class="amt">৳10,000</td><td>Delhi dorm bed $10–25/night. 5 nights ≈ ৳7,000–17,500. Mid-range.</td></tr>
+        <tr><td>Food (6 days)</td><td class="amt">৳6,000</td><td>Budget restaurants ~₹350–500/meal. 6 days ≈ ৳3,500–5,500 + buffer.</td></tr>
+        <tr><td>Local transport + SIM + misc</td><td class="amt">৳5,000</td><td>Metro + auto + Airtel/Jio SIM (3-day plan)</td></tr>
+        <tr><td>Emergency fund</td><td class="amt">৳10,500</td><td>Flight delay, medical, any unexpected cost</td></tr>
+        <tr class="total"><td><strong>TOTAL</strong></td><td class="amt"><strong>৳60,000</strong></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout gold">⚠️ <strong>Corrected:</strong> EJU is NOT required for the MEXT scholarship application itself. But for the self-funded KOSEN route (Section 2), <strong>EJU is the core, mandatory requirement</strong> — it is not an optional alternative to JLPT. JLPT is the one that's optional here, only counted if voluntarily submitted. Required EJU subjects: Japanese as a Foreign Language, 2 of Physics/Chemistry/Biology, and Math Course 2 — all sat in <strong>Japanese medium</strong>, since the KOSEN joint exam does not accept English-medium EJU scores.</div>
+</div>
+
+<!-- ══ SECTION 12: VISA ══ -->
+<div class="section" id="visa">
+  <div class="section-header">
+    <span class="section-num">§ 12</span>
+    <h2>Visa & Legal Requirements</h2>
+  </div>
+
+  <h3>Step 1 — COE (Certificate of Eligibility / 在留資格認定証明書)</h3>
+  <div class="card">
+    <p>Your KOSEN applies on your behalf to Japan Immigration. Processing time: 1–3 months. Documents YOU must provide to KOSEN:</p>
+    <ul class="check">
+      <li class="done">Passport copy</li>
+      <li class="done">Passport-size photos</li>
+      <li class="done">Diploma certificate (original or notarized copy)</li>
+      <li class="done">Diploma transcript / all semester marks (GPA proof)</li>
+      <li class="done">JLPT N2/N3 certificate copy</li>
+      <li class="done">Bank deposit certificate (sponsor's account)</li>
+      <li class="done">Sponsor letter (parent stating they will fund your study)</li>
+      <li class="done">Sponsor's income proof (job certificate, tax documents)</li>
+      <li class="done">Relationship certificate (father-son)</li>
+    </ul>
+  </div>
+
+  <h3>Step 2 — Student Visa (Japan Embassy, Dhaka via VFS Global)</h3>
+  <div class="card">
+    <ul class="plain">
+      <li>Bring COE to Japan Embassy via VFS Global, Dhaka</li>
+      <li>Include part-time work permission form (資格外活動許可申請書) — apply WITH visa!</li>
+      <li>Processing time: 5–10 working days</li>
+      <li>Visa fee: Free for Bangladeshis</li>
+      <li>Visa validity: Up to 4 years 3 months (renewed every 1–2 years)</li>
+    </ul>
+  </div>
+
+  <h3>Step 3 — Bank Balance for Visa (Show Money)</h3>
+  <div class="card warn">
+    <ul class="plain">
+      <li>Amount to SHOW (not spend): <strong>14–18 lakh BDT</strong> (~¥2,000,000–2,500,000)</li>
+      <li>Your sponsor (parent) shows this in their account for 3–6 months before visa application</li>
+      <li>This money stays in Bangladesh — you only bring the 5 lakh BDT you actually need to spend</li>
+      <li>When renewing visa in Japan: show Japanese bank account statement (part-time income deposits)</li>
+    </ul>
+  </div>
+
+  <h3>National Health Insurance (国民健康保険)</h3>
+  <ul class="plain">
+    <li>Mandatory for all foreign students staying 3+ months</li>
+    <li>Monthly cost in Kyoto: ~¥1,500–2,000</li>
+    <li>Covers 70% of medical expenses (you pay only 30%)</li>
+    <li>Register at city hall after arriving — bring passport, residence card, address proof</li>
+  </ul>
+
+  <h3>Part-Time Work Permission (資格外活動許可)</h3>
+  <div class="callout red">
+    <strong>Legal limits:</strong> 28 hours/week during semester, 40 hours/week during holidays. Exceeding limits = visa cancellation risk. Do NOT do it. Apply this permission WITH your visa application in Bangladesh — don't wait until you're in Japan.
+  </div>
+</div>
+
+<!-- ══ SECTION 13: DORMITORY ══ -->
+<div class="figure-gap" data-figure="3" aria-hidden="true"></div>
+<div class="section" id="dorm">
+  <div class="section-header">
+    <span class="section-num">§ 13</span>
+    <h2>Dormitory Life — Maizuru KOSEN</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-label" style="color:var(--ink2)">Dormitory Name</div>
+    <h4>鶴友寮 (Kakuyū-ryō)</h4>
+    <ul class="plain">
+      <li>~580 students live here (~70% of total student body)</li>
+      <li>Both local and international students</li>
+      <li>2-person room available — you and your friend can request together</li>
+      <li>Apply for dormitory at the same time as enrollment application</li>
+    </ul>
+  </div>
+
+  <h3>Room Costs (2026 Data)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>2-person room monthly rent</td><td class="amt">¥700/month</td></tr>
+        <tr><td>Other monthly dormitory fees</td><td class="amt">¥12,200/month</td></tr>
+        <tr><td>Daily dining hall (3 meals)</td><td class="amt">~¥1,080/day (if using)</td></tr>
+        <tr><td>Annual student union fee</td><td class="amt">¥2,400/year</td></tr>
+        <tr class="highlight-gold"><td>3 months dining hall (if you use it)</td><td class="amt">~¥97,200 total</td></tr>
+        <tr class="highlight-green"><td>3 months self-cooking (recommended)</td><td class="amt">~¥60,000 total — saves ¥37,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-label" style="color:var(--green)">What's included</div>
+      <ul class="plain">
+        <li>Shared laundry machines (no need to buy)</li>
+        <li>Shared shower rooms</li>
+        <li>Common study rooms</li>
+        <li>Internet connection</li>
+        <li>Heating systems (important for Kyoto winters)</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <div class="card-label">Dormitory rules (strict but helpful)</div>
+      <ul class="plain">
+        <li>Morning and evening roll calls (点呼)</li>
+        <li>Fixed meal and bath times</li>
+        <li>No desktop computers — laptops only ✅</li>
+        <li>Strict quiet hours</li>
+        <li>These rules build discipline</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>What to Bring / Buy on Arrival</h3>
+  <ul class="plain">
+    <li>Bedding (pillow, duvet/futon, sheets) — available from Daiso 100-yen shop</li>
+    <li>Personal toiletries</li>
+    <li>Cooking utensils if self-cooking (small pot, pan — 100-yen shop)</li>
+    <li>Slippers (required indoors)</li>
+    <li>Padlock for personal locker</li>
+  </ul>
+</div>
+
+<!-- ══ SECTION 14: PART-TIME WORK ══ -->
+<div class="section" id="work">
+  <div class="section-header">
+    <span class="section-num">§ 14</span>
+    <h2>Part-Time Work Strategy</h2>
+  </div>
+
+  <div class="split"><div class="split-col"><h3>Option A — Conbini (Convenience Store) ⭐ Start Here</h3>
+  <div class="card green">
+    <ul class="plain">
+      <li>Who hires: 7-Eleven, FamilyMart, Lawson — all actively hire foreigners</li>
+      <li>Kyoto hourly wage: ¥1,100–1,425 (daytime), higher at night</li>
+      <li>Night shift (22:00–05:00): +25% bonus</li>
+      <li>N3 Japanese is sufficient</li>
+      <li>Timeline: Apply Week 2–3 after arrival → start by Week 3–4</li>
+      <li>⚠️ First salary arrives around 25th of the FOLLOWING month — bring enough for 2 full months without income</li>
+    </ul>
+  </div>
+
+  </div><div class="constel" aria-hidden="true"></div><div class="split-col"><h3>Option B — IT / CST-Related Work (Higher Pay)</h3>
+  <div class="card">
+    <ul class="plain">
+      <li>Web development, programming support, system engineering</li>
+      <li>Kyoto wage: ¥1,200–2,200/hour (30–40% more than conbini)</li>
+      <li>Requires N2 + portfolio / skills demonstration</li>
+      <li>Takes 2–4 weeks to find — but worth pursuing after N2 confirmed</li>
+      <li>Strategy: Start conbini for immediate income → switch to IT once stable</li>
+    </ul>
+  </div>
+
+  </div></div>
+  <h3>Where to Find Jobs</h3>
+  <ul class="plain">
+    <li>Townwork (タウンワーク) — website</li>
+    <li>Baitoru (バイトル) — app</li>
+    <li>MyNavi Baito (マイナビバイト) — app</li>
+    <li>Walk into any conbini and ask about アルバイト募集</li>
+    <li>Filter searches for 留学生歓迎 (international students welcome)</li>
+    <li>Bring JLPT certificate + Japanese-format resume (履歴書)</li>
+  </ul>
+</div>
+
+<!-- ══ SECTION 15: 5-YEAR PROJECTION ══ -->
+<div class="section" id="projection">
+  <div class="section-header">
+    <span class="section-num">§ 15</span>
+    <h2>5-Year Financial Projection</h2>
+  </div>
+  <div class="callout blue"><strong>Assumptions:</strong> Conbini part-time avg ¥144,000/month. Dormitory + self-cooking avg ¥45,000/month living cost. First year tuition paid from Bangladesh. Annual tuition (¥234,600) divided and subtracted from monthly savings.</div>
+
+  <div class="split"><div class="split-col"><h3>Scenario A — Best Case (50% Reduction + JASSO Every Year)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Year</th><th>Course</th><th>Annual Savings (¥)</th><th>Annual Savings (BDT)</th></tr></thead>
+      <tbody>
+        <tr class="year1"><td>1</td><td>Regular Year 3</td><td>~¥1,226,100</td><td class="amt save">~৳858,000</td></tr>
+        <tr class="year2"><td>2</td><td>Regular Year 4</td><td>~¥1,166,700</td><td class="amt save">~৳817,000</td></tr>
+        <tr class="year3"><td>3</td><td>Regular Year 5</td><td>~¥1,166,700</td><td class="amt save">~৳817,000</td></tr>
+        <tr class="year4"><td>4</td><td>Advanced Year 1</td><td>~¥1,022,100</td><td class="amt save">~৳715,000</td></tr>
+        <tr class="year5"><td>5</td><td>Advanced Year 2</td><td>~¥1,166,700</td><td class="amt save">~৳817,000</td></tr>
+        <tr class="total highlight-green"><td colspan="2"><strong>Total 5-Year Savings</strong></td><td><strong>~¥54 lakh</strong></td><td class="amt save"><strong>~৳37.8 lakh</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  </div><div class="constel" aria-hidden="true"></div><div class="split-col"><h3>Scenario B — Worst Case (No Reduction, No JASSO)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Year</th><th>Course</th><th>Annual Savings (¥)</th><th>Annual Savings (BDT)</th></tr></thead>
+      <tbody>
+        <tr class="year1"><td>1</td><td>Regular Year 3</td><td>~¥500,200</td><td class="amt">~৳350,000</td></tr>
+        <tr class="year2"><td>2</td><td>Regular Year 4</td><td>~¥413,400</td><td class="amt">~৳289,000</td></tr>
+        <tr class="year3"><td>3</td><td>Regular Year 5</td><td>~¥413,400</td><td class="amt">~৳289,000</td></tr>
+        <tr class="year4"><td>4</td><td>Advanced Year 1</td><td>~¥328,800</td><td class="amt">~৳230,000</td></tr>
+        <tr class="year5"><td>5</td><td>Advanced Year 2</td><td>~¥413,400</td><td class="amt">~৳289,000</td></tr>
+        <tr class="total"><td colspan="2"><strong>Total 5-Year Savings</strong></td><td><strong>~¥20.7 lakh</strong></td><td class="amt"><strong>~৳14.5 lakh</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  </div></div>
+  <h3>After Graduation — Salary Trajectory</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Stage</th><th>Monthly Salary (¥)</th><th>BDT (~)</th></tr></thead>
+      <tbody>
+        <tr><td>Starting (Associate Degree — after Year 3)</td><td>~¥208,000</td><td class="amt save">~৳145,000</td></tr>
+        <tr><td>Starting (Bachelor's via Advanced Course)</td><td>~¥230,000–250,000</td><td class="amt save">~৳161,000–175,000</td></tr>
+        <tr><td>3–5 years IT experience</td><td>¥500,000–750,000</td><td class="amt save">~৳350,000–525,000</td></tr>
+        <tr><td>Senior engineer (10+ years)</td><td>up to ¥1,100,000</td><td class="amt save">~৳770,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ SECTION 16: FIRST WEEK ══ -->
+<div class="section" id="firstweek">
+  <div class="section-header">
+    <span class="section-num">§ 16</span>
+    <h2>First Week in Japan — Checklist</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>📅 Day 1–2</h4>
+      <ul class="check">
+        <li>Get Residence Card (在留カード) at immigration counter</li>
+        <li>Buy prepaid SIM or activate mobile plan</li>
+        <li>Get to KOSEN / dormitory</li>
+        <li>Register with dormitory office</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>📅 Day 3–5</h4>
+      <ul class="check">
+        <li>Register at local city hall (市役所) — required within 14 days</li>
+        <li>Apply for National Health Insurance at city hall</li>
+        <li>Open bank account — Japan Post Bank (ゆうちょ銀行) easiest for newcomers</li>
+        <li>Set up mobile payment (PayPay) if needed</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>📅 Day 5–7</h4>
+      <ul class="check">
+        <li>Buy second-hand bicycle (check school notice boards, Mercari, Janpara)</li>
+        <li>Register bicycle at police station or bike shop (¥500)</li>
+        <li>Explore campus: library, computer rooms, labs</li>
+        <li>Start scouting conbini / restaurant jobs nearby</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>📅 Week 2–3</h4>
+      <ul class="check">
+        <li>Apply for conbini jobs (Townwork app or walk in)</li>
+        <li>Complete KOSEN enrollment paperwork</li>
+        <li>Apply for JASSO scholarship (through international office)</li>
+        <li>Apply for tuition reduction (through student affairs office)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 17: MONEY SAVING ══ -->
+<div class="figure-gap" data-figure="4" aria-hidden="true"></div>
+<div class="section" id="saving">
+  <div class="section-header">
+    <span class="section-num">§ 17</span>
+    <h2>Money-Saving Methods in Japan</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>🍚 Food</h4>
+      <ul class="plain">
+        <li>Self-cook 90% of meals — rice + eggs + vegetables = ¥300–500/day</li>
+        <li>Supermarket after 7–8 PM: Prepared food 20–50% off (look for 割引 or 見切り品 stickers)</li>
+        <li>Buy in bulk at Gyomu Super (COSTCO-equivalent)</li>
+        <li>KOSEN cafeteria is subsidized — use occasionally</li>
+        <li>Never eat at restaurants regularly — ¥800–1,500 per meal</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🚲 Transport</h4>
+      <ul class="plain">
+        <li>Second-hand bicycle is primary transport — only ~¥500/month maintenance</li>
+        <li>IC card (ICOCA for Kansai) for long trips — top up as needed</li>
+        <li>Student commuter pass if KOSEN is far from dormitory</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🛒 Shopping</h4>
+      <ul class="plain">
+        <li>Daiso (100-yen shop): Covers 80% of daily necessities</li>
+        <li>ドン・キホーテ (Don Quijote): Cheap groceries and goods at night</li>
+        <li>Mercari (app): Second-hand bikes, books, kitchenware</li>
+        <li>Yahoo Auctions: Another great second-hand platform</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>📚 Study Materials</h4>
+      <ul class="plain">
+        <li>Borrow textbooks from library before buying</li>
+        <li>Buy used textbooks from seniors (dormitory notice boards)</li>
+        <li>Japanese used bookstores (古本屋, Recycle Book Store)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 18: LIFE IN KYOTO ══ -->
+<div class="section" id="kyoto">
+  <div class="section-header">
+    <span class="section-num">§ 18</span>
+    <h2>Life in Kyoto / Maizuru</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-label" style="color:var(--ink2)">About Maizuru</div>
+    <p>Maizuru is a small coastal city in northern Kyoto Prefecture — about 1.5 hours from central Kyoto city by train. Quieter, more nature, less crowd — perfect for the lifestyle you wanted. Not a tourist city: more authentic, slower pace of life. Access to mosque in Kyoto city proper.</p>
+  </div>
+
+  <h3>Seasons & What to Pack</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Season</th><th>Months</th><th>Weather</th><th>What to Pack</th></tr></thead>
+      <tbody>
+        <tr><td>🌸 Spring</td><td>March–May</td><td>Beautiful, sakura season, warm</td><td>Light layers, rain jacket</td></tr>
+        <tr><td>☀️ Summer</td><td>June–August</td><td>Hot and humid — 35°C+ possible</td><td>Light breathable clothing</td></tr>
+        <tr><td>🍂 Autumn</td><td>September–November</td><td>Cool and stunning, leaves turn red</td><td>Light to medium jacket</td></tr>
+        <tr><td>❄️ Winter</td><td>December–February</td><td>Cold — Maizuru coast gets snow sometimes</td><td>Heavy coat + thermals</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Religion (Islam)</h3>
+  <ul class="plain">
+    <li>Halal food: Available in Kyoto city. Maizuru may be limited — cook your own food for full control.</li>
+    <li>Online shopping (Amazon Japan) has halal items</li>
+    <li>Kyoto has a Muslim prayer space — confirm location closer to arrival</li>
+  </ul>
+
+  <h3>Building Friendships</h3>
+  <ul class="plain">
+    <li>70% of your dormitory neighbours are also KOSEN students</li>
+    <li>Join a club (部活 or 同好会) — this is how friendships form in Japan</li>
+    <li>Technology or engineering clubs are natural fits for CST background</li>
+    <li>Your friend being there already gives you a huge advantage</li>
+  </ul>
+</div>
+
+<!-- ══ SECTION 19: AFTER KOSEN ══ -->
+<div class="section" id="after">
+  <div class="section-header">
+    <span class="section-num">§ 19</span>
+    <h2>After KOSEN — Paths Forward</h2>
+  </div>
+
+  <div class="card green">
+    <div class="card-label">Option A — Work in Japan (Most Likely)</div>
+    <ul class="plain">
+      <li>After Advanced Course: Convert student visa to work visa (技術・人文知識・国際業務)</li>
+      <li>Japan's IT industry has a massive shortage of engineers — foreigners welcome</li>
+      <li>Starting salary (Bachelor's): ¥230,000–250,000/month (~৳161,000–175,000)</li>
+      <li>Within 5 years of work experience: ¥500,000–750,000/month possible</li>
+      <li>KOSEN graduates have ~100% employment rates — many major companies recruit directly from KOSEN</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-label" style="color:var(--ink2)">Option B — Permanent Residence (長期目標)</div>
+    <ul class="plain">
+      <li>PR (永住権): the standard route is 10 years in Japan. As a Highly Skilled Professional it drops to <strong>3 years (70+ points)</strong> or <strong>1 year (80+ points)</strong>. Full route and points math in <a href="#pr">§ 20</a></li>
+      <li>Years as a student count toward the standard 10-year route (part of them must be on a work or residence status)</li>
+      <li>PR = full freedom to work anywhere, no visa renewal stress</li>
+    </ul>
+  </div>
+
+  <div class="card warn">
+    <div class="card-label">Option C — Return to Bangladesh</div>
+    <ul class="plain">
+      <li>A Japanese engineering degree is highly valued in Bangladesh</li>
+      <li>Japanese language skills open doors: Grameen Phone, Fujitsu, Toyota Bangladesh, etc.</li>
+      <li>Even if everything else fails: degree + experience = strong career at home</li>
+      <li>Repay parents. Move forward. This is not failure.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══ SECTION 20: PERMANENT RESIDENCY ══ -->
+<div class="figure-gap" data-figure="5" aria-hidden="true"></div>
+<div class="section" id="pr">
+  <div class="section-header">
+    <span class="section-num">§ 20</span>
+    <h2>Permanent Residency — The Long Game</h2>
+  </div>
+
+  <div class="callout green">
+    <strong>The corrected number:</strong> earlier versions of this plan said PR takes 10 years, "maybe 5". Under the Highly Skilled Professional (HSP, 高度専門職) points system it is <strong>3 years at 70+ points and 1 year at 80+ points</strong>. Your route — Year 3 transfer, Advanced Course, Bachelor's, then an IT job — is exactly the profile this system rewards. Figures below were checked against the Immigration Services Agency (ISA) points Q&amp;A, April 2026.
+  </div>
+
+  <h3>The route, step by step <span class="date-tag">Added 21 Oct 2026</span></h3>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-phase">Study years<br><span style="font-weight:400;color:var(--muted)">Years 1–5 in Japan</span></div>
+      <div class="tl-content">
+        <div class="items">
+          <div class="item">Finish the Advanced Course and take the Bachelor's (学士). The ISA already treats KOSEN graduates as university-equivalent, but holding the degree removes any doubt about your 10 education points.</div>
+          <div class="item">JLPT N2 is already a plan goal. Keep it: it earns up to 10 points (see the warning below) and the job hunt needs it anyway.</div>
+          <div class="item">From day one, pay pension, health insurance and resident tax on time. If you cannot pay pension as a student, ask the city office about the student deferral (学生納付特例) rather than leaving it unpaid.</div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">First job<br><span style="font-weight:400;color:var(--muted)">Years 0–2 of work</span></div>
+      <div class="tl-content">
+        <div class="items">
+          <div class="item">Visa: Engineer/Specialist (技術・人文知識・国際業務). Your degree and IT major meet the education rule, but the job duties must match your major.</div>
+          <div class="item">Choose the employer carefully. Large, stable companies are more likely to get you a 5-year period of stay, and some employers add +10 points (government growth-field projects, innovation-support status). Ask about both in interviews.</div>
+          <div class="item">Pass the Fundamental IT Engineer exam (基本情報技術者, FE): +5 points. Start with FE directly; the IT Passport does not count.</div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Build points<br><span style="font-weight:400;color:var(--muted)">Years 2–5 of work</span></div>
+      <div class="tl-content">
+        <div class="items">
+          <div class="item">Apply to change status to HSP (高度専門職1号ロ) as soon as you can show 70 points. HSP comes with a 5-year period of stay automatically.</div>
+          <div class="item">Salary is the biggest lever, and the age tiers are harsh: from age 30 you need ¥5M+ to earn any salary points, from 35 you need ¥6M+. Reach 70 early.</div>
+          <div class="item">Keep evidence for every point: payslips, tax certificates, exam certificates, employer letters.</div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Apply for PR<br><span style="font-weight:400;color:var(--muted)">3 years or 1 year later</span></div>
+      <div class="tl-content">
+        <div class="items">
+          <div class="item">70+ points held for 3 years, or 80+ points held for 1 year. You must also score the threshold on the day you apply; points as they were 3 (or 1) years earlier can prove the period.</div>
+          <div class="item">Bring clean tax, pension and insurance records, household income above the average for your household size, and a travel record without long absences.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Points that apply to you <span class="date-tag">Technical track · 高度専門職1号ロ</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th>Points</th><th>What it means for you</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Education</strong></td><td class="amt">Bachelor's 10<br>Master's 20<br>Doctorate 30</td><td>Your Advanced Course Bachelor's gives 10. A Master's later (for example via MEXT) would give 20.</td></tr>
+        <tr><td><strong>Work experience</strong> (same field)</td><td class="amt">3 yrs 5<br>5 yrs 10<br>7 yrs 15<br>10+ yrs 20</td><td>Only work that matches your HSP activity counts.</td></tr>
+        <tr><td><strong>Annual salary</strong></td><td class="amt">Under 30:<br>¥4M 10 · ¥5M 15 · ¥6M 20<br>¥7M 25 · ¥8M 30 · ¥9M 35<br>¥10M+ 40</td><td>Age 30–34 earns nothing below ¥5M; age 35–39 nothing below ¥6M. Bonuses count; overtime, housing and commuting allowances do not. Below ¥3M a year there is no HSP at all.</td></tr>
+        <tr><td><strong>Age</strong></td><td class="amt">Under 30: 15<br>30–34: 10<br>35–39: 5</td><td>You will graduate around age 26–27, so you start work inside the 15-point band.</td></tr>
+        <tr><td><strong>Japanese ability</strong></td><td class="amt">N1 15<br>N2 10</td><td>Cannot be added to the Japanese-degree bonus below.</td></tr>
+        <tr><td><strong>Degree from a Japanese higher-education institution</strong></td><td class="amt">+10</td><td>To confirm: does the KOSEN Advanced Course Bachelor's qualify? If yes, N2 adds nothing on top (N1 would give 15 instead of 10).</td></tr>
+        <tr><td><strong>IT exams on the Ministry of Justice "IT Notice"</strong></td><td class="amt">5 each</td><td>FE, Applied IT Engineer (AP), the specialist exams. They count with national qualifications, 10 points at most combined.</td></tr>
+        <tr><td><strong>Employer bonuses</strong></td><td class="amt">+10 growth project<br>+10 innovation support</td><td>The employer must prove it. Small and medium enterprises with innovation support can earn a further +10 (check the current rule).</td></tr>
+        <tr class="highlight-gold"><td><strong>Pass marks</strong></td><td class="amt">70 → PR in 3 yrs<br>80 → PR in 1 yr</td><td>Minimum salary ¥3M a year regardless of points.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout red">
+    ⚠️ <strong>Do not count N2 and a Japanese degree together.</strong> The ISA does not allow both. Plan on roughly +10 from one of them, not +20. Several guides online (including the research report this section came from) add them up, and that overstates your score.
+  </div>
+
+  <h3>What it could look like <span class="date-tag">Illustrative · age 30–34 · ~3 yrs of work</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th>Starting low</th><th>Reaches 70</th><th>Reaches 80</th></tr></thead>
+      <tbody>
+        <tr><td>Education (Bachelor's)</td><td class="amt">10</td><td class="amt">10</td><td class="amt">10</td></tr>
+        <tr><td>Age</td><td class="amt">10</td><td class="amt">10</td><td class="amt">10</td></tr>
+        <tr><td>Work experience (3 yrs)</td><td class="amt">5</td><td class="amt">5</td><td class="amt">5</td></tr>
+        <tr><td>Salary</td><td class="amt">¥5M → 15</td><td class="amt">¥6M → 20</td><td class="amt">¥8M → 30</td></tr>
+        <tr><td>Japanese (N2 or Japanese-degree bonus)</td><td class="amt">10</td><td class="amt">10</td><td class="amt">10</td></tr>
+        <tr><td>FE exam</td><td class="amt">0</td><td class="amt">5</td><td class="amt">5</td></tr>
+        <tr><td>Employer bonus</td><td class="amt">0</td><td class="amt">10</td><td class="amt">10</td></tr>
+        <tr class="total"><td><strong>Total</strong></td><td class="amt">50</td><td class="amt">70</td><td class="amt">80</td></tr>
+        <tr class="highlight-green"><td><strong>Result</strong></td><td>Not HSP yet — keep building</td><td>PR after 3 years as HSP</td><td>PR after 1 year as HSP</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The swing factors are salary and the kind of employer, not extra certificates. Your own salary projection in § 15 (¥500,000–750,000 a month after 3–5 years of IT experience) works out to ¥6–9M a year, which is 20–35 salary points.</p>
+
+  <h3>2026–27 rule changes <span class="date-tag">Check again when you apply</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Rule</th><th>What changed</th><th>What it means for you</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Period of stay</strong></td><td>From 1 April 2027, PR applicants generally need the longest period of stay for their visa (5 years for most work visas). A 3-year visa is accepted only under a transitional rule for a first application.</td><td>HSP gives 5 years automatically. On a normal engineer visa, pick an employer likely to get you 5 years.</td></tr>
+        <tr><td><strong>Income test</strong></td><td>Revised guideline of 1 Oct 2026: household income must steadily exceed the average for a household of your size. The income part applies earlier than the rest.</td><td>One more reason salary growth matters.</td></tr>
+        <tr><td><strong>Japanese ability</strong></td><td>For applications from 1 April 2027, roughly B1 is expected (between a high N3 and a low N2). HSP holders and their families are exempt.</td><td>N2 covers you either way.</td></tr>
+        <tr><td><strong>Time abroad</strong></td><td>A single trip of 6 months or more, or 2.5 years or more in total over the last 10 years, counts against you without a good reason.</td><td>Visits home are fine. Avoid stretches near 6 months.</td></tr>
+        <tr><td><strong>Tax, pension, insurance</strong></td><td>Late payments, even if settled later, are treated as a negative.</td><td>Set up automatic payment from the first month.</td></tr>
+        <tr><td><strong>Fees</strong></td><td>From 1 Oct 2026: PR application ¥10,000 → ¥200,000. Visa extension and change fees rise from ¥6,000 to between ¥10,000 and ¥75,000 depending on the period granted.</td><td>Budget for it. The Visa &amp; Legal and Financial sections of this plan do not include the new renewal fees yet.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>These rules will probably change again before you apply. Treat them as the direction of travel: stable income, clean records, Japanese ability, long stable employment.</p>
+
+  <div class="card warn">
+    <div class="card-label">Stretch goal — J-Skip (特別高度人材)</div>
+    <ul class="plain">
+      <li>Needs ¥20M+ a year and either a Master's or 10+ years of experience. PR after 1 year.</li>
+      <li>Only fixed salary and fixed bonuses count. Stock, performance bonuses and allowances do not.</li>
+      <li>The employer has to sponsor it. Not a plan, a ceiling to remember.</li>
+    </ul>
+  </div>
+
+  <div class="callout gold">
+    <strong>Verify before relying on this:</strong> (1) ask an immigration scrivener (行政書士) whether the Advanced Course Bachelor's earns the Japanese-degree +10, before your final year; (2) check the current IT Notice exam list when you book the FE exam; (3) recompute your score with the ISA's official point sheet when you have a real job offer. Everything here is as of October 2026.
+  </div>
+  <p class="fr-note">Sources: <a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_qa.html?lang=en" target="_blank" rel="noopener">ISA Highly Skilled Professional points Q&amp;A (April 2026)</a> · <a href="https://www.moj.go.jp/isa/applications/procedures/eizyuu_00001.html?lang=ja" target="_blank" rel="noopener">ISA permanent residence guideline page</a> · <a href="https://office-tree.jp/blog/immigration/zairyu-tesuryo-neage-kakutei-2026/" target="_blank" rel="noopener">Fee increase, cabinet order 25 Aug 2026 (summary)</a></p>
+</div>
+
+<!-- ══ SECTION 21: FEARS ══ -->
+<div class="section" id="fears">
+  <div class="section-header">
+    <span class="section-num">§ 21</span>
+    <h2>Known Fears & Responses</h2>
+  </div>
+
+  <div class="fear-block">
+    <div class="fear-q"><span class="icon">💭</span> "What if Japan changes? Living costs rise? Doors close?"</div>
+    <div class="fear-a">
+      <p>True. Nothing is permanent. But planning for the worst means surviving it. Even if living costs rise 20%, worst-case savings are still positive. If KOSEN doesn't work out, Japanese universities also accept JLPT N2 holders. Options don't disappear — they just change form.</p>
+    </div>
+  </div>
+
+  <div class="fear-block">
+    <div class="fear-q"><span class="icon">💭</span> "What about our parents? They'll be older. What if they get sick?"</div>
+    <div class="fear-a">
+      <p>This fear is real and it won't go away. It's a sacrifice. But:</p>
+      <ul>
+        <li>Set up remittance early: Even ৳20,000–30,000/month from Japan is significant. More than most local jobs pay.</li>
+        <li>Stay connected: LINE, WhatsApp — cheap international calling from Japan</li>
+        <li>Emergency leave is possible — discuss with KOSEN before going</li>
+        <li>The best way to take care of parents long-term = financial stability. Japan gives that.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="fear-block">
+    <div class="fear-q"><span class="icon">💭</span> "What if results disappoint again despite effort?"</div>
+    <div class="fear-a">
+      <p>You cannot control outcomes. You can only control effort. KOSEN is different from school — practical, hands-on, not just exams. Your CST background is a genuine advantage in KOSEN's engineering curriculum. And your friend will be right beside you.</p>
+    </div>
+  </div>
+
+  <div class="fear-block">
+    <div class="fear-q"><span class="icon">💭</span> "What if we can't find part-time work immediately?"</div>
+    <div class="fear-a">
+      <p>That's exactly why you bring 5 lakh BDT per person — it covers 3–4 months with no income. N3/N2 + conbini = work within 3–4 weeks in most cases. Strategy: apply to 5–10 places simultaneously. One will say yes.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 22: QUICK REF ══ -->
+<div class="figure-gap" data-figure="6" aria-hidden="true"></div>
+<div class="section" id="quickref">
+  <div class="section-header">
+    <span class="section-num">§ 22</span>
+    <h2>Quick Reference Numbers</h2>
+  </div>
+
+  <div class="quick-ref">
+    <div class="qr-item">
+      <div class="qr-label">First 3 months (per person)</div>
+      <div class="qr-val">~৳5 lakh</div>
+      <div class="qr-sub">Plan B (optimized)</div>
+    </div>
+    <div class="qr-item">
+      <div class="qr-label">Bank balance to SHOW for visa</div>
+      <div class="qr-val">14–18 lakh BDT</div>
+      <div class="qr-sub">Sponsor's account (show only)</div>
+    </div>
+    <div class="qr-item">
+      <div class="qr-label">Student loan available</div>
+      <div class="qr-val">Up to 10 lakh BDT</div>
+      <div class="qr-sub">Probashi Kallyan Bank, 11% p.a.</div>
+    </div>
+    <div class="qr-item">
+      <div class="qr-label">Monthly living cost in Japan</div>
+      <div class="qr-val">¥43,000–45,000</div>
+      <div class="qr-sub">~৳30,000–31,500</div>
+    </div>
+    <div class="qr-item">
+      <div class="qr-label">Monthly part-time income (avg)</div>
+      <div class="qr-val">~¥144,000</div>
+      <div class="qr-sub">~৳100,800</div>
+    </div>
+    <div class="qr-item">
+      <div class="qr-label">JASSO scholarship (if received)</div>
+      <div class="qr-val">¥48,000/month</div>
+      <div class="qr-sub">~৳33,600/month</div>
+    </div>
+    <div class="qr-item">
+      <div class="qr-label">Conbini hourly wage (Kyoto)</div>
+      <div class="qr-val">¥1,100–1,425</div>
+      <div class="qr-sub">Higher for night shifts</div>
+    </div>
+    <div class="qr-item">
+      <div class="qr-label">Dormitory rent (2-person)</div>
+      <div class="qr-val">¥700/month</div>
+      <div class="qr-sub">Kaku-ryō, Maizuru KOSEN</div>
+    </div>
+    <div class="qr-item">
+      <div class="qr-label">Annual KOSEN tuition</div>
+      <div class="qr-val">¥234,600</div>
+      <div class="qr-sub">~৳164,000 (no discount)</div>
+    </div>
+    <div class="qr-item">
+      <div class="qr-label">5-year savings — Best Case</div>
+      <div class="qr-val">~৳37.8 lakh</div>
+      <div class="qr-sub">50% reduction + JASSO</div>
+    </div>
+    <div class="qr-item">
+      <div class="qr-label">5-year savings — Worst Case</div>
+      <div class="qr-val">~৳14.5 lakh</div>
+      <div class="qr-sub">No reduction, no JASSO</div>
+    </div>
+    <div class="qr-item">
+      <div class="qr-label">Starting salary (Bachelor's)</div>
+      <div class="qr-val">¥230,000–250,000</div>
+      <div class="qr-sub">~৳161,000–175,000/month</div>
+    </div>
+    <div class="qr-item">
+      <div class="qr-label">PR via HSP points</div>
+      <div class="qr-val">3 yrs / 1 yr</div>
+      <div class="qr-sub">70+ points / 80+ points</div>
+    </div>
+    <div class="qr-item">
+      <div class="qr-label">HSP minimum salary</div>
+      <div class="qr-val">¥3,000,000/yr</div>
+      <div class="qr-sub">Regardless of points</div>
+    </div>
+    <div class="qr-item">
+      <div class="qr-label">PR application fee (from 1 Oct 2026)</div>
+      <div class="qr-val">¥200,000</div>
+      <div class="qr-sub">Was ¥10,000</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 23: DO THIS NOW ══ -->
+<div class="section" id="now">
+  <div class="section-header">
+    <span class="section-num">§ 23</span>
+    <h2>The Most Important Things to Do Right Now</h2>
+  </div>
+
+  <div class="priority-list">
+    <div class="priority-item">
+      <div class="priority-num">1</div>
+      <div class="pri-content">
+        <strong>Study Japanese every single day.</strong>
+        <p>Even 30 minutes helps. This is the single most important thing. Without N3, the entire plan stalls. The study plan says 800 days to N2 — every day you skip is a day lost.</p>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">2</div>
+      <div class="pri-content">
+        <strong>Keep your CGPA above 3.7 — every semester, every subject.</strong>
+        <p>This opens MEXT, JASSO, tuition reduction, and Advanced Course recommendation all at once. It is not optional — it is the financial foundation of this entire plan.</p>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">3</div>
+      <div class="pri-content">
+        <strong>Save money now — even a small amount monthly.</strong>
+        <p>The earlier you start, the less pressure you'll feel before departure. Target: ৳1,000–2,000/month in Year 1, growing to ৳5,000/month by Year 3.</p>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">4</div>
+      <div class="pri-content">
+        <strong>Research and email KOSEN schools directly.</strong>
+        <p>Email 3–4 KOSEN international offices in English. Ask: "Can I apply as a 3rd-year transfer from Bangladesh? What documents do you need?" Their answers will refine this plan.</p>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">5</div>
+      <div class="pri-content">
+        <strong>Build CST projects and put them on GitHub.</strong>
+        <p>A Bangladeshi KOSEN applicant with a working project on GitHub stands out more than one with a perfect GPA alone. Even small things count — start building.</p>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">6</div>
+      <div class="pri-content">
+        <strong>Don't quit on MEXT.</strong>
+        <p>Apply even if the odds seem low. One scholarship changes everything. Keep the dream of MEXT alive alongside the self-funded Plan B.</p>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">7</div>
+      <div class="pri-content">
+        <strong>Stay together.</strong>
+        <p>The friendship that started this dream is also the foundation of the plan. Share meals. Share study. Share stress. Japan is hard alone. Together it's survivable.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CLOSING NOTE ══ -->
+<div class="closing">
+  <div class="quote">
+    "You wrote it yourself: I would rather try and fail than never try at all."
+  </div>
+  <p>This plan is not a guarantee. It is a map. Maps don't guarantee the journey will be easy — they just make it possible to navigate. Every number in this document can change. Japan can change. The cost can go up. A scholarship might come through and make it all easier. Or nothing might go according to plan, and you'll adapt.</p>
+  <p>What doesn't change is the reason you started. A quiet life. Beautiful nature. People who are just human. A place where you can breathe.</p>
+  <p>You have 3 years. Use them.</p>
+  <div class="steps">
+    <div class="step">Every hiragana character you learn is a step.</div>
+    <div class="step">Every yen saved is a step.</div>
+    <div class="step">Every good grade is a step.</div>
+    <div class="step">Every morning you don't give up is a step.</div>
+  </div>
+  <p style="margin-top:28px;color:#a5b4fc;font-size:1.05em;font-weight:700;font-style:italic">Keep walking. 🇯🇵</p>
+</div>
+
+<!-- Final breathing space: the particle field resolves into a quiet conclusion. -->
+<div class="figure-gap" data-figure="7" aria-hidden="true"></div>
+
+</main>
+</div>
+
+<script>
+/* ── Astra particle cosmos ── */
+(function () {
+  var canvas = document.getElementById('cosmos');
+  var ctx = canvas.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W, H, DPR, mobile;
+  var mouse = { x: -9999, y: -9999, tx: 0, ty: 0, sx: 0, sy: 0, dx: 0, dy: 0 };
+  var lastPointer = null;
+  var starRGB = '225,230,255', accentRGB = '255,170,140';
+  var particles = [], bg = [], shapes = [], N;
+
+  function readColors() {
+    var cs = getComputedStyle(document.documentElement);
+    starRGB = cs.getPropertyValue('--star-rgb').trim() || starRGB;
+    accentRGB = cs.getPropertyValue('--star-accent-rgb').trim() || accentRGB;
+  }
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  /* sample points from glyphs drawn offscreen */
+  function textPoints(str, n, font) {
+    var c = document.createElement('canvas'), s = 360;
+    c.width = s * str.length; c.height = s;
+    var g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = font.replace('SIZE', Math.floor(s * 0.82) + 'px');
+    g.fillText(str, c.width / 2, s / 2);
+    var d = g.getImageData(0, 0, c.width, c.height).data, pts = [];
+    for (var y = 0; y < c.height; y += 3) for (var x = 0; x < c.width; x += 3)
+      if (d[(y * c.width + x) * 4 + 3] > 128) pts.push([(x - c.width / 2) / s, (y - s / 2) / s]);
+    var out = [];
+    for (var i = 0; i < n; i++) { var p = pts[(Math.random() * pts.length) | 0] || [0, 0]; out.push([p[0], p[1]]); }
+    return out;
+  }
+  function galaxy(n) {
+    var o = [];
+    for (var i = 0; i < n; i++) {
+      var arm = i % 3, r = i % 10 === 0 ? Math.sqrt(Math.random()) * .14 : Math.pow(Math.random(), 0.7) * 0.62;
+      var a = arm * (Math.PI * 2 / 3) + r * 7.5 + rand(-0.35, 0.35) * (1 - r);
+      var sp = rand(-0.03, 0.03) + (0.06 * (0.62 - r));
+      o.push([Math.cos(a) * r + rand(-sp, sp), (Math.sin(a) * r + rand(-sp, sp)) * 0.45]);
+    }
+    return o;
+  }
+  function fuji(n) {
+    var o = [];
+    for (var i = 0; i < n; i++) {
+      var k = Math.random();
+      if (k < 0.28) { // sun disc outline
+        var a = Math.random() * Math.PI * 2, r = 0.2 + rand(-0.006, 0.006);
+        o.push([0.18 + Math.cos(a) * r, -0.3 + Math.sin(a) * r]);
+      } else if (k < 0.75) { // mountain silhouette
+        var x = rand(-0.62, 0.62), ax = Math.abs(x);
+        var y = ax < 0.09 ? -0.18 + ax * 0.3 : -0.155 + Math.pow(ax - 0.09, 0.85) * 0.75;
+        o.push([x, Math.min(y, 0.34) + rand(-0.004, 0.004)]);
+      } else if (k < 0.9) { // snow cap
+        var sx = rand(-0.2, 0.2), sy = -0.16 + Math.abs(sx) * 0.55 + rand(0, 0.07) * (1 - Math.abs(sx) * 4);
+        o.push([sx, sy]);
+      } else { // horizon
+        o.push([rand(-0.75, 0.75), 0.34 + rand(-0.003, 0.003)]);
+      }
+    }
+    return o;
+  }
+  function sakura(n) {
+    var o = [];
+    for (var i = 0; i < n; i++) {
+      var t = Math.random() * Math.PI * 2;
+      var r = 0.45 * Math.abs(Math.cos(2.5 * t)) + 0.05;
+      var fill = Math.random() < 0.3 ? Math.sqrt(Math.random()) : 1;
+      var notch = 1 - 0.18 * Math.pow(Math.abs(Math.sin(5 * t)), 30);
+      o.push([Math.cos(t - Math.PI / 2) * r * fill * notch, Math.sin(t - Math.PI / 2) * r * fill * notch]);
+    }
+    return o;
+  }
+  /* Saturn: banded golden globe, a tilted ring system with the Cassini division, and Titan. */
+  function planet(n) {
+    var o = [], i = 0, rc = 0.94, rs = 0.34;
+    while (i < n) {
+      var k = Math.random();
+      if (k < 0.36) {
+        var u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+        var au = Math.abs(u);
+        if (((au > 0.26 && au < 0.36) || (au > 0.62 && au < 0.72)) && Math.random() < 0.65) continue;
+        o.push([s * Math.cos(th) * 0.19, u * 0.19]);
+      } else if (k < 0.985) {
+        var a = Math.random() * Math.PI * 2, rPick = Math.random(), rr;
+        if (rPick < 0.46) rr = rand(0.30, 0.40);        // B ring, densest
+        else if (rPick < 0.53) rr = rand(0.425, 0.455); // Cassini division, sparse
+        else rr = rand(0.475, 0.55);                    // A ring
+        if (rr > 0.40 && rr < 0.475 && Math.random() < 0.8) continue;
+        var rx = Math.cos(a) * rr, ry = Math.sin(a) * rr * 0.2;
+        o.push([rx * rc - ry * rs, rx * rs + ry * rc]);
+      } else {
+        var ma = Math.random() * Math.PI * 2, mr = rand(0.04, 0.055);
+        o.push([-0.44 + Math.cos(ma) * mr, 0.38 + Math.sin(ma) * mr * 0.85]);
+      }
+      i++;
+    }
+    return o;
+  }
+
+  /* Torii gate: two inward-leaning pillars, a swept kasagi roof beam, shimaki, nuki tie-beam, centre plaque,
+     stone bases and a short approach path, in the same unit space as the other figures. */
+  function torii(n) {
+    var o = [], i;
+    var kas = function (x) { return -0.285 - 0.075 * Math.pow(Math.abs(x) / 0.52, 2.4); };
+    for (i = 0; i < n; i++) {
+      var k = Math.random(), x, y;
+      if (k < 0.25) { x = rand(-0.52, 0.52); y = kas(x) + rand(0, 0.056); }                       // kasagi
+      else if (k < 0.33) { x = rand(-0.46, 0.46); y = -0.228 + rand(0, 0.036); }                   // shimaki
+      else if (k < 0.45) { x = rand(-0.355, 0.355); y = -0.108 + rand(0, 0.04); }                  // nuki
+      else if (k < 0.80) {                                                                         // hashira
+        var s = Math.random() < 0.5 ? -1 : 1, t = Math.random();
+        var cx = s * (0.245 + 0.03 * t), w = 0.038 + 0.008 * t;
+        x = cx + rand(-w / 2, w / 2); y = -0.20 + t * 0.58;
+      } else if (k < 0.85) { x = rand(-0.034, 0.034); y = rand(-0.228, -0.105); }                  // gakuzuka
+      else if (k < 0.90) {                                                                         // stone bases
+        var sb = Math.random() < 0.5 ? -1 : 1, a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random());
+        x = sb * 0.275 + Math.cos(a) * r * 0.046; y = 0.385 + Math.sin(a) * r * 0.017;
+      } else {                                                                                     // sando, the approach path
+        var side = Math.random() < 0.5 ? -1 : 1, u = Math.pow(Math.random(), 0.8);
+        x = side * (0.085 + u * 0.48); y = 0.398 + u * 0.075;
+      }
+      o.push([x, y - 0.04]);
+    }
+    return o;
+  }
+
+  /* A thin, tilted accretion flow: denser toward the inner edge, with sparse outer matter. */
+  function accretionDisk(n) {
+    var o = [];
+    for (var i = 0; i < n; i++) {
+      var r = 0.18 + Math.pow(Math.random(), 1.55) * 0.46;
+      var a = Math.random() * Math.PI * 2;
+      o.push([r, a, rand(-1, 1)]);
+    }
+    return o;
+  }
+  function diskPoint(q, t, scale) {
+    var r = q[0], a = q[1] + t * 0.46 / Math.pow(r / 0.3, 1.42);
+    var tilt = -0.22, y = Math.sin(a) * r * 0.33 + q[2] * (0.003 + r * 0.018);
+    return [Math.cos(a) * r * Math.cos(tilt) - y * Math.sin(tilt),
+            Math.cos(a) * r * Math.sin(tilt) + y * Math.cos(tilt), Math.sin(a)];
+  }
+  function blackHoleBackdrop(x, y, radius, light) {
+    var h = radius * 3.8, g = ctx.createRadialGradient(x, y, radius * 0.48, x, y, h);
+    g.addColorStop(0, light ? 'rgba(110,39,20,.17)' : 'rgba(251,137,54,.20)');
+    g.addColorStop(.38, light ? 'rgba(177,73,30,.10)' : 'rgba(245,89,32,.11)');
+    g.addColorStop(1, 'rgba(255,100,30,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, h, 0, Math.PI * 2); ctx.fill();
+    ctx.save(); ctx.translate(x, y); ctx.rotate(-0.22);
+    for (var k = 0; k < 4; k++) {
+      ctx.beginPath(); ctx.ellipse(0, 0, radius * (1.65 + k * .27), radius * (.55 + k * .095), 0, 0, Math.PI * 2);
+      ctx.strokeStyle = light ? 'rgba(143,62,28,' + (.055 - k * .01) + ')' : 'rgba(255,132,58,' + (.065 - k * .012) + ')';
+      ctx.lineWidth = radius * (.12 + k * .04); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function blackHoleCore(x, y, radius, light) {
+    var g = ctx.createRadialGradient(x, y, radius * .82, x, y, radius * 1.48);
+    g.addColorStop(0, light ? 'rgba(11,10,15,1)' : 'rgba(0,0,3,1)');
+    g.addColorStop(.63, light ? 'rgba(11,10,15,1)' : 'rgba(0,0,3,1)');
+    g.addColorStop(.72, light ? 'rgba(246,238,218,.94)' : 'rgba(219,233,255,.95)');
+    g.addColorStop(.78, light ? 'rgba(238,150,76,.6)' : 'rgba(255,160,92,.62)');
+    g.addColorStop(.88, 'rgba(255,131,57,.10)');
+    g.addColorStop(1, 'rgba(255,131,57,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, radius * 1.48, 0, Math.PI * 2); ctx.fill();
+    // A broken photon arc above the horizon, rather than a solid planetary ring.
+    ctx.save(); ctx.translate(x, y); ctx.rotate(-.22);
+    ctx.beginPath(); ctx.ellipse(0, 0, radius * 1.13, radius * 1.13, 0, Math.PI * 1.09, Math.PI * 1.87);
+    ctx.strokeStyle = light ? 'rgba(229,130,64,.54)' : 'rgba(255,206,132,.63)';
+    ctx.lineWidth = Math.max(1, radius * .022); ctx.shadowBlur = radius * .3;
+    ctx.shadowColor = light ? 'rgba(191,81,29,.3)' : 'rgba(255,131,49,.55)'; ctx.stroke();
+    ctx.restore();
+  }
+  function build() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    mobile = W < 900;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    N = reduce ? 700 : (mobile ? 900 : 1900);
+    var serif = '300 SIZE "Noto Serif JP", serif';
+    shapes = [galaxy(N), textPoints('日本', N, serif), fuji(N), sakura(N), planet(N), torii(N), accretionDisk(N), textPoints('END', N, '500 SIZE "Cormorant Garamond", serif')];
+    galaxyPolar(); findGaps();
+    particles = [];
+    for (var i = 0; i < N; i++) particles.push({
+      ox: 0, oy: 0, vx: 0, vy: 0,
+      size: Math.random() < 0.055 ? rand(1.2, 1.9) : rand(0.42, 1.12),
+      depth: rand(0.4, 1.3),
+      drift: rand(0.35, 1.5) * (Math.random() < 0.85 ? 1 : -1),
+      lift: rand(-0.35, 0.35),
+      phase: Math.random() * Math.PI * 2, st: Math.random(), ry: Math.random(), side: i % 2 ? 1 : -1, sx: Math.random(), orb: rand(4, 14), spin: rand(0.5, 1.3) * (Math.random() < 0.5 ? 1 : -1),
+      temp: Math.random(), bright: Math.random() < 0.055
+    });
+    bg = [];
+    var nb = mobile ? 210 : 430;
+    for (var j = 0; j < nb; j++) bg.push({ x: Math.random() * W, y: Math.random() * H, r: rand(0.42, 1.22), d: rand(0.1, 0.6), ph: Math.random() * 6.3, temp: Math.random(), bright: Math.random() < .055 });
+  }
+
+  function progress() {
+    var max = document.documentElement.scrollHeight - H;
+    return max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+  }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  var arriveOn = false, arrive = 1; try { arriveOn = !reduce && !sessionStorage.getItem("astra-arrived"); if (arriveOn) { sessionStorage.setItem("astra-arrived", "1"); document.documentElement.classList.add("arriving"); arrive = 0; } } catch (e) {}
+  var lock = [], form = 0, flow = 0, flowV = 0, lastSY = window.scrollY, smoothP = 0, smoothSp = 0, gapC = 0, gaps = [], gal = [], meteors = [], nextMeteor = 7, mainEl = document.querySelector("main"), last = performance.now(), time = 0;
+  function findGaps() { gaps = [].slice.call(document.querySelectorAll(".figure-gap")); }
+  function galaxyPolar() { gal = shapes[0].map(function (s) { var yy = s[1] / 0.45; return [Math.hypot(s[0], yy), Math.atan2(yy, s[0])]; }); }
+  function sstep(x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
+  function stellarRGB(temp, light) {
+    if (light) return temp < .13 ? '137,63,31' : temp > .82 ? '39,73,145' : '48,52,82';
+    if (temp < .13) return '255,171,112';
+    if (temp < .32) return '255,222,177';
+    if (temp > .86) return '170,205,255';
+    if (temp > .68) return '207,224,255';
+    return '240,238,255';
+  }
+  function frame(now) {
+    var dt = Math.min((now - last) / 1000, 0.05); last = now; time += dt;
+    smoothP += (progress() - smoothP) * (1 - Math.exp(-6 * dt));
+    mouse.sx += (mouse.tx - mouse.sx) * (1 - Math.exp(-3 * dt));
+    mouse.sy += (mouse.ty - mouse.sy) * (1 - Math.exp(-3 * dt));
+    mouse.dx *= Math.exp(-19 * dt); mouse.dy *= Math.exp(-19 * dt);
+    ctx.clearRect(0, 0, W, H);
+    if (arrive < 1) { arrive = Math.min(1, time / 1.3); }
+
+    for (var j = 0; j < bg.length; j++) {
+      var b = bg[j];
+      var bx = (b.x - mouse.sx * 18 * b.d + W) % W, by = (b.y - mouse.sy * 18 * b.d - smoothP * 400 * b.d + H * 10) % H;
+      var a = .42 + .38 * (0.5 + 0.5 * Math.sin(time * (.48 + b.d * .55) + b.ph));
+      var brgb = stellarRGB(b.temp, document.documentElement.getAttribute('data-theme') === 'light');
+      ctx.fillStyle = 'rgba(' + brgb + ',' + a.toFixed(3) + ')';
+      if (b.bright) {
+        ctx.fillStyle = 'rgba(' + brgb + ',' + (a * .12).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(bx, by, b.r * 4.2, 0, 6.2832); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(' + brgb + ',' + a.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(bx, by, b.r * (b.bright ? 1.18 : .78), 0, 6.2832); ctx.fill();
+      if (b.bright) { ctx.strokeStyle = 'rgba(' + brgb + ',' + (a * .34).toFixed(3) + ')'; ctx.lineWidth = .5; var bs = 3.5 + b.r * 2.2; ctx.beginPath(); ctx.moveTo(bx - bs, by); ctx.lineTo(bx + bs, by); ctx.moveTo(bx, by - bs * .72); ctx.lineTo(bx, by + bs * .72); ctx.stroke(); }
+    }
+
+    // Rare shooting stars streaking through the background, behind everything.
+    if (!reduce && time > nextMeteor && meteors.length < 2) {
+      var mdir = Math.random() < 0.5 ? 1 : -1;
+      meteors.push({ x: rand(0.12, 0.88) * W, y: rand(-0.05, 0.3) * H, vx: mdir * rand(430, 720), vy: rand(150, 280), life: 0, max: rand(0.9, 1.5) });
+      nextMeteor = time + rand(8, 20);
+    }
+    for (var m = meteors.length - 1; m >= 0; m--) {
+      var mt = meteors[m];
+      mt.life += dt; mt.x += mt.vx * dt; mt.y += mt.vy * dt;
+      if (mt.life > mt.max || mt.x < -80 || mt.x > W + 80 || mt.y > H + 80) { meteors.splice(m, 1); continue; }
+      var lt = document.documentElement.getAttribute('data-theme') === 'light';
+      var mk = mt.life / mt.max, ma = Math.sin(Math.PI * mk) * (lt ? 0.35 : 0.8);
+      var mlen = Math.hypot(mt.vx, mt.vy), tail = 90 + 40 * Math.sin(mk * 3);
+      var tx2 = mt.x - mt.vx / mlen * tail, ty2 = mt.y - mt.vy / mlen * tail;
+      var mg = ctx.createLinearGradient(mt.x, mt.y, tx2, ty2);
+      mg.addColorStop(0, 'rgba(' + (lt ? '120,95,60' : '255,238,214') + ',' + ma.toFixed(3) + ')');
+      mg.addColorStop(1, 'rgba(' + (lt ? '120,95,60' : '255,238,214') + ',0)');
+      ctx.strokeStyle = mg; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(mt.x, mt.y); ctx.lineTo(tx2, ty2); ctx.stroke();
+      ctx.fillStyle = 'rgba(' + (lt ? '120,95,60' : '255,244,226') + ',' + (ma * 0.9).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(mt.x, mt.y, 1.5, 0, 6.2832); ctx.fill();
+    }
+
+    // which figure, and how formed. Forming triggers early, breaking needs extra scroll (hysteresis),
+    // and the last step is animated by time so it settles on its own.
+    var K = shapes.length - 1, BH = K - 1, idx = 0, sy = window.scrollY, tgt = 0.75 * sstep(1 - sy / (H * 0.9));
+    if (sy < H * 0.12) tgt = 1;
+    for (var g = 0; g < gaps.length && g < K; g++) {
+      var gr = gaps[g].getBoundingClientRect(), gt = gr.top, gb = gr.bottom;
+      if (gt < H) idx = g + 1;
+      lock[g] = lock[g] ? !(gt > H * 0.5 || gb < H * 0.62) : (gt < H * 0.2 && gb > H * 0.9);
+      var c = lock[g] ? 1 : 0.75 * (gt > H * 0.2 ? sstep((H - gt) / (H * 0.8)) : sstep(gb / (H * 0.62)));
+      if (c > tgt) tgt = c;
+    }
+    var rate = idx === K ? (tgt > form ? 1.25 : 1.6) : (tgt > form ? 1.9 : 1.55);
+    form += (tgt - form) * (1 - Math.exp(-rate * dt));
+
+    var rawV = Math.max(-4000, Math.min(4000, (sy - lastSY) / Math.max(dt, 0.001))); lastSY = sy;
+    flowV += (rawV - flowV) * (1 - Math.exp(-3.2 * dt));
+    if (!reduce) flow += (flowV + 10) * dt;
+
+    var baseScale = mobile ? Math.min(W, H) * 0.95 : Math.min(W * 0.55, H * 1.05);
+    var scale = (idx === K ? Math.min(W * (mobile ? .30 : .26), H * .62) : baseScale) * (1 + 0.015 * Math.sin(time * 0.7));
+    var cx = idx === 0 && !mobile ? W * 0.62 : W * 0.5, cy = H * 0.5, lcx = W * 0.5;
+    var A = shapes[idx], R = mobile ? 96 : 155, R2 = R * R;
+    var holeX = cx, holeY = cy, holeR = scale * .13, holeForm = idx === BH ? sstep((form - .28) / .58) : 0;
+    var lightTheme = document.documentElement.getAttribute('data-theme') === 'light';
+    if (holeForm > 0.01) { ctx.save(); ctx.globalAlpha = holeForm; blackHoleBackdrop(holeX, holeY, holeR, lightTheme); ctx.restore(); }
+    var nearDisk = [];
+    var yaw = Math.sin(time * 0.25) * 0.05, cw = Math.cos(yaw), sw = Math.sin(yaw);
+
+    for (var i = 0; i < N; i++) {
+      var p = particles[i], x, y, ox = 0, oy = 0;
+      if (idx === 0) { // galaxy keeps spinning, inner disc slightly ahead of the rim
+        var q = gal[i], ang = q[1] + time * 0.14 + 0.35 * Math.sin(time * 0.3) * (1 - Math.min(1, q[0] / 0.62));
+        x = Math.cos(ang) * q[0]; y = Math.sin(ang) * q[0] * 0.45;
+      } else if (idx === BH) { // Kepler-like orbital motion, faster near the event horizon
+        var disk = diskPoint(A[i], reduce ? 0 : time, scale);
+        x = disk[0]; y = disk[1];
+      } else { // formed figure: particles circle their home point
+        x = A[i][0]; y = A[i][1];
+        var th = time * p.spin + p.phase; ox = Math.cos(th) * p.orb; oy = Math.sin(th) * p.orb;
+      }
+      var xs = cx + (x * cw - y * sw) * scale + ox, ys = cy + (x * sw + y * cw) * scale + oy;
+      // loose state: two halves, one along each side, drifting with scroll
+      var v = (((p.ry - flow * p.depth * 0.35 / H) % 1) + 1) % 1;
+      var xl = lcx + p.side * W * (0.30 + 0.20 * p.sx) + Math.sin(time * 0.3 + p.phase) * 18 + Math.sin(v * 9.4 + p.phase) * 26;
+      var yl = -0.1 * H + v * 1.2 * H;
+      var fi = sstep(form * 1.45 - 0.45 * p.st);
+      var px = xl + (xs - xl) * fi - mouse.sx * 4 * p.depth;
+      var py = yl + (ys - yl) * fi + Math.sin(time * 0.6 + p.phase) * 1.4 - mouse.sy * 4 * p.depth;
+      var wrapFade = 1 - (1 - fi) * Math.pow(Math.abs(2 * v - 1), 6);
+
+      // A wider, soft-edged wake briefly scatters nearby stars; the spring restores the figure.
+      var dx = px + p.ox - mouse.x, dy = py + p.oy - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < R2 && !reduce) {
+        var influence = Math.pow(1 - Math.sqrt(d2) / R, 2);
+        var distance = Math.max(1, Math.sqrt(d2));
+        p.vx += mouse.dx * influence * 10 * dt * 60 + dx / distance * influence * 140 * dt;
+        p.vy += mouse.dy * influence * 10 * dt * 60 + dy / distance * influence * 140 * dt;
+      }
+      p.vx += -p.ox * 19 * dt; p.vy += -p.oy * 19 * dt;
+      var damp = Math.exp(-6 * dt); p.vx *= damp; p.vy *= damp;
+      p.ox = Math.max(-42, Math.min(42, p.ox + p.vx * dt));
+      p.oy = Math.max(-42, Math.min(42, p.oy + p.vy * dt));
+
+      var fx = px + p.ox, fy = py + p.oy;
+      if (arrive < 1) { var la = sstep((arrive - p.st * .35) / .65), ea = p.phase * 3.1 + i, er = Math.hypot(W, H) * .62; fx = W * .5 + Math.cos(ea) * er + (fx - W * .5 - Math.cos(ea) * er) * la; fy = H * .5 + Math.sin(ea) * er + (fy - H * .5 - Math.sin(ea) * er) * la; }
+      var tw = .7 + .3 * Math.sin(time * (0.65 + p.depth) + p.phase);
+      var glint = Math.pow(Math.max(0, Math.sin(time * (0.9 + p.depth * .7) + p.phase * 1.7)), 9);
+      var alpha = (0.68 + .38 * tw + .28 * glint) * (0.82 + .18 * fi) * wrapFade;
+      if (idx === K) alpha *= .92 + .08 * Math.sin(time * .45 + p.phase);
+      var sz = p.size * (1 + .34 * glint), rgb = stellarRGB(p.temp, lightTheme);
+      // The denser galactic nucleus reads brighter without turning into a solid light source.
+      var core = idx === 0 ? Math.pow(Math.max(0, 1 - gal[i][0] / .20), 1.5) * fi : 0;
+      alpha *= 1 + .32 * core;
+      sz *= 1 + .30 * core;
+      if (idx === BH) {
+        var orbitalR = A[i][0], approaching = .5 + .5 * Math.cos(A[i][1] + time * .46 / Math.pow(orbitalR / .3, 1.42) + .8);
+        // Doppler beaming: gas swinging toward the viewer is brighter and blue-shifted.
+        var shift = Math.pow(approaching, 1.7);
+        var ca = lightTheme ? [150, 63, 26] : [255, 145, 70], cb = lightTheme ? [61, 105, 197] : [172, 206, 255];
+        rgb = Math.round(ca[0] + (cb[0] - ca[0]) * shift) + ',' + Math.round(ca[1] + (cb[1] - ca[1]) * shift) + ',' + Math.round(ca[2] + (cb[2] - ca[2]) * shift);
+        alpha *= (lightTheme ? .95 : 1.3) * (.5 + approaching * .62 + .25 * shift);
+        sz *= 1.2 + .6 * (1 - orbitalR) + .55 * shift;
+      }
+      var sb = 4 * fi * (1 - fi);
+      if (sb > 0.2) {
+        ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * .27).toFixed(3) + ')'; ctx.lineWidth = Math.max(.4, sz * .55);
+        ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + (xl - px) * .055 * sb, fy + (yl - py) * .055 * sb); ctx.stroke();
+      }
+      if (!reduce && fi < .75 && Math.abs(flowV) > 120) {
+        var tr = Math.max(-30, Math.min(30, flowV * .025 * p.depth * (1 - fi)));
+        ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * .3).toFixed(3) + ')'; ctx.lineWidth = Math.max(.35, sz * .5);
+        ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx, fy + tr); ctx.stroke();
+      }
+      if (idx === BH && fi > .8 && disk[2] > 0 && Math.hypot(fx - holeX, fy - holeY) < holeR * 1.85) {
+        nearDisk.push([fx, fy, sz, alpha, rgb]);
+      }
+      if (idx === BH && fi > .7 && !reduce && i % 2 === 0) {
+        var angle = A[i][1] + time * .46 / Math.pow(A[i][0] / .3, 1.42);
+        var tangentX = -Math.sin(angle + .22), tangentY = Math.cos(angle + .22) * .33;
+        var trail = (1 - A[i][0]) * (mobile ? 6 : 10) * fi;
+        ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * .38).toFixed(3) + ')';
+        ctx.lineWidth = Math.max(.35, sz * .65);
+        ctx.beginPath(); ctx.moveTo(fx - tangentX * trail, fy - tangentY * trail);
+        ctx.lineTo(fx, fy); ctx.stroke();
+      }
+      var ha = Math.min(1, alpha);
+      ctx.fillStyle = 'rgba(' + rgb + ',' + (ha * (.06 + .12 * glint + .10 * core)).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(fx, fy, sz * (2.7 + 2.3 * glint), 0, 6.2832); ctx.fill();
+      ctx.fillStyle = 'rgba(' + rgb + ',' + ha.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(fx, fy, Math.max(.32, sz), 0, 6.2832); ctx.fill();
+      if (p.bright && fi > .42 && idx !== BH) {
+        ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * .23).toFixed(3) + ')';
+        ctx.lineWidth = .55; var span = sz * 3.8;
+        ctx.beginPath(); ctx.moveTo(fx - span, fy); ctx.lineTo(fx + span, fy);
+        ctx.moveTo(fx, fy - span); ctx.lineTo(fx, fy + span); ctx.stroke();
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (alpha * .095).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(fx, fy, sz * 5, 0, 6.2832); ctx.fill();
+      }
+    }
+    if (holeForm > .01) {
+      ctx.save(); ctx.globalAlpha = holeForm; blackHoleCore(holeX, holeY, holeR, lightTheme);
+      for (var n = 0; n < nearDisk.length; n++) {
+        var f = nearDisk[n];
+        if (Math.hypot(f[0] - holeX, f[1] - holeY) > holeR * .91) {
+          ctx.fillStyle = 'rgba(' + f[4] + ',' + (f[3] * .78).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(f[0], f[1], f[2], 0, 6.2832); ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+window.__astra = { idx: idx, form: form, lock: lock.slice(0, gaps.length) };
+    if (!reduce) { if (document.hidden) paused = true; else requestAnimationFrame(frame); }
+  }
+  var paused = false;
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && paused && !reduce) { paused = false; last = performance.now(); requestAnimationFrame(frame); } });
+
+  window.addEventListener('mousemove', function (ev) {
+    if (lastPointer) {
+      mouse.dx = Math.max(-24, Math.min(24, ev.clientX - lastPointer.x));
+      mouse.dy = Math.max(-24, Math.min(24, ev.clientY - lastPointer.y));
+    }
+    lastPointer = { x: ev.clientX, y: ev.clientY };
+    mouse.x = ev.clientX; mouse.y = ev.clientY;
+    mouse.tx = ev.clientX / W - 0.5; mouse.ty = ev.clientY / H - 0.5;
+  }, { passive: true });
+  window.addEventListener('mouseleave', function () { mouse.x = mouse.y = -9999; mouse.dx = mouse.dy = 0; lastPointer = null; });
+  window.addEventListener('touchmove', function (ev) {
+    var t = ev.touches[0]; if (t) { mouse.x = t.clientX; mouse.y = t.clientY; mouse.dx = mouse.dy = 0; }
+  }, { passive: true });
+  window.addEventListener('touchend', function () { mouse.x = mouse.y = -9999; });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
+  window.addEventListener('themechange', readColors);
+  if (reduce) window.addEventListener('scroll', function () { requestAnimationFrame(frame); }, { passive: true });
+
+  readColors();
+  function start() { build(); requestAnimationFrame(frame); }
+  if (document.fonts && document.fonts.load) {
+    Promise.race([document.fonts.load('300 100px "Noto Serif JP"', '日本夢'), new Promise(function (r) { setTimeout(r, 1500); })]).then(start, start);
+  } else start();
+})();
+
+/* ── Interface polish: reveal, active nav, spotlight, progress, halo ── */
+(function () {
+  var root = document.documentElement;
+  var bar = document.querySelector('.orbit-progress i');
+  var halo = document.querySelector('.cursor-halo');
+  var nebula = document.querySelector('.nebula');
+
+  // reveal on scroll
+  var targets = document.querySelectorAll('.section-header, .section > p, .card, .card-grid, .table-wrap, .callout, .timeline, .scenario-row, .quick-ref, .fear-block, .priority-item, .closing, .ref-warning, .section h3, .section > ul');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    targets.forEach(function (el) { if (!el.closest('.card-grid') || el.classList.contains('card-grid')) { el.classList.add('reveal'); io.observe(el); } });
+
+    // active nav
+    var links = {}; document.querySelectorAll('.sidebar nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var navIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && links[en.target.id]) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
+          links[en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('.section[id]').forEach(function (s) { navIO.observe(s); });
+  }
+
+  // spotlight on glass panels
+  document.addEventListener('mousemove', function (ev) {
+    var el = ev.target.closest && ev.target.closest('.card, .qr-item, .scenario-chip, .fear-block');
+    if (el) { var r = el.getBoundingClientRect(); el.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); el.style.setProperty('--my', (ev.clientY - r.top) + 'px'); }
+    if (halo) halo.style.transform = 'translate3d(' + ev.clientX + 'px,' + ev.clientY + 'px,0)';
+    if (nebula) { nebula.style.setProperty('--nx', ((ev.clientX / innerWidth - .5) * -24) + 'px'); nebula.style.setProperty('--ny', ((ev.clientY / innerHeight - .5) * -24) + 'px'); }
+  }, { passive: true });
+
+  function onScroll() {
+    var max = root.scrollHeight - innerHeight;
+    if (bar) bar.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+/* ── Collapsible sidebar ── */
+(function () {
+  var root = document.documentElement, btn = document.getElementById('sbToggle');
+  if (!btn) return;
+  document.querySelectorAll('.sidebar nav a').forEach(function (a) { var t = a.textContent.replace(/\s+/g, ' ').trim(); a.title = t; a.setAttribute('aria-label', t); });
+  function set(c, save) {
+    root.classList.toggle('sb-collapsed', c);
+    btn.setAttribute('aria-expanded', String(!c));
+    btn.setAttribute('aria-label', c ? 'Expand sidebar' : 'Collapse sidebar');
+    if (save) { try { localStorage.setItem('japan-plan-sidebar', c ? '1' : '0'); } catch (e) {} }
+  }
+  var s = null; try { s = localStorage.getItem('japan-plan-sidebar'); } catch (e) {}
+  set(s === '1', false);
+  btn.addEventListener('click', function () { set(!root.classList.contains('sb-collapsed'), true); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === '[' && !/^(INPUT|TEXTAREA)$/.test((ev.target || {}).tagName || '')) set(!root.classList.contains('sb-collapsed'), true);
+  });
+})();
+
+/* ── Theme toggle ── */
+(function () {
+  var root = document.documentElement, btn = document.getElementById('themeBtn'); if (!btn) return;
+  function sync() { var l = root.getAttribute('data-theme') === 'light'; btn.setAttribute('aria-label', l ? 'Switch to dark theme' : 'Switch to light theme'); btn.title = btn.getAttribute('aria-label'); }
+  sync();
+  btn.addEventListener('click', function () {
+    var n = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', n); try { localStorage.setItem('japan-plan-theme', n); } catch (e) {}
+    window.dispatchEvent(new CustomEvent('themechange', { detail: n })); sync();
+  });
+})();
+/* ── Download this plan ── */
+(function () {
+  var btn = document.getElementById('dlBtn'); if (!btn) return;
+  btn.addEventListener('click', function () {
+    btn.classList.add('dl-busy');
+    var done = function () { btn.classList.remove('dl-busy'); };
+    var save = function (html) {
+      var blob = new Blob(['<!DOCTYPE html>\n', html], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'Japan_Dream_Plan_Astra.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); done(); }, 400);
+    };
+    fetch(location.href, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : Promise.reject(new Error('http ' + r.status)); })
+      .then(function (t) {
+        // Guard: a server redirect (e.g. to an app shell) would return wrong markup
+        if (t.indexOf('id="cosmos"') === -1) throw new Error('unexpected payload');
+        save(t);
+      })
+      .catch(function () { save('<!DOCTYPE html>\n' + document.documentElement.outerHTML); });
+  });
+})();
+/* ── Formation captions ── */
+(function () {
+  var cap = document.getElementById('figCaption'); if (!cap) return;
+  var names = [['Prologue · The Milky Way', 'Where it all begins', '銀河'], ['Formation I · 日本', 'The destination', '日本'], ['Formation II · Mount Fuji', 'The first summit', '富士山'], ['Formation III · Sakura', 'Spring in Kyoto', '桜'], ['Formation IV · Saturn', 'The long orbit', '土星'], ['Formation V · Torii', 'The gate', '鳥居'], ['Formation VI · Black Hole', 'Facing the unknown', 'ブラックホール'], ['Formation VII · End', 'Until the next chapter', '終わり']];
+  var cur = -1, n = cap.querySelector('.n'), t = cap.querySelector('.t');
+  function tick() {
+    var s = window.__astra, show = -1;
+    if (s && s.form > .9) {
+      if (s.idx === 0 && window.scrollY < window.innerHeight * .35) show = 0;
+      else for (var g = 0; g < s.lock.length; g++) if (s.lock[g]) show = g + 1;
+    }
+    if (show !== cur) {
+      cur = show;
+      if (show >= 0 && names[show]) { n.textContent = names[show][0]; t.innerHTML = ''; t.appendChild(document.createTextNode(names[show][1])); var j = document.createElement('span'); j.textContent = names[show][2]; t.appendChild(j); cap.classList.add('on'); }
+      else cap.classList.remove('on');
+    }
+  }
+  setInterval(tick, 150);
+})();
+/* ── Living numbers ── */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var cells = document.querySelectorAll('#financial td, #monthly td, #projection td');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      var w = document.createTreeWalker(e.target, NodeFilter.SHOW_TEXT), nodes = [], nd;
+      while ((nd = w.nextNode())) if (/\d[\d,]{2,}/.test(nd.nodeValue)) nodes.push(nd);
+      nodes.forEach(function (node) {
+        var orig = node.nodeValue, t0 = performance.now();
+        (function step(now) {
+          var k = Math.min(1, (now - t0) / 800), f = 1 - Math.pow(1 - k, 3);
+          if (k >= 1) { node.nodeValue = orig; return; }
+          node.nodeValue = orig.replace(/\d[\d,]{2,}/g, function (m) { var v = parseInt(m.replace(/,/g, ''), 10), c = Math.round(v * f); return m.indexOf(',') > -1 ? c.toLocaleString('en-US') : String(c); });
+          requestAnimationFrame(step);
+        })(t0);
+      });
+    });
+  }, { threshold: .4 });
+  cells.forEach(function (c) { io.observe(c); });
+})();
+</script>
+</body>
+</html>
