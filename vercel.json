@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/Japan_Plan_Oct21.html" }
+  ]
+}
