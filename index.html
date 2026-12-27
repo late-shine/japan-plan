@@ -17,6 +17,9 @@
 
   :root, html[data-theme="dark"] {
     color-scheme: dark;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Manrope', system-ui, sans-serif;
+    --body-size: 15px;
     /* surfaces */
     --void:    #04050b;
     --void2:   #080a17;
@@ -79,13 +82,75 @@
     --nebula-c: rgba(40, 110, 150, 0.07);
   }
 
+  html[data-theme="sakura"] {
+    color-scheme: dark;
+    --void:    #0d0811;
+    --void2:   #180d1d;
+    --glass:   rgba(30, 16, 36, 0.56);
+    --glass2:  rgba(42, 22, 50, 0.54);
+    --line:    rgba(255, 190, 215, 0.14);
+    --line2:   rgba(255, 190, 215, 0.26);
+    --text:    #f2dce6;
+    --text2:   #cfa9bc;
+    --ink:     #fff1f7;
+    --ink2:    #ffacc9;
+    --muted:   #a07d92;
+    --accent:  #ff7b9c;
+    --gold:    #ffd08a;
+    --green:   #7ee8c4;
+    --warn:    #ffd08a;
+    --green-bg: rgba(126, 232, 196, 0.08);
+    --warn-bg:  rgba(255, 208, 138, 0.08);
+    --red-bg:   rgba(255, 123, 156, 0.09);
+    --blue-bg:  rgba(255, 172, 201, 0.08);
+    --glow:     0 0 0 1px var(--line), 0 30px 80px -40px rgba(255, 115, 165, 0.30);
+    --star-rgb: 255, 224, 236;
+    --star-accent-rgb: 255, 150, 185;
+    --nebula-a: rgba(190, 75, 135, 0.26);
+    --nebula-b: rgba(120, 55, 145, 0.20);
+    --nebula-c: rgba(255, 135, 165, 0.10);
+  }
+
+  html[data-theme="aurora"] {
+    color-scheme: dark;
+    --void:    #040c10;
+    --void2:   #081820;
+    --glass:   rgba(10, 26, 34, 0.56);
+    --glass2:  rgba(14, 38, 48, 0.52);
+    --line:    rgba(110, 231, 205, 0.14);
+    --line2:   rgba(110, 231, 205, 0.25);
+    --text:    #d4eef0;
+    --text2:   #93bcc2;
+    --ink:     #ebfffc;
+    --ink2:    #6ee7d4;
+    --muted:   #638d96;
+    --accent:  #ff8b6e;
+    --gold:    #f2cf78;
+    --green:   #6ee7b7;
+    --warn:    #f2cf78;
+    --green-bg: rgba(110, 231, 183, 0.08);
+    --warn-bg:  rgba(242, 207, 120, 0.08);
+    --red-bg:   rgba(255, 139, 110, 0.09);
+    --blue-bg:  rgba(110, 231, 212, 0.08);
+    --glow:     0 0 0 1px var(--line), 0 30px 80px -40px rgba(45, 195, 180, 0.30);
+    --star-rgb: 210, 250, 245;
+    --star-accent-rgb: 110, 231, 195;
+    --nebula-a: rgba(25, 135, 145, 0.24);
+    --nebula-b: rgba(45, 165, 120, 0.15);
+    --nebula-c: rgba(40, 85, 165, 0.18);
+  }
+
+  html[data-font="editorial"] { --font-display: 'Noto Serif JP', serif; --font-body: 'Manrope', system-ui, sans-serif; }
+  html[data-font="clean"]     { --font-display: 'Manrope', system-ui, sans-serif; --font-body: 'Manrope', system-ui, sans-serif; }
+  html[data-font="mono"]      { --font-display: 'JetBrains Mono', monospace; --font-body: 'Manrope', system-ui, sans-serif; }
+
   html { scroll-behavior: smooth; background: var(--void); }
   body {
-    font-family: 'Manrope', system-ui, sans-serif;
+    font-family: var(--font-body);
     background: var(--void);
     color: var(--text);
     line-height: 1.75;
-    font-size: 15px;
+    font-size: var(--body-size);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     transition: background .6s ease, color .6s ease;
@@ -96,6 +161,9 @@
   a { color: var(--ink2); }
 
   /* ── Cosmos layers ── */
+  @property --atmo-a { syntax: '<color>'; inherits: false; initial-value: rgba(0, 0, 0, 0); }
+  @property --atmo-b { syntax: '<color>'; inherits: false; initial-value: rgba(0, 0, 0, 0); }
+  @property --atmo-c { syntax: '<color>'; inherits: false; initial-value: rgba(0, 0, 0, 0); }
   .nebula {
     position: fixed; inset: -10%; z-index: 0; pointer-events: none;
     background:
@@ -106,6 +174,62 @@
     transform: translate3d(var(--nx, 0), var(--ny, 0), 0);
     transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
   }
+  .nebula::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    opacity: 0;
+    --atmo-a: rgba(0, 0, 0, 0);
+    --atmo-b: rgba(0, 0, 0, 0);
+    --atmo-c: rgba(0, 0, 0, 0);
+    background:
+      radial-gradient(46% 42% at 76% 24%, var(--atmo-a), transparent 72%),
+      radial-gradient(38% 36% at 18% 72%, var(--atmo-b), transparent 72%),
+      radial-gradient(50% 42% at 56% 94%, var(--atmo-c), transparent 74%);
+    transition: opacity 1.3s ease, --atmo-a 1.8s ease, --atmo-b 1.8s ease, --atmo-c 1.8s ease;
+  }
+  html[data-atmosphere="on"][data-chapter] .nebula::after { opacity: 1; }
+  /* Dark / Sakura / Aurora subtle chapter tints */
+  html[data-atmosphere="on"][data-chapter="foundation"] .nebula::after {
+    --atmo-a: rgba(78, 102, 235, 0.22);
+    --atmo-b: rgba(96, 130, 220, 0.12);
+    --atmo-c: rgba(58, 86, 185, 0.14);
+  }
+  html[data-atmosphere="on"][data-chapter="money"] .nebula::after {
+    --atmo-a: rgba(232, 174, 78, 0.18);
+    --atmo-b: rgba(196, 118, 62, 0.12);
+    --atmo-c: rgba(130, 96, 48, 0.10);
+  }
+  html[data-atmosphere="on"][data-chapter="japan"] .nebula::after {
+    --atmo-a: rgba(226, 126, 168, 0.19);
+    --atmo-b: rgba(154, 92, 198, 0.12);
+    --atmo-c: rgba(214, 108, 138, 0.10);
+  }
+  html[data-atmosphere="on"][data-chapter="future"] .nebula::after {
+    --atmo-a: rgba(58, 198, 174, 0.18);
+    --atmo-b: rgba(54, 138, 210, 0.13);
+    --atmo-c: rgba(72, 188, 146, 0.12);
+  }
+  /* Gentler airy tints on Light theme */
+  html[data-theme="light"][data-atmosphere="on"][data-chapter="foundation"] .nebula::after {
+    --atmo-a: rgba(65, 82, 185, 0.09);
+    --atmo-b: rgba(82, 110, 190, 0.05);
+    --atmo-c: rgba(55, 75, 160, 0.05);
+  }
+  html[data-theme="light"][data-atmosphere="on"][data-chapter="money"] .nebula::after {
+    --atmo-a: rgba(195, 135, 32, 0.10);
+    --atmo-b: rgba(175, 92, 42, 0.06);
+    --atmo-c: rgba(155, 118, 48, 0.05);
+  }
+  html[data-theme="light"][data-atmosphere="on"][data-chapter="japan"] .nebula::after {
+    --atmo-a: rgba(196, 86, 128, 0.09);
+    --atmo-b: rgba(132, 78, 168, 0.05);
+    --atmo-c: rgba(188, 92, 120, 0.05);
+  }
+  html[data-theme="light"][data-atmosphere="on"][data-chapter="future"] .nebula::after {
+    --atmo-a: rgba(24, 148, 126, 0.09);
+    --atmo-b: rgba(42, 108, 178, 0.06);
+    --atmo-c: rgba(28, 132, 98, 0.05);
+  }
+  @media (prefers-reduced-motion: reduce) { .nebula::after { transition: none; } }
   #cosmos { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
   .grain {
     position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
@@ -138,8 +262,6 @@
     display: grid;
     grid-template-columns: 272px 1fr;
     min-height: 100vh;
-    max-width: 1360px;
-    margin: 0 auto;
   }
 
   /* ── Sidebar (star chart index) ── */
@@ -156,7 +278,7 @@
   .sidebar-logo { padding: 0 26px 26px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
   .sidebar-logo .flag { font-size: 1.3em; filter: saturate(.9); }
   .sidebar-logo .title {
-    display: block; font-family: 'Cormorant Garamond', serif; color: var(--ink);
+    display: block; font-family: var(--font-display); color: var(--ink);
     font-size: 1.45em; font-weight: 500; line-height: 1.1; margin-top: 12px; letter-spacing: .005em;
   }
   .sidebar-logo .subtitle {
@@ -187,7 +309,7 @@
   .sidebar nav a:hover .icon, .sidebar nav a.active .icon { filter: none; opacity: 1; }
 
   /* ── Main ── */
-  main { padding: 0 56px 100px; max-width: 1000px; width: 100%; }
+  main { padding: 0 56px 100px; max-width: 1000px; width: 100%; margin: 0 auto; }
 
   /* ── Hero (cinematic opening) ── */
   .hero {
@@ -215,7 +337,7 @@
   }
   .hero .updated::before { content: ''; flex: 0 0 32px; height: 1px; background: var(--ink2); transform: translateY(-3px); }
   .hero h1 {
-    font-family: 'Cormorant Garamond', serif; font-weight: 400;
+    font-family: var(--font-display); font-weight: 400;
     font-size: clamp(2.8em, 6.4vw, 5.6em); line-height: .98; letter-spacing: -.015em;
     color: var(--ink); max-width: 780px;
     text-shadow: 0 0 60px rgba(169,182,255,.25);
@@ -245,16 +367,17 @@
   .section-header { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 34px; }
   .section-num {
     font-family: 'JetBrains Mono', monospace; font-size: .66em; font-weight: 500;
-    color: var(--accent); background: transparent; border: 1px solid rgba(255,122,92,.35);
+    color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
     border-radius: 30px; padding: 3px 12px; white-space: nowrap; letter-spacing: .18em;
+    box-shadow: 0 0 18px -6px color-mix(in srgb, var(--accent) 40%, transparent);
   }
-  html[data-theme="light"] .section-num { border-color: rgba(181,52,29,.3); }
   .section h2 {
-    font-family: 'Cormorant Garamond', serif; font-size: clamp(2em, 3.6vw, 2.9em);
+    font-family: var(--font-display); font-size: clamp(2em, 3.6vw, 2.9em);
     font-weight: 500; color: var(--ink); line-height: 1.05; letter-spacing: -.01em;
   }
   .section h3 {
-    font-family: 'Manrope', sans-serif; font-size: .74em; font-weight: 600; color: var(--ink2);
+    font-family: var(--font-body); font-size: .74em; font-weight: 600; color: var(--ink2);
     text-transform: uppercase; letter-spacing: .16em; margin: 40px 0 16px;
     display: flex; align-items: center; gap: 14px;
   }
@@ -275,16 +398,16 @@
   }
   .card::after, .qr-item::after, .scenario-chip::after, .fear-block::after {
     content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-    background: radial-gradient(360px circle at var(--mx, -500px) var(--my, -500px), rgba(169,182,255,.10), transparent 60%);
+    background: radial-gradient(360px circle at var(--mx, -500px) var(--my, -500px), color-mix(in srgb, var(--ink2) 12%, transparent), transparent 60%);
     opacity: 0; transition: opacity .35s;
   }
   .card:hover::after, .qr-item:hover::after, .scenario-chip:hover::after, .fear-block:hover::after { opacity: 1; }
   .card:hover { border-color: var(--line2); }
   .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
   .card-grid .card { margin-bottom: 0; }
-  .card.green { background: linear-gradient(160deg, var(--green-bg), var(--glass) 70%); border-color: rgba(110,231,183,.22); }
-  .card.warn  { background: linear-gradient(160deg, var(--warn-bg), var(--glass) 70%); border-color: rgba(246,197,107,.22); }
-  .card.red   { background: linear-gradient(160deg, var(--red-bg), var(--glass) 70%); border-color: rgba(255,122,92,.24); }
+  .card.green { background: linear-gradient(160deg, var(--green-bg), var(--glass) 70%); border-color: color-mix(in srgb, var(--green) 26%, transparent); }
+  .card.warn  { background: linear-gradient(160deg, var(--warn-bg), var(--glass) 70%); border-color: color-mix(in srgb, var(--warn) 26%, transparent); }
+  .card.red   { background: linear-gradient(160deg, var(--red-bg), var(--glass) 70%); border-color: color-mix(in srgb, var(--accent) 28%, transparent); }
   .card.dark  { background: rgba(4,5,11,.7); border-color: var(--line2); }
   .card.dark p, .card.dark li { color: var(--text2); }
   .card.dark h4 { color: var(--ink); }
@@ -295,28 +418,34 @@
   .card.green .card-label { color: var(--green); }
   .card.warn  .card-label { color: var(--warn); }
   .card.red   .card-label { color: var(--accent); }
-  .card h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; color: var(--ink); margin-bottom: 10px; font-size: 1.4em; line-height: 1.2; }
+  .card h4 { font-family: var(--font-display); font-weight: 600; color: var(--ink); margin-bottom: 10px; font-size: 1.4em; line-height: 1.2; }
 
   /* ── Tables (instrument readouts) ── */
   .table-wrap {
-    overflow-x: auto; margin: 18px 0 28px; border-radius: 16px; border: 1px solid var(--line);
+    overflow-x: auto; max-height: 76vh; margin: 18px 0 28px; border-radius: 16px; border: 1px solid var(--line);
     background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     box-shadow: var(--glow); scrollbar-width: thin; scrollbar-color: var(--line2) transparent;
   }
   table { width: 100%; border-collapse: collapse; font-size: .86em; background: transparent; }
   thead th {
-    background: rgba(169,182,255,.06); color: var(--ink2);
+    position: sticky; top: 0; z-index: 2;
+    background: color-mix(in srgb, var(--void2) 82%, var(--ink2) 8%); color: var(--ink2);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     padding: 13px 16px; text-align: left; font-family: 'JetBrains Mono', monospace;
     font-weight: 500; font-size: .74em; letter-spacing: .12em; text-transform: uppercase;
     border-bottom: 1px solid var(--line2); white-space: nowrap;
   }
-  html[data-theme="light"] thead th { background: rgba(59,58,143,.05); }
+  html[data-theme="light"] thead th { background: color-mix(in srgb, var(--void) 86%, var(--ink2) 6%); }
+  thead th.num { text-align: right; }
   tbody td { padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text); }
+  tbody td.num { text-align: right; font-family: 'JetBrains Mono', monospace; font-size: .92em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tbody td.pos { color: var(--green); }
+  tbody td.neg { color: color-mix(in srgb, var(--accent) 88%, var(--text)); }
   tbody tr:last-child td { border-bottom: none; }
-  tbody tr:nth-child(even) td { background: rgba(169,182,255,.025); }
+  tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--ink2) 2.5%, transparent); }
   tbody tr { transition: background .25s; }
-  tbody tr:hover td { background: rgba(169,182,255,.06); }
-  tbody tr.total td { background: rgba(169,182,255,.09); color: var(--ink); font-weight: 700; border-top: 1px solid var(--line2); }
+  tbody tr:hover td { background: color-mix(in srgb, var(--ink2) 7%, transparent); }
+  tbody tr.total td { background: color-mix(in srgb, var(--ink2) 10%, transparent); color: var(--ink); font-weight: 700; border-top: 1px solid var(--line2); }
   tbody tr.highlight-green td { background: var(--green-bg); font-weight: 600; color: var(--green); }
   tbody tr.highlight-gold td { background: var(--warn-bg); font-weight: 600; color: var(--gold); }
   td.amt { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: .95em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -350,15 +479,15 @@
     transition: transform .4s cubic-bezier(.2,.7,.2,1);
   }
   .scenario-chip:hover { transform: translateY(-3px); }
-  .scenario-chip.best  { border-color: rgba(110,231,183,.4); background: linear-gradient(180deg, rgba(110,231,183,.10), var(--glass)); }
-  .scenario-chip.good  { border-color: rgba(110,231,183,.22); background: linear-gradient(180deg, rgba(110,231,183,.05), var(--glass)); }
-  .scenario-chip.fair  { border-color: rgba(246,197,107,.3); background: linear-gradient(180deg, var(--warn-bg), var(--glass)); }
-  .scenario-chip.worst { border-color: rgba(255,122,92,.32); background: linear-gradient(180deg, var(--red-bg), var(--glass)); }
+  .scenario-chip.best  { border-color: color-mix(in srgb, var(--green) 40%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--green) 11%, transparent), var(--glass)); }
+  .scenario-chip.good  { border-color: color-mix(in srgb, var(--green) 24%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--green) 6%, transparent), var(--glass)); }
+  .scenario-chip.fair  { border-color: color-mix(in srgb, var(--warn) 32%, transparent); background: linear-gradient(180deg, var(--warn-bg), var(--glass)); }
+  .scenario-chip.worst { border-color: color-mix(in srgb, var(--accent) 34%, transparent); background: linear-gradient(180deg, var(--red-bg), var(--glass)); }
   .scenario-chip .label { font-family: 'JetBrains Mono', monospace; font-size: .62em; font-weight: 500; text-transform: uppercase; letter-spacing: .16em; margin-bottom: 8px; display: block; }
   .scenario-chip.best .label, .scenario-chip.good .label { color: var(--green); }
   .scenario-chip.fair  .label { color: var(--warn); }
   .scenario-chip.worst .label { color: var(--accent); }
-  .scenario-chip .yen { font-family: 'Cormorant Garamond', serif; font-size: 1.55em; font-weight: 600; color: var(--ink); line-height: 1.2; }
+  .scenario-chip .yen { font-family: var(--font-display); font-size: 1.55em; font-weight: 600; color: var(--ink); line-height: 1.2; }
   .scenario-chip .bdt { font-family: 'JetBrains Mono', monospace; font-size: .7em; color: var(--muted); margin-top: 4px; }
   [style*="#065f46"], [style*="#166534"] { color: var(--green) !important; }
 
@@ -402,7 +531,7 @@
     backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--line2); color: var(--text);
     padding: 64px 56px; margin-top: 90px; border-radius: 24px;
-    font-family: 'Cormorant Garamond', serif; font-size: 1.12em; line-height: 1.9;
+    font-family: var(--font-display); font-size: 1.12em; line-height: 1.9;
     box-shadow: 0 60px 140px -60px rgba(90,100,255,.5);
   }
   html[data-theme="light"] .closing { background: radial-gradient(120% 120% at 100% 0%, rgba(59,58,143,.10), transparent 50%), rgba(250,247,240,.8); }
@@ -411,7 +540,7 @@
     margin-bottom: 30px; padding-bottom: 26px; border-bottom: 1px solid var(--line2);
   }
   .closing p { color: var(--text2); margin-bottom: 14px; }
-  .closing .steps { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; font-family: 'Manrope', sans-serif; }
+  .closing .steps { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; font-family: var(--font-body); }
   .closing .step { color: var(--ink2); font-size: .8em; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .closing .step::before { content: '✦ '; color: var(--gold); }
   .closing p[style] { color: var(--ink2) !important; }
@@ -425,13 +554,13 @@
   }
   .qr-item:hover { border-color: var(--line2); transform: translateY(-3px); }
   .qr-item .qr-label { font-family: 'JetBrains Mono', monospace; font-size: .6em; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .18em; margin-bottom: 8px; }
-  .qr-item .qr-val { font-family: 'Cormorant Garamond', serif; font-size: 1.45em; font-weight: 600; color: var(--ink); line-height: 1.2; }
+  .qr-item .qr-val { font-family: var(--font-display); font-size: 1.45em; font-weight: 600; color: var(--ink); line-height: 1.2; }
   .qr-item .qr-sub { font-size: .76em; color: var(--muted); margin-top: 4px; }
 
   /* ── Fear blocks ── */
   .fear-block { position: relative; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 16px; background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .fear-q {
-    background: rgba(169,182,255,.04); padding: 16px 20px; font-family: 'Cormorant Garamond', serif;
+    background: rgba(169,182,255,.04); padding: 16px 20px; font-family: var(--font-display);
     font-weight: 600; font-size: 1.2em; line-height: 1.35; color: var(--ink);
     display: flex; gap: 12px; align-items: flex-start; border-bottom: 1px solid var(--line);
   }
@@ -507,6 +636,45 @@
     .cursor-halo { display: none; }
   }
   @media (max-width: 520px) { .quick-ref { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    .table-wrap { max-height: none; overflow: visible; border: 0; background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    .table-wrap::before { display: none; }
+    .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td { display: block; width: 100%; }
+    .table-wrap thead { display: none; }
+    .table-wrap tbody tr {
+      margin-bottom: 12px; padding: 10px 14px; border-radius: 14px;
+      border: 1px solid var(--glass-edge); background: var(--glass);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .table-wrap tbody tr.total { background: color-mix(in srgb, var(--ink2) 10%, var(--glass)); border-color: var(--line2); }
+    .table-wrap tbody tr.highlight-green { background: var(--green-bg); border-color: color-mix(in srgb, var(--green) 30%, transparent); }
+    .table-wrap tbody tr.highlight-gold { background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
+    .table-wrap tbody td, .table-wrap tbody td.num {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+      padding: 6px 0; border-bottom: 1px solid var(--line); text-align: right;
+      white-space: normal; background: transparent !important;
+    }
+    .table-wrap tbody td:last-child { border-bottom: none; }
+    .table-wrap tbody td[data-label]::before {
+      content: attr(data-label); flex: 0 0 auto; max-width: 46%;
+      text-align: left; font-family: 'JetBrains Mono', monospace; font-size: .72em;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500;
+    }
+    .table-wrap tbody td[colspan] { justify-content: space-between; text-align: left; }
+    .table-wrap tbody td[colspan]::before { display: none; }
+  }
+  .top-btn {
+    position: fixed; right: 24px; bottom: 24px; z-index: 45; width: 38px; height: 38px;
+    border-radius: 50%; border: 1px solid var(--glass-edge); background: var(--glass);
+    color: var(--text2); display: grid; place-items: center; cursor: pointer;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 30px -12px rgba(0,0,0,.45);
+    opacity: 0; transform: translateY(12px); pointer-events: none;
+    transition: opacity .3s ease, transform .35s cubic-bezier(.2,.7,.2,1), color .2s, border-color .2s;
+  }
+  .top-btn.on { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .top-btn:hover { color: var(--ink); border-color: var(--ink2); transform: translateY(-2px); }
+  .top-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; filter: none; transition: none; }
@@ -549,6 +717,8 @@
     overflow-x: hidden;
   }
   html[data-theme="light"] .sidebar { background: linear-gradient(180deg, rgba(250,247,240,.5), rgba(250,247,240,.28)); }
+  html[data-theme="sakura"] .sidebar { background: linear-gradient(180deg, rgba(22,11,27,.42), rgba(22,11,27,.18)); }
+  html[data-theme="aurora"] .sidebar { background: linear-gradient(180deg, rgba(6,20,26,.42), rgba(6,20,26,.18)); }
   @supports not (backdrop-filter: blur(1px)) { :root { --glass: rgba(16,20,44,.72); } }
 
   /* figure gaps: empty scroll space where a formed figure is shown */
@@ -561,6 +731,7 @@
   /* split compare: text · constellation · text */
   main { container-type: inline-size; }
   .split { display: grid; grid-template-columns: minmax(0,1fr) 28px minmax(0,1fr); gap: 0 12px; align-items: start; margin-bottom: 10px; }
+  .split.split-wide-left { grid-template-columns: minmax(0,1.45fr) 28px minmax(0,1fr); }
   .split-col { min-width: 0; }
   .split table { font-size: .74em; }
   .split thead th { white-space: normal; padding: 10px 9px; }
@@ -573,7 +744,7 @@
       linear-gradient(var(--line2), var(--line2)) 50% 0 / 1px 100% no-repeat;
     filter: drop-shadow(0 0 5px var(--ink2));
   }
-  @container (max-width: 860px) { .split { display: block; } .constel { display: none; } }
+  @container (max-width: 860px) { .split, .split.split-wide-left { display: block; } .constel { display: none; } }
 
   /* collapsible sidebar */
   .sb-toggle {
@@ -586,8 +757,8 @@
   .sb-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   @media (max-width: 900px) { .sb-toggle { display: none; } }
   @media (min-width: 901px) {
-    .layout { transition: grid-template-columns .45s cubic-bezier(.2,.7,.2,1), max-width .45s; }
-    html.sb-collapsed .layout { grid-template-columns: 64px 1fr; max-width: 1580px; }
+    .layout { transition: grid-template-columns .45s cubic-bezier(.2,.7,.2,1); }
+    html.sb-collapsed .layout { grid-template-columns: 64px 1fr; }
     html.sb-collapsed main { max-width: 1300px; }
     html.sb-collapsed .sb-toggle { margin: -14px auto 10px; transform: rotate(180deg); }
     html.sb-collapsed .sidebar-logo { padding: 0 0 16px; text-align: center; }
@@ -601,13 +772,51 @@
 
   /* ══ Polish layer: theme toggle, captions, arrival, constellation nav, print ══ */
   .sb-foot { padding: 18px 26px 6px; display: flex; justify-content: flex-start; align-items: center; gap: 10px; }
-  .theme-btn, .dl-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line2); background: var(--glass2); color: var(--text2); display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: color .25s, border-color .25s; }
-  .theme-btn:hover, .dl-btn:hover { color: var(--ink); border-color: var(--ink2); }
-  .theme-btn:focus-visible, .dl-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .theme-btn, .dl-btn, .gear-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line2); background: var(--glass2); color: var(--text2); display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: color .25s, border-color .25s, transform .4s cubic-bezier(.2,.7,.2,1); }
+  .theme-btn:hover, .dl-btn:hover, .gear-btn:hover { color: var(--ink); border-color: var(--ink2); }
+  .gear-btn[aria-expanded="true"] { color: var(--ink); border-color: var(--ink2); transform: rotate(45deg); }
+  .theme-btn:focus-visible, .dl-btn:focus-visible, .gear-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   .dl-btn.dl-busy { opacity: .6; pointer-events: none; }
   .theme-btn .sun { display: none; } html[data-theme="light"] .theme-btn .sun { display: block; } html[data-theme="light"] .theme-btn .moon { display: none; }
-  @media (min-width: 901px) { html.sb-collapsed .sb-foot { justify-content: center; padding: 14px 0 6px; } }
-  .fig-caption { position: fixed; left: 50%; bottom: 9vh; transform: translate(-50%, 12px); z-index: 3; pointer-events: none; text-align: center; font-family: 'JetBrains Mono', monospace; color: var(--text2); opacity: 0; transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  @media (min-width: 901px) { html.sb-collapsed .sb-foot { flex-direction: column; justify-content: center; padding: 14px 0 6px; gap: 8px; } }
+
+  /* ── Settings popover ── */
+  .settings-pop {
+    position: fixed; left: 286px; bottom: 20px; width: 296px; z-index: 80;
+    max-height: calc(100vh - 36px); overflow-y: auto;
+    padding: 18px 18px 14px; border-radius: 18px;
+    background: var(--glass); border: 1px solid var(--glass-edge);
+    backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%);
+    box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--glass-hi);
+    opacity: 0; transform: translateY(10px) scale(.98); pointer-events: none;
+    transition: opacity .24s ease, transform .28s cubic-bezier(.2,.7,.2,1), left .45s cubic-bezier(.2,.7,.2,1);
+  }
+  html[data-theme="light"] .settings-pop { background: rgba(250, 247, 240, 0.88); box-shadow: 0 24px 60px -24px rgba(30, 30, 90, 0.28), inset 0 1px 0 rgba(255,255,255,.7); }
+  .settings-pop.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+  @media (min-width: 901px) { html.sb-collapsed .settings-pop { left: 78px; } }
+  @media (max-width: 900px) { .settings-pop { left: 50%; bottom: 16px; width: min(320px, calc(100vw - 24px)); transform: translate(-50%, 10px) scale(.98); } .settings-pop.open { transform: translate(-50%, 0) scale(1); } }
+  .sp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .sp-title { font-family: 'JetBrains Mono', monospace; font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ink); }
+  .sp-close { width: 24px; height: 24px; border-radius: 50%; border: 1px solid transparent; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; font-size: 15px; line-height: 1; transition: color .2s, border-color .2s; }
+  .sp-close:hover { color: var(--ink); border-color: var(--line2); }
+  .sp-group { margin-bottom: 13px; }
+  .sp-group:last-of-type { margin-bottom: 10px; }
+  .sp-label { display: block; font-family: 'JetBrains Mono', monospace; font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+  .sp-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .sp-row.three { grid-template-columns: repeat(3, 1fr); }
+  .sp-row.two { grid-template-columns: repeat(2, 1fr); }
+  .sp-opt {
+    padding: 6px 4px; border-radius: 9px; border: 1px solid var(--line); background: transparent;
+    color: var(--text2); font-family: var(--font-body); font-size: .72rem; font-weight: 500;
+    cursor: pointer; transition: border-color .2s, color .2s, background .2s;
+  }
+  .sp-opt:hover { border-color: var(--line2); color: var(--ink); }
+  .sp-opt.active { border-color: var(--ink2); color: var(--ink); background: var(--blue-bg); }
+  .sp-swatch { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  .sp-foot { display: flex; justify-content: flex-end; padding-top: 8px; border-top: 1px solid var(--line); }
+  .sp-reset { background: none; border: 0; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; padding: 3px 4px; transition: color .2s; }
+  .sp-reset:hover { color: var(--ink); }
+  .fig-caption { position: fixed; left: 50%; bottom: 9vh; transform: translate(-50%, 12px); z-index: 3; pointer-events: none; text-align: center; font-family: 'JetBrains Mono', monospace; color: var(--text2); opacity: 0; transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1), left .45s cubic-bezier(.2,.7,.2,1); }
   .fig-caption.on { opacity: 1; transform: translate(-50%, 0); }
   .fig-caption .n { font-size: .66rem; letter-spacing: .32em; text-transform: uppercase; color: var(--ink2); }
   .fig-caption .t { display: block; margin-top: 6px; font-size: .72rem; letter-spacing: .08em; color: var(--muted); }
@@ -626,7 +835,7 @@
   }
   @media (prefers-reduced-motion: reduce) { html.arriving .hero h1, html.arriving .hero .tagline { animation: none; } .fig-caption { transition: none; } }
   @media print {
-    #cosmos, .nebula, .grain, .vignette, .cursor-halo, .orbit-progress, .fig-caption, .sb-toggle, .sb-foot, .sidebar { display: none !important; }
+    #cosmos, .nebula, .grain, .vignette, .cursor-halo, .orbit-progress, .fig-caption, .sb-toggle, .sb-foot, .sidebar, .settings-pop, .top-btn { display: none !important; }
     html, body { background: #fff !important; color: #222 !important; }
     :root, html[data-theme] { --text: #222; --text2: #444; --ink: #000; --ink2: #1d3a8a; --muted: #555; --glass: #fff; --glass2: #fafafa; --line: #ccc; --line2: #bbb; }
     .layout { display: block !important; max-width: none !important; }
@@ -636,11 +845,495 @@
     .reveal { opacity: 1 !important; transform: none !important; }
     table, .card { break-inside: avoid; }
   }
+
+  /* ── Phase B: Live Break-Even & Salary Calculator ── */
+  .calc-panel {
+    position: relative; margin: 28px 0 10px; padding: 22px 24px 20px; border-radius: 18px;
+    background: var(--glass); border: 1px solid var(--glass-edge);
+    backdrop-filter: blur(8px) saturate(165%) brightness(1.06);
+    -webkit-backdrop-filter: blur(8px) saturate(165%) brightness(1.06);
+    box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 28px rgba(255,255,255,.025), 0 18px 50px -28px rgba(60,80,255,.32);
+  }
+  .calc-panel::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+    background: linear-gradient(135deg, var(--glass-hi), transparent 28%, transparent 72%, rgba(255,255,255,.04));
+  }
+  .calc-panel > * { position: relative; z-index: 1; }
+  .calc-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+  }
+  .calc-kicker {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--ink);
+  }
+  .calc-kicker .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--ink2);
+    box-shadow: 0 0 8px var(--ink2);
+  }
+  .calc-head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .calc-horizon {
+    display: inline-flex; padding: 2px; border-radius: 999px;
+    border: 1px solid var(--line2); background: var(--glass2);
+  }
+  .calc-hbtn {
+    border: 0; background: transparent; color: var(--text2); cursor: pointer;
+    font-family: 'JetBrains Mono', monospace; font-size: .61rem; letter-spacing: .08em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
+    transition: background .2s, color .2s;
+  }
+  .calc-hbtn:hover { color: var(--ink); }
+  .calc-hbtn[aria-pressed="true"] { background: var(--blue-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line2); }
+  .calc-reset {
+    border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer;
+    font-family: 'JetBrains Mono', monospace; font-size: .6rem; letter-spacing: .1em;
+    text-transform: uppercase; padding: 5px 10px; border-radius: 999px;
+    transition: color .2s, border-color .2s;
+  }
+  .calc-reset:hover { color: var(--ink); border-color: var(--line2); }
+  .calc-grid {
+    display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+    gap: 24px; align-items: start;
+  }
+  .calc-field { margin-bottom: 16px; }
+  .calc-field:last-child { margin-bottom: 0; }
+  .calc-row-top {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 7px;
+  }
+  .calc-label {
+    font-family: 'JetBrains Mono', monospace; font-size: .62rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--text2);
+  }
+  .calc-val {
+    font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 500;
+    color: var(--ink); font-variant-numeric: tabular-nums;
+  }
+  .calc-range {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+    border-radius: 999px; background: var(--line2); outline: none; cursor: pointer;
+    display: block;
+  }
+  .calc-range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 15px; height: 15px;
+    border-radius: 50%; background: var(--ink); border: 2px solid var(--void);
+    box-shadow: 0 0 0 1px var(--ink2), 0 0 10px color-mix(in srgb, var(--ink2) 45%, transparent);
+    cursor: grab; transition: transform .15s ease;
+  }
+  .calc-range::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.12); }
+  .calc-range::-moz-range-thumb {
+    width: 15px; height: 15px; border-radius: 50%; background: var(--ink);
+    border: 2px solid var(--void);
+    box-shadow: 0 0 0 1px var(--ink2), 0 0 10px color-mix(in srgb, var(--ink2) 45%, transparent);
+    cursor: grab;
+  }
+  .calc-range:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+  .calc-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .calc-chip {
+    font-family: 'JetBrains Mono', monospace; font-size: .6rem; letter-spacing: .06em;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; color: var(--text2); cursor: pointer;
+    transition: border-color .2s, color .2s, background .2s;
+  }
+  .calc-chip:hover { border-color: var(--line2); color: var(--ink); }
+  .calc-chip[aria-pressed="true"] {
+    background: var(--blue-bg); border-color: var(--ink2); color: var(--ink);
+  }
+  .calc-toggles { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+  .calc-tog {
+    font-family: 'JetBrains Mono', monospace; font-size: .61rem; letter-spacing: .05em;
+    padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line2);
+    background: var(--glass2); color: var(--text2); cursor: pointer;
+    transition: border-color .2s, color .2s, background .2s;
+  }
+  .calc-tog:hover { border-color: var(--ink2); color: var(--ink); }
+  .calc-tog[aria-pressed="true"] {
+    background: var(--green-bg); border-color: color-mix(in srgb, var(--green) 55%, var(--line2));
+    color: var(--ink);
+  }
+  .calc-tog[aria-pressed="true"].is-holiday {
+    background: var(--blue-bg); border-color: var(--ink2);
+  }
+  .calc-metrics {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    margin-bottom: 14px;
+  }
+  .calc-stat {
+    padding: 12px 14px; border-radius: 13px; border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--glass2) 78%, transparent);
+    min-width: 0;
+  }
+  .calc-stat-k {
+    display: block; font-family: 'JetBrains Mono', monospace; font-size: .58rem;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px;
+  }
+  .calc-stat-v {
+    display: block; font-family: 'JetBrains Mono', monospace; font-size: 1.02rem;
+    font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+  .calc-stat-v.pos { color: var(--green); }
+  .calc-stat-v.neg { color: var(--accent); }
+  .calc-stat-v.gold { color: var(--gold); }
+  .calc-stat-sub {
+    display: block; margin-top: 3px; font-size: .74rem; color: var(--text2);
+    font-variant-numeric: tabular-nums; line-height: 1.35;
+  }
+  .calc-meter { margin-bottom: 14px; }
+  .calc-meter-head {
+    display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: .59rem; letter-spacing: .08em;
+    color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .calc-track {
+    position: relative; height: 8px; border-radius: 999px;
+    background: color-mix(in srgb, var(--line2) 75%, transparent); overflow: hidden;
+  }
+  .calc-fill {
+    height: 100%; border-radius: 999px; width: 50%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    transition: width .22s ease, background .25s ease;
+  }
+  .calc-fill.covered { background: linear-gradient(90deg, var(--ink2), var(--green)); }
+  .calc-salaries {
+    border-top: 1px solid var(--line); padding-top: 12px;
+  }
+  .calc-sal-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px;
+  }
+  .calc-sal-item {
+    padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--glass2) 55%, transparent);
+    min-width: 0;
+  }
+  .calc-sal-item span { display: block; font-size: .64rem; color: var(--muted); line-height: 1.3; margin-bottom: 3px; }
+  .calc-sal-item strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .calc-sal-item em { display: block; font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: .66rem; color: var(--green); font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .calc-note {
+    margin-top: 10px; font-size: .75rem; color: var(--text2); line-height: 1.5;
+  }
+  .calc-note strong { color: var(--ink); font-weight: 600; }
+  @container (max-width: 780px) {
+    .calc-grid { grid-template-columns: 1fr; gap: 18px; }
+    .calc-sal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .calc-panel { padding: 16px 15px 15px; border-radius: 14px; }
+    .calc-metrics { grid-template-columns: 1fr; }
+    .calc-sal-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media print {
+    .calc-panel { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; background: #fff !important; break-inside: avoid; }
+    .calc-presets, .calc-reset, .calc-range { display: none !important; }
+  }
+
+  /* ── Phase D: Interactive Constellation Roadmap & Orbital Prep Timeline ── */
+  .cpath-shell {
+    position: relative; border-radius: 18px; padding: 20px 22px 22px;
+    background: var(--glass); border: 1px solid var(--glass-edge);
+    backdrop-filter: blur(8px) saturate(165%) brightness(1.06);
+    -webkit-backdrop-filter: blur(8px) saturate(165%) brightness(1.06);
+    box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 28px rgba(255,255,255,.025), 0 18px 50px -28px rgba(60,80,255,.32);
+  }
+  .cpath-shell::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+    background: linear-gradient(135deg, var(--glass-hi), transparent 28%, transparent 72%, rgba(255,255,255,.04));
+  }
+  .cpath-shell > * { position: relative; z-index: 1; }
+  .cpath-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 14px; padding-bottom: 11px; border-bottom: 1px solid var(--line);
+  }
+  .cpath-kicker {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: 'JetBrains Mono', monospace; font-size: .64rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--text2);
+  }
+  .cpath-kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+  .cpath-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cpath-meta {
+    font-family: 'JetBrains Mono', monospace; font-size: .61rem; letter-spacing: .08em;
+    color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .cpath-meta strong { color: var(--green); font-weight: 500; }
+  .cpath-btn {
+    border: 1px solid var(--line2); background: var(--glass2); color: var(--text2); cursor: pointer;
+    font-family: 'JetBrains Mono', monospace; font-size: .59rem; letter-spacing: .1em;
+    text-transform: uppercase; padding: 5px 11px; border-radius: 999px;
+    transition: border-color .2s, color .2s, background .2s;
+  }
+  .cpath-btn:hover { border-color: var(--ink2); color: var(--ink); }
+  .cpath-btn[aria-pressed="true"] { background: var(--blue-bg); border-color: var(--ink2); color: var(--ink); }
+  .cpath-btn.subtle { border-color: var(--line); background: transparent; color: var(--muted); }
+  .cpath-btn.subtle:hover { color: var(--ink); border-color: var(--line2); }
+
+  /* Constellation SVG Sky Map (§ 05) */
+  .cpath-sky {
+    position: relative; width: 100%; height: 190px; margin: 4px 0 14px;
+    border-radius: 14px; border: 1px solid var(--line);
+    background:
+      radial-gradient(65% 90% at 15% 85%, color-mix(in srgb, var(--ink2) 9%, transparent), transparent 65%),
+      radial-gradient(55% 75% at 88% 22%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 65%),
+      color-mix(in srgb, var(--void2) 60%, transparent);
+    overflow: hidden;
+  }
+  html[data-theme="light"] .cpath-sky {
+    background:
+      radial-gradient(65% 90% at 15% 85%, color-mix(in srgb, var(--ink2) 7%, transparent), transparent 65%),
+      radial-gradient(55% 75% at 88% 22%, color-mix(in srgb, var(--gold) 7%, transparent), transparent 65%),
+      color-mix(in srgb, var(--glass2) 75%, transparent);
+  }
+  .cpath-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  .cpath-orbit { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 7; }
+  .cpath-line-bg { fill: none; stroke: var(--line2); stroke-width: 1.5; }
+  .cpath-line-lit {
+    fill: none; stroke: var(--ink2); stroke-width: 2;
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ink2) 60%, transparent));
+    transition: stroke-dashoffset .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .cpath-twinkle { fill: var(--ink); opacity: .38; }
+  .cpath-node {
+    position: absolute; left: var(--nx, 50%); top: var(--ny, 50%);
+    transform: translate(-50%, -50%);
+    background: none; border: 0; padding: 0; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center;
+    outline: none; z-index: 2;
+  }
+  .cpath-star {
+    position: relative; width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: color-mix(in srgb, var(--void) 70%, var(--glass));
+    border: 1.5px solid var(--line2);
+    transition: transform .25s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .25s, background .25s;
+  }
+  .cpath-star::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--text2); transition: background .25s, transform .25s, box-shadow .25s;
+  }
+  .cpath-node:hover .cpath-star { transform: scale(1.16); border-color: var(--ink2); }
+  .cpath-node:focus-visible .cpath-star { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .cpath-node.is-past .cpath-star { border-color: color-mix(in srgb, var(--ink2) 60%, transparent); }
+  .cpath-node.is-past .cpath-star::before { background: var(--ink2); }
+  .cpath-node.is-active .cpath-star {
+    transform: scale(1.24); border-color: var(--gold);
+    background: color-mix(in srgb, var(--gold) 14%, var(--void));
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--gold) 14%, transparent), 0 0 18px color-mix(in srgb, var(--gold) 45%, transparent);
+  }
+  .cpath-node.is-active .cpath-star::before {
+    background: var(--gold); transform: scale(1.18);
+    box-shadow: 0 0 8px var(--gold);
+  }
+  .cpath-lbl {
+    position: absolute; top: 28px; left: 50%; transform: translateX(-50%);
+    white-space: nowrap; text-align: center; pointer-events: none;
+  }
+  .cpath-lbl.above { top: auto; bottom: 28px; }
+  .cpath-roman {
+    display: block; font-family: 'JetBrains Mono', monospace; font-size: .56rem;
+    letter-spacing: .14em; color: var(--muted); transition: color .2s;
+  }
+  .cpath-name {
+    display: block; font-family: var(--font-body); font-size: .74rem; font-weight: 600;
+    color: var(--text2); margin-top: 1px; transition: color .2s;
+  }
+  .cpath-node:hover .cpath-name, .cpath-node.is-active .cpath-name { color: var(--ink); }
+  .cpath-node.is-active .cpath-roman { color: var(--gold); }
+
+  /* Expanded Milestone Card */
+  .cpath-detail {
+    padding: 18px 20px; border-radius: 14px; border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--glass2) 72%, transparent);
+    animation: cpathIn .28s cubic-bezier(.2,.7,.2,1);
+  }
+  @keyframes cpathIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .cpath-detail-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .cpath-step-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: .62rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .cpath-detail-title {
+    font-family: var(--font-display); font-size: 1.5rem; font-weight: 600;
+    color: var(--ink); line-height: 1.15; margin-top: 2px;
+  }
+  .cpath-nav { display: inline-flex; gap: 6px; }
+  .cpath-detail-grid {
+    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px;
+  }
+  .cpath-box {
+    padding: 12px 14px; border-radius: 11px; border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--glass) 70%, transparent);
+  }
+  .cpath-box-k {
+    display: block; font-family: 'JetBrains Mono', monospace; font-size: .58rem;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px;
+  }
+  .cpath-box p { margin: 0; font-size: .9rem; color: var(--text); line-height: 1.55; }
+  .cpath-box.goal { border-color: color-mix(in srgb, var(--green) 26%, var(--line)); background: var(--green-bg); }
+  .cpath-box.goal p { color: var(--ink); font-weight: 500; }
+
+  .cpath-all-list { display: none; margin-top: 12px; gap: 10px; flex-direction: column; }
+  .cpath-shell.show-all .cpath-detail { display: none; }
+  .cpath-shell.show-all .cpath-all-list { display: flex; }
+  .cpath-all-item {
+    display: grid; grid-template-columns: 140px minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; align-items: baseline;
+    padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--glass2) 60%, transparent);
+    cursor: pointer; transition: border-color .2s;
+  }
+  .cpath-all-item:hover { border-color: var(--ink2); }
+  .cpath-all-item strong { color: var(--ink); font-size: .88rem; }
+  .cpath-all-item .act { font-size: .86rem; color: var(--text); }
+  .cpath-all-item .gol { font-size: .84rem; color: var(--green); }
+
+  /* Orbital Preparation Timeline (§ 06) */
+  .orb-rail {
+    position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px; padding: 14px 6px 8px; margin-bottom: 14px;
+  }
+  .orb-rail::before {
+    content: ''; position: absolute; left: 8.33%; right: 8.33%; top: 30px; height: 2px;
+    background: linear-gradient(90deg, var(--line2), color-mix(in srgb, var(--ink2) 45%, var(--line2)), var(--line2));
+    pointer-events: none;
+  }
+  .orb-node {
+    position: relative; z-index: 1; background: none; border: 0; padding: 4px 2px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px;
+    outline: none;
+  }
+  .orb-ring {
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    background: color-mix(in srgb, var(--void) 75%, var(--glass));
+    border: 1.5px solid var(--line2);
+    font-family: 'JetBrains Mono', monospace; font-size: .62rem; font-weight: 500;
+    color: var(--text2); transition: transform .24s cubic-bezier(.2,.7,.2,1), border-color .24s, color .24s, box-shadow .24s, background .24s;
+  }
+  .orb-node:hover .orb-ring { transform: scale(1.1); border-color: var(--ink2); color: var(--ink); }
+  .orb-node:focus-visible .orb-ring { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .orb-node.is-active .orb-ring {
+    transform: scale(1.16); border-color: var(--ink2); color: var(--ink);
+    background: color-mix(in srgb, var(--ink2) 18%, var(--void));
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--ink2) 14%, transparent), 0 0 18px color-mix(in srgb, var(--ink2) 40%, transparent);
+  }
+  .orb-node.is-done .orb-ring {
+    border-color: var(--green); color: var(--green);
+    background: color-mix(in srgb, var(--green) 14%, var(--void));
+    box-shadow: 0 0 14px color-mix(in srgb, var(--green) 35%, transparent);
+  }
+  .orb-node.is-active.is-done .orb-ring {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--green) 16%, transparent), 0 0 18px color-mix(in srgb, var(--green) 45%, transparent);
+  }
+  .orb-title {
+    font-family: var(--font-body); font-size: .74rem; font-weight: 600; line-height: 1.25;
+    color: var(--text2); transition: color .2s;
+  }
+  .orb-node:hover .orb-title, .orb-node.is-active .orb-title { color: var(--ink); }
+  .orb-sub {
+    font-family: 'JetBrains Mono', monospace; font-size: .56rem; letter-spacing: .04em;
+    color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .orb-node.is-done .orb-sub { color: var(--green); }
+
+  .orb-bar {
+    height: 4px; border-radius: 999px; margin-bottom: 16px; overflow: hidden;
+    background: color-mix(in srgb, var(--line2) 70%, transparent);
+  }
+  .orb-bar-fill {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--ink2), var(--green));
+    transition: width .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .orb-panel {
+    display: none; padding: 18px 20px; border-radius: 14px; border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--glass2) 72%, transparent);
+    animation: cpathIn .26s cubic-bezier(.2,.7,.2,1);
+  }
+  .orb-panel.is-active { display: block; }
+  .cpath-shell.show-all .orb-panel { display: block; margin-bottom: 12px; animation: none; }
+  .cpath-shell.show-all .orb-panel:last-child { margin-bottom: 0; }
+  .orb-panel-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px;
+    margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+  }
+  .orb-panel-title {
+    font-family: var(--font-display); font-size: 1.42rem; font-weight: 600; color: var(--ink); line-height: 1.15;
+  }
+  .orb-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: .58rem; letter-spacing: .1em;
+    text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid var(--line2); color: var(--ink2); background: var(--blue-bg);
+    margin-left: 8px; vertical-align: middle;
+  }
+  .orb-tasks { display: grid; gap: 7px; }
+  .orb-task {
+    display: flex; align-items: flex-start; gap: 11px; width: 100%; text-align: left;
+    padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--glass) 65%, transparent);
+    color: var(--text); font-family: var(--font-body); font-size: .88rem; line-height: 1.48;
+    cursor: pointer; transition: border-color .2s, background .2s, color .2s;
+  }
+  .orb-task:hover { border-color: var(--line2); color: var(--ink); }
+  .orb-task:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .orb-check {
+    flex: 0 0 18px; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%;
+    border: 1.5px solid var(--line2); display: grid; place-items: center;
+    color: transparent; font-size: 11px; line-height: 1;
+    transition: border-color .2s, background .2s, color .2s, box-shadow .2s;
+  }
+  .orb-task.is-checked {
+    border-color: color-mix(in srgb, var(--green) 35%, var(--line));
+    background: var(--green-bg); color: var(--text2);
+  }
+  .orb-task.is-checked .orb-task-text { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--green) 60%, transparent); }
+  .orb-task.is-checked .orb-check {
+    border-color: var(--green); background: var(--green); color: var(--void);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--green) 45%, transparent);
+  }
+  .orb-panel-foot {
+    display: flex; justify-content: flex-end; gap: 6px; margin-top: 12px;
+  }
+  .cpath-shell.show-all .orb-panel-foot { display: none; }
+
+  @container (max-width: 720px) {
+    .cpath-detail-grid { grid-template-columns: 1fr; }
+    .cpath-all-item { grid-template-columns: 1fr; gap: 5px; }
+    .orb-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; }
+    .orb-rail::before { display: none; }
+  }
+  @media (max-width: 680px) {
+    .cpath-shell { padding: 16px 14px 16px; border-radius: 14px; }
+    .cpath-sky { height: auto; padding: 10px 8px; display: flex; flex-direction: column; gap: 6px; }
+    .cpath-svg { display: none; }
+    .cpath-node {
+      position: relative; left: auto; top: auto; transform: none;
+      flex-direction: row; align-items: center; gap: 12px; padding: 8px 10px;
+      border-radius: 10px; width: 100%; text-align: left;
+      border: 1px solid transparent;
+    }
+    .cpath-node.is-active { background: var(--blue-bg); border-color: var(--line2); }
+    .cpath-lbl, .cpath-lbl.above { position: static; transform: none; text-align: left; white-space: normal; }
+    .cpath-roman { display: inline; margin-right: 8px; }
+    .cpath-name { display: inline; }
+    .cpath-node.is-active .cpath-star, .cpath-node:hover .cpath-star { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cpath-detail, .orb-panel { animation: none; }
+    .cpath-line-lit, .orb-bar-fill, .cpath-star, .orb-ring { transition: none; }
+  }
+  @media print {
+    .cpath-shell { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; background: #fff !important; break-inside: avoid; }
+    .cpath-sky, .cpath-actions, .cpath-nav, .orb-rail, .orb-bar, .orb-panel-foot { display: none !important; }
+    .cpath-detail { display: none !important; }
+    .cpath-all-list { display: flex !important; }
+    .orb-panel { display: block !important; margin-bottom: 10px !important; }
+  }
 </style>
-<script>try{var _t=localStorage.getItem("japan-plan-theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+<script>try{var _d={theme:"dark",font:"astra",size:"15px",density:1,hover:"normal",style:"stars",atmosphere:false},_s=JSON.parse(localStorage.getItem("japan-plan-settings")||"{}");var _t=_s.theme||localStorage.getItem("japan-plan-theme")||_d.theme;if(["dark","light","sakura","aurora"].indexOf(_t)<0)_t="dark";document.documentElement.setAttribute("data-theme",_t);if(_s.font&&["astra","editorial","clean","mono"].indexOf(_s.font)>=0)document.documentElement.setAttribute("data-font",_s.font);if(_s.size&&["14px","15px","16.5px","18px"].indexOf(_s.size)>=0)document.documentElement.style.setProperty("--body-size",_s.size);if(_s.atmosphere===true)document.documentElement.setAttribute("data-atmosphere","on");window.__astraPrefs={density:[0.6,1,1.4].indexOf(Number(_s.density))>=0?Number(_s.density):1,hover:["normal","calm","still"].indexOf(_s.hover)>=0?_s.hover:"normal",style:["stars","petals","ember","shards"].indexOf(_s.style)>=0?_s.style:"stars",atmosphere:_s.atmosphere===true};}catch(e){window.__astraPrefs={density:1,hover:"normal",style:"stars",atmosphere:false};}</script>
 </head>
 <body>
-<div class="nebula" aria-hidden="true"></div><canvas id="cosmos" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div><div class="cursor-halo" aria-hidden="true"></div><div class="orbit-progress" aria-hidden="true"><i></i></div><div class="fig-caption" id="figCaption" aria-hidden="true"><span class="n"></span><span class="t"></span></div>
+<div class="nebula" aria-hidden="true"></div><canvas id="cosmos" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div><div class="cursor-halo" aria-hidden="true"></div><div class="orbit-progress" aria-hidden="true"><i></i></div><div class="fig-caption" id="figCaption" aria-hidden="true"><span class="n"></span><span class="t"></span></div><button class="top-btn" id="topBtn" type="button" aria-label="Back to top" title="Back to top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
 
 <div class="layout">
 
@@ -683,15 +1376,78 @@
     <a href="#quickref"><span class="icon">📋</span> Quick Reference</a>
     <a href="#now"><span class="icon">⚡</span> Do This NOW</a>
   </nav>
-  <div class="sb-foot"><button class="dl-btn" id="dlBtn" type="button" aria-label="Download this plan as an HTML file" title="Download this plan"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg></button><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light theme"><svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+  <div class="sb-foot"><button class="dl-btn" id="dlBtn" type="button" aria-label="Download this plan as an HTML file" title="Download this plan"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg></button><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light theme"><svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="gear-btn" id="gearBtn" type="button" aria-expanded="false" aria-controls="settingsPop" aria-label="Open display settings" title="Settings"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
 </aside>
+<div class="settings-pop" id="settingsPop" role="dialog" aria-label="Display and particle settings" aria-hidden="true">
+  <div class="sp-head"><span class="sp-title">Settings</span><button class="sp-close" id="spClose" type="button" aria-label="Close settings">&times;</button></div>
+  <div class="sp-group">
+    <span class="sp-label">Theme</span>
+    <div class="sp-row">
+      <button class="sp-opt" type="button" data-set-theme="dark"><span class="sp-swatch" style="background:#a9b6ff"></span>Dark</button>
+      <button class="sp-opt" type="button" data-set-theme="light"><span class="sp-swatch" style="background:#e6dfd0"></span>Light</button>
+      <button class="sp-opt" type="button" data-set-theme="sakura"><span class="sp-swatch" style="background:#ffacc9"></span>Sakura</button>
+      <button class="sp-opt" type="button" data-set-theme="aurora"><span class="sp-swatch" style="background:#6ee7d4"></span>Aurora</button>
+    </div>
+  </div>
+  <div class="sp-group">
+    <span class="sp-label">Font Pairing</span>
+    <div class="sp-row">
+      <button class="sp-opt" type="button" data-set-font="astra">Astra</button>
+      <button class="sp-opt" type="button" data-set-font="editorial">Serif JP</button>
+      <button class="sp-opt" type="button" data-set-font="clean">Clean</button>
+      <button class="sp-opt" type="button" data-set-font="mono">Mono</button>
+    </div>
+  </div>
+  <div class="sp-group">
+    <span class="sp-label">Text Size</span>
+    <div class="sp-row">
+      <button class="sp-opt" type="button" data-set-size="14px">S</button>
+      <button class="sp-opt" type="button" data-set-size="15px">M</button>
+      <button class="sp-opt" type="button" data-set-size="16.5px">L</button>
+      <button class="sp-opt" type="button" data-set-size="18px">XL</button>
+    </div>
+  </div>
+  <div class="sp-group">
+    <span class="sp-label">Particle Style</span>
+    <div class="sp-row">
+      <button class="sp-opt" type="button" data-set-style="stars">Stars</button>
+      <button class="sp-opt" type="button" data-set-style="petals">Petals</button>
+      <button class="sp-opt" type="button" data-set-style="ember">Embers</button>
+      <button class="sp-opt" type="button" data-set-style="shards">Shards</button>
+    </div>
+  </div>
+  <div class="sp-group">
+    <span class="sp-label">Particle Density</span>
+    <div class="sp-row three">
+      <button class="sp-opt" type="button" data-set-density="0.6">Subtle</button>
+      <button class="sp-opt" type="button" data-set-density="1">Normal</button>
+      <button class="sp-opt" type="button" data-set-density="1.4">Dense</button>
+    </div>
+  </div>
+  <div class="sp-group">
+    <span class="sp-label">Hover Feel</span>
+    <div class="sp-row three">
+      <button class="sp-opt" type="button" data-set-hover="normal">Normal</button>
+      <button class="sp-opt" type="button" data-set-hover="calm">Calm</button>
+      <button class="sp-opt" type="button" data-set-hover="still">Still</button>
+    </div>
+  </div>
+  <div class="sp-group">
+    <span class="sp-label">Chapter Atmosphere</span>
+    <div class="sp-row two">
+      <button class="sp-opt" type="button" data-set-atmosphere="off">Off</button>
+      <button class="sp-opt" type="button" data-set-atmosphere="on">On</button>
+    </div>
+  </div>
+  <div class="sp-foot"><button class="sp-reset" id="spReset" type="button">Reset defaults</button></div>
+</div>
 
 <!-- ── Main ── -->
 <main>
 
 <!-- Hero -->
 <div class="hero">
-  <div class="updated">Last Updated: 26 December 2026 (verification batches 1–4) · Maizuru KOSEN · Kyoto, Japan</div>
+  <div class="updated">Last Updated: 26 December 2026 (verification batches 1–5) · Maizuru KOSEN · Kyoto, Japan</div>
   <h1>Japan Dream —<br>Complete Study & Life Plan</h1>
   <p class="tagline">Two friends. One dream. Everything planned — from JLPT study to the first paycheck in Japan.</p>
   <div class="people-row">
@@ -710,7 +1466,8 @@
   <p><strong>Batch 2 — 26 Dec 2026, MEXT, JASSO, tuition, loan.</strong> Changes are marked in § 04, § 08, § 10 and § 15. Sources are listed there.</p>
   <p><strong>Batch 3 — 26 Dec 2026, visa, COE, insurance, work limits, and savings tables rebuilt.</strong> Changes are in § 01, § 09, § 11, § 13 and the 5-Year Projection. Sources: <a href="https://www.maizuru-ct.ac.jp/campuslife/fee/" target="_blank" rel="noopener">Maizuru dorm fees 2026</a> · <a href="https://www.maizuru-ct.ac.jp/admission/faq/" target="_blank" rel="noopener">Maizuru part-time rule</a> · <a href="https://jsite.mhlw.go.jp/kyoto-roudoukyoku/content/contents/002816577.pdf" target="_blank" rel="noopener">Kyoto minimum wage</a> · <a href="https://www.moj.go.jp/isa/content/001469198.pdf" target="_blank" rel="noopener">Immigration fees from Oct 2026</a> · <a href="https://www.studyinjapan.go.jp/ja/life/residing-in-japan/" target="_blank" rel="noopener">Study in Japan: work permission</a> · <a href="https://www.vfsglobal.com/one-pager/japan/bangladesh/english/index.html" target="_blank" rel="noopener">VFS Japan, Bangladesh</a> · <a href="https://www.city.maizuru.kyoto.jp/kenkou/0000015085.html" target="_blank" rel="noopener">Maizuru health insurance 2026</a></p>
 <p><strong>Batch 4 — 26 Dec 2026, exchange rate, test fees, flights, first 3 months, job pay.</strong> All yen-based taka figures now use 0.77. Sources: <a href="https://wise.com/gb/currency-converter/jpy-to-bdt-rate/history" target="_blank" rel="noopener">Wise JPY–BDT history</a> · <a href="https://www.maizuru-ct.ac.jp/campuslife/fee/" target="_blank" rel="noopener">Maizuru fees</a> · <a href="https://www.idp.com/bangladesh/ielts/prepare-for-ielts/test-fee/" target="_blank" rel="noopener">IDP IELTS fees</a> · <a href="https://www.cialfo.co/toefl-discount-bangladesh" target="_blank" rel="noopener">TOEFL fee, Dhaka (reseller)</a> · <a href="https://github.com/saklinemustak13/nihongo-setu/pull/6" target="_blank" rel="noopener">unofficial report of the Dec 2026 JLPT fee</a> · <a href="https://www.airasia.com/flights/from-dhaka-dac-to-osaka-kix/" target="_blank" rel="noopener">sample Dhaka–Osaka fares</a> · <a href="https://kaneko-office.biz/ja/blog/student-part-time-work-monitoring-2026/" target="_blank" rel="noopener">individual work permission</a></p>
-<p><strong>Not yet re-checked:</strong><br>Other scholarships (§ 10 E and F), MEXT seats, Master’s recommendation route, show-money rule, COE documents, EJU trip budget, household/bicycle/SIM prices (estimates). Batch 5: permanent residency, salaries, after-KOSEN paths.</p>
+<p><strong>Batch 5 — 27 Dec 2026, salaries, permanent residency, paths after KOSEN.</strong> Added the 3-year / 5-year switch. Sources: <a href="https://finance-no1.com/bank-starting-salary.php" target="_blank" rel="noopener">MHLW 2025 starting pay (summary)</a> · <a href="https://techstudywork.jp/articles/engineer-real-salary-2025" target="_blank" rel="noopener">engineer pay by age (MHLW data)</a> · <a href="https://www.moj.go.jp/isa/content/001413895.pdf" target="_blank" rel="noopener">ISA work visa guideline</a> · <a href="https://www.moj.go.jp/isa/10_00279" target="_blank" rel="noopener">ISA PR guideline, 1 Oct 2026</a> · <a href="https://www.sakigake.jp/news/article/20261001CO0007/" target="_blank" rel="noopener">news on the pension rule</a></p>
+<p><strong>Not yet re-checked:</strong><br>Other scholarships (§ 10 E and F), MEXT seats, Master’s recommendation route, show-money rule, COE documents, EJU trip budget, HSP point table, household/bicycle/SIM prices.</p>
   <p><strong>Recheck around Aug 2027:</strong> the 2028 guidelines (exam dates, subjects, English minimums).</p>
 </div>
 
@@ -1079,17 +1836,72 @@
     <span class="section-num">§ 05</span>
     <h2>4-Year Roadmap to MEXT / KOSEN</h2>
   </div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Period</th><th>Actions</th><th>Goal</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Year 1–2</strong></td><td>Learn Japanese (JLPT N5 → N3) + Study Diploma hard</td><td>Build N2 foundation; CGPA 3.7+</td></tr>
-        <tr><td><strong>Year 3</strong></td><td>Complete JLPT N2 + finish Diploma + secure CGPA 3.5+</td><td>MEXT core preparation complete</td></tr>
-        <tr><td><strong>End of Year 3</strong></td><td>1st MEXT application (JLPT N2 + CGPA 3.5+)</td><td>Take the chance early</td></tr>
-        <tr><td><strong>Year 4</strong></td><td>Wait for MEXT result + if unsuccessful: start EJU + IELTS prep</td><td>Backup plan ready</td></tr>
-        <tr><td><strong>End of Year 4</strong></td><td>If MEXT failed: reapply with EJU + IELTS + stronger profile</td><td>Even stronger application</td></tr>
-      </tbody>
-    </table>
+  <div class="cpath-shell" id="roadmapConstel">
+    <div class="cpath-top">
+      <span class="cpath-kicker"><span class="dot" aria-hidden="true"></span>Constellation Path · Click a star to inspect</span>
+      <div class="cpath-actions">
+        <span class="cpath-meta" id="rmMeta">Stage 1 of 5</span>
+        <button type="button" class="cpath-btn" id="rmToggleAll" aria-pressed="false">View all</button>
+      </div>
+    </div>
+
+    <div class="cpath-sky" role="tablist" aria-label="4-Year Roadmap milestones">
+      <svg class="cpath-svg" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
+        <path class="cpath-orbit" d="M 0 155 Q 250 18 520 96 T 1000 42" />
+        <path class="cpath-orbit" d="M 40 34 Q 360 176 680 48 T 1000 138" />
+        <circle class="cpath-twinkle" cx="62" cy="48" r="1.4"/><circle class="cpath-twinkle" cx="195" cy="30" r="1.1"/>
+        <circle class="cpath-twinkle" cx="388" cy="148" r="1.3"/><circle class="cpath-twinkle" cx="595" cy="28" r="1.2"/>
+        <circle class="cpath-twinkle" cx="812" cy="142" r="1.5"/><circle class="cpath-twinkle" cx="945" cy="32" r="1.1"/>
+        <circle class="cpath-twinkle" cx="242" cy="158" r="1"/><circle class="cpath-twinkle" cx="468" cy="42" r="1"/>
+        <path class="cpath-line-bg" d="M 100 122 L 300 66 L 500 108 L 700 54 L 900 84" />
+        <path class="cpath-line-lit" id="rmLineLit" d="M 100 122 L 300 66 L 500 108 L 700 54 L 900 84" />
+      </svg>
+      <button type="button" class="cpath-node is-active" role="tab" aria-selected="true" data-rm-idx="0" style="--nx:10%;--ny:67.8%">
+        <span class="cpath-star" aria-hidden="true"></span>
+        <span class="cpath-lbl"><span class="cpath-roman">I</span><span class="cpath-name">Year 1–2</span></span>
+      </button>
+      <button type="button" class="cpath-node" role="tab" aria-selected="false" data-rm-idx="1" style="--nx:30%;--ny:36.7%">
+        <span class="cpath-star" aria-hidden="true"></span>
+        <span class="cpath-lbl above"><span class="cpath-roman">II</span><span class="cpath-name">Year 3</span></span>
+      </button>
+      <button type="button" class="cpath-node" role="tab" aria-selected="false" data-rm-idx="2" style="--nx:50%;--ny:60%">
+        <span class="cpath-star" aria-hidden="true"></span>
+        <span class="cpath-lbl"><span class="cpath-roman">III</span><span class="cpath-name">End of Year 3</span></span>
+      </button>
+      <button type="button" class="cpath-node" role="tab" aria-selected="false" data-rm-idx="3" style="--nx:70%;--ny:30%">
+        <span class="cpath-star" aria-hidden="true"></span>
+        <span class="cpath-lbl above"><span class="cpath-roman">IV</span><span class="cpath-name">Year 4</span></span>
+      </button>
+      <button type="button" class="cpath-node" role="tab" aria-selected="false" data-rm-idx="4" style="--nx:90%;--ny:46.7%">
+        <span class="cpath-star" aria-hidden="true"></span>
+        <span class="cpath-lbl"><span class="cpath-roman">V</span><span class="cpath-name">End of Year 4</span></span>
+      </button>
+    </div>
+
+    <div class="cpath-detail" id="rmDetail" role="tabpanel" aria-live="polite">
+      <div class="cpath-detail-head">
+        <div>
+          <span class="cpath-step-tag" id="rmStepTag">Milestone I of V</span>
+          <div class="cpath-detail-title" id="rmTitle">Year 1–2</div>
+        </div>
+        <div class="cpath-nav">
+          <button type="button" class="cpath-btn subtle" id="rmPrev">← Prev</button>
+          <button type="button" class="cpath-btn subtle" id="rmNext">Next →</button>
+        </div>
+      </div>
+      <div class="cpath-detail-grid">
+        <div class="cpath-box"><span class="cpath-box-k">Actions</span><p id="rmActions">Learn Japanese (JLPT N5 → N3) + Study Diploma hard</p></div>
+        <div class="cpath-box goal"><span class="cpath-box-k">Goal</span><p id="rmGoal">Build N2 foundation; CGPA 3.7+</p></div>
+      </div>
+    </div>
+
+    <div class="cpath-all-list" id="rmAllList">
+      <div class="cpath-all-item" data-rm-pick="0"><strong>Year 1–2</strong><span class="act">Learn Japanese (JLPT N5 → N3) + Study Diploma hard</span><span class="gol">Build N2 foundation; CGPA 3.7+</span></div>
+      <div class="cpath-all-item" data-rm-pick="1"><strong>Year 3</strong><span class="act">Complete JLPT N2 + finish Diploma + secure CGPA 3.5+</span><span class="gol">MEXT core preparation complete</span></div>
+      <div class="cpath-all-item" data-rm-pick="2"><strong>End of Year 3</strong><span class="act">1st MEXT application (JLPT N2 + CGPA 3.5+)</span><span class="gol">Take the chance early</span></div>
+      <div class="cpath-all-item" data-rm-pick="3"><strong>Year 4</strong><span class="act">Wait for MEXT result + if unsuccessful: start EJU + IELTS prep</span><span class="gol">Backup plan ready</span></div>
+      <div class="cpath-all-item" data-rm-pick="4"><strong>End of Year 4</strong><span class="act">If MEXT failed: reapply with EJU + IELTS + stronger profile</span><span class="gol">Even stronger application</span></div>
+    </div>
   </div>
 </div>
 
@@ -1101,80 +1913,143 @@
   </div>
   <p>You have 3 years before your diploma ends. Use every month.</p>
 
-  <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-phase">Year 1<br><span style="font-weight:400;color:var(--muted)">Current</span></div>
-      <div class="tl-content">
-        <div class="items">
-          <div class="item">Start Japanese from scratch / continue what you've started</div>
-          <div class="item">Target: Hiragana + Katakana mastered. N5 vocab started.</div>
-          <div class="item">CGPA goal: 3.7+ this year</div>
-          <div class="item">Research: Make list of 5–7 national KOSEN to apply to</div>
-          <div class="item">Budget: Start saving, even 1,000–2,000 BDT/month</div>
-        </div>
+  <div class="cpath-shell" id="prepOrbit">
+    <div class="cpath-top">
+      <span class="cpath-kicker"><span class="dot" aria-hidden="true"></span>Orbital Prep Path · Click tasks to check off</span>
+      <div class="cpath-actions">
+        <span class="cpath-meta" id="prepProgress"><strong>0</strong> / 33 complete</span>
+        <button type="button" class="cpath-btn subtle" id="prepResetChecks" hidden>Reset checks</button>
+        <button type="button" class="cpath-btn" id="prepToggleAll" aria-pressed="false">Show all</button>
       </div>
     </div>
-    <div class="tl-item">
-      <div class="tl-phase">Year 2</div>
-      <div class="tl-content">
-        <div class="items">
-          <div class="item">Japanese: N5 → N4 level. Start N3 preparation.</div>
-          <div class="item">Attempt JLPT N4 exam (December)</div>
-          <div class="item">CGPA goal: Maintain 3.7+</div>
-          <div class="item">Build small projects on GitHub — web apps, CST-related work</div>
-          <div class="item">Start collecting documents: transcripts, certificates, birth cert</div>
-          <div class="item">Save 3,000–5,000 BDT/month minimum</div>
-        </div>
-      </div>
+
+    <div class="orb-rail" role="tablist" aria-label="Preparation timeline phases">
+      <button type="button" class="orb-node is-active" role="tab" aria-selected="true" data-orb-idx="0">
+        <span class="orb-ring">01</span>
+        <span class="orb-title">Year 1</span>
+        <span class="orb-sub" data-orb-count="0">0/5</span>
+      </button>
+      <button type="button" class="orb-node" role="tab" aria-selected="false" data-orb-idx="1">
+        <span class="orb-ring">02</span>
+        <span class="orb-title">Year 2</span>
+        <span class="orb-sub" data-orb-count="1">0/6</span>
+      </button>
+      <button type="button" class="orb-node" role="tab" aria-selected="false" data-orb-idx="2">
+        <span class="orb-ring">03</span>
+        <span class="orb-title">Year 3</span>
+        <span class="orb-sub" data-orb-count="2">0/8</span>
+      </button>
+      <button type="button" class="orb-node" role="tab" aria-selected="false" data-orb-idx="3">
+        <span class="orb-ring">04</span>
+        <span class="orb-title">6 Months Before</span>
+        <span class="orb-sub" data-orb-count="3">0/5</span>
+      </button>
+      <button type="button" class="orb-node" role="tab" aria-selected="false" data-orb-idx="4">
+        <span class="orb-ring">05</span>
+        <span class="orb-title">3 Months Before</span>
+        <span class="orb-sub" data-orb-count="4">0/4</span>
+      </button>
+      <button type="button" class="orb-node" role="tab" aria-selected="false" data-orb-idx="5">
+        <span class="orb-ring">06</span>
+        <span class="orb-title">Final Month</span>
+        <span class="orb-sub" data-orb-count="5">0/5</span>
+      </button>
     </div>
-    <div class="tl-item">
-      <div class="tl-phase">Year 3<br><span style="font-weight:400;color:var(--muted)">Final Year</span></div>
-      <div class="tl-content">
-        <div class="items">
-          <div class="item">Japanese: N3 minimum. Aim for N2.</div>
-          <div class="item">Attempt JLPT N3 (July) → if pass, attempt N2 (December)</div>
-          <div class="item">CGPA goal: Final push — finish strong</div>
-          <div class="item">Apply for MEXT (embassy route) — even if GPA isn't perfect, apply</div>
-          <div class="item">Contact 3–5 KOSEN directly via email in Japanese</div>
-          <div class="item">Get all documents officially translated and notarized</div>
-          <div class="item">Family discussion: sponsor's bank documents, salary proof</div>
-          <div class="item">Save aggressively — target 50,000+ BDT saved by graduation</div>
+
+    <div class="orb-bar" aria-hidden="true"><div class="orb-bar-fill" id="prepBarFill"></div></div>
+
+    <div class="orb-panels">
+      <div class="orb-panel is-active" role="tabpanel" data-orb-panel="0">
+        <div class="orb-panel-head">
+          <div><span class="orb-panel-title">Year 1</span><span class="orb-badge">Current</span></div>
+          <span class="cpath-meta" data-orb-pmeta="0">0 / 5 done</span>
         </div>
+        <div class="orb-tasks">
+          <button type="button" class="orb-task" data-check-id="y1-0" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Start Japanese from scratch / continue what you've started</span></button>
+          <button type="button" class="orb-task" data-check-id="y1-1" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Target: Hiragana + Katakana mastered. N5 vocab started.</span></button>
+          <button type="button" class="orb-task" data-check-id="y1-2" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">CGPA goal: 3.7+ this year</span></button>
+          <button type="button" class="orb-task" data-check-id="y1-3" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Research: Make list of 5–7 national KOSEN to apply to</span></button>
+          <button type="button" class="orb-task" data-check-id="y1-4" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Budget: Start saving, even 1,000–2,000 BDT/month</span></button>
+        </div>
+        <div class="orb-panel-foot"><button type="button" class="cpath-btn subtle" data-orb-go="1">Next: Year 2 →</button></div>
       </div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-phase">6 Months<br>Before Departure</div>
-      <div class="tl-content">
-        <div class="items">
-          <div class="item">Confirm KOSEN acceptance letter received</div>
-          <div class="item">KOSEN submits COE application on your behalf</div>
-          <div class="item">Sponsor's bank balance established (15–19 lakh BDT in account)</div>
-          <div class="item">Contact Probashi Kallyan Bank for student loan if needed</div>
-          <div class="item">Do NOT book flight yet — wait for visa confirmation</div>
+
+      <div class="orb-panel" role="tabpanel" data-orb-panel="1">
+        <div class="orb-panel-head">
+          <div><span class="orb-panel-title">Year 2</span></div>
+          <span class="cpath-meta" data-orb-pmeta="1">0 / 6 done</span>
         </div>
+        <div class="orb-tasks">
+          <button type="button" class="orb-task" data-check-id="y2-0" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Japanese: N5 → N4 level. Start N3 preparation.</span></button>
+          <button type="button" class="orb-task" data-check-id="y2-1" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Attempt JLPT N4 exam (December)</span></button>
+          <button type="button" class="orb-task" data-check-id="y2-2" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">CGPA goal: Maintain 3.7+</span></button>
+          <button type="button" class="orb-task" data-check-id="y2-3" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Build small projects on GitHub — web apps, CST-related work</span></button>
+          <button type="button" class="orb-task" data-check-id="y2-4" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Start collecting documents: transcripts, certificates, birth cert</span></button>
+          <button type="button" class="orb-task" data-check-id="y2-5" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Save 3,000–5,000 BDT/month minimum</span></button>
+        </div>
+        <div class="orb-panel-foot"><button type="button" class="cpath-btn subtle" data-orb-go="0">← Year 1</button><button type="button" class="cpath-btn subtle" data-orb-go="2">Next: Year 3 →</button></div>
       </div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-phase">3 Months<br>Before</div>
-      <div class="tl-content">
-        <div class="items">
-          <div class="item">COE arrives from KOSEN</div>
-          <div class="item">Apply for Student Visa at Japan Embassy Dhaka (VFS Global)</div>
-          <div class="item">Pack the part-time work permission form to hand in at the airport</div>
-          <div class="item">Visa received: ~1–2 weeks after application</div>
+
+      <div class="orb-panel" role="tabpanel" data-orb-panel="2">
+        <div class="orb-panel-head">
+          <div><span class="orb-panel-title">Year 3</span><span class="orb-badge">Final Year</span></div>
+          <span class="cpath-meta" data-orb-pmeta="2">0 / 8 done</span>
         </div>
+        <div class="orb-tasks">
+          <button type="button" class="orb-task" data-check-id="y3-0" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Japanese: N3 minimum. Aim for N2.</span></button>
+          <button type="button" class="orb-task" data-check-id="y3-1" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Attempt JLPT N3 (July) → if pass, attempt N2 (December)</span></button>
+          <button type="button" class="orb-task" data-check-id="y3-2" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">CGPA goal: Final push — finish strong</span></button>
+          <button type="button" class="orb-task" data-check-id="y3-3" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Apply for MEXT (embassy route) — even if GPA isn't perfect, apply</span></button>
+          <button type="button" class="orb-task" data-check-id="y3-4" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Contact 3–5 KOSEN directly via email in Japanese</span></button>
+          <button type="button" class="orb-task" data-check-id="y3-5" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Get all documents officially translated and notarized</span></button>
+          <button type="button" class="orb-task" data-check-id="y3-6" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Family discussion: sponsor's bank documents, salary proof</span></button>
+          <button type="button" class="orb-task" data-check-id="y3-7" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Save aggressively — target 50,000+ BDT saved by graduation</span></button>
+        </div>
+        <div class="orb-panel-foot"><button type="button" class="cpath-btn subtle" data-orb-go="1">← Year 2</button><button type="button" class="cpath-btn subtle" data-orb-go="3">Next: 6 Months Before →</button></div>
       </div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-phase">Final Month</div>
-      <div class="tl-content">
-        <div class="items">
-          <div class="item">Book flight (only AFTER visa confirmed)</div>
-          <div class="item">Inform dormitory of arrival date</div>
-          <div class="item">Pack: Laptop, JLPT cert, ALL original documents, clothes for all seasons (Kyoto: cold winters, hot summers)</div>
-          <div class="item">Exchange some yen (enough for 2 weeks) — rest from bank later</div>
-          <div class="item">SIM info: Buy at airport or arrange beforehand (IIJ, NTT Docomo)</div>
+
+      <div class="orb-panel" role="tabpanel" data-orb-panel="3">
+        <div class="orb-panel-head">
+          <div><span class="orb-panel-title">6 Months Before Departure</span></div>
+          <span class="cpath-meta" data-orb-pmeta="3">0 / 5 done</span>
         </div>
+        <div class="orb-tasks">
+          <button type="button" class="orb-task" data-check-id="m6-0" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Confirm KOSEN acceptance letter received</span></button>
+          <button type="button" class="orb-task" data-check-id="m6-1" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">KOSEN submits COE application on your behalf</span></button>
+          <button type="button" class="orb-task" data-check-id="m6-2" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Sponsor's bank balance established (15–19 lakh BDT in account)</span></button>
+          <button type="button" class="orb-task" data-check-id="m6-3" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Contact Probashi Kallyan Bank for student loan if needed</span></button>
+          <button type="button" class="orb-task" data-check-id="m6-4" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Do NOT book flight yet — wait for visa confirmation</span></button>
+        </div>
+        <div class="orb-panel-foot"><button type="button" class="cpath-btn subtle" data-orb-go="2">← Year 3</button><button type="button" class="cpath-btn subtle" data-orb-go="4">Next: 3 Months Before →</button></div>
+      </div>
+
+      <div class="orb-panel" role="tabpanel" data-orb-panel="4">
+        <div class="orb-panel-head">
+          <div><span class="orb-panel-title">3 Months Before</span></div>
+          <span class="cpath-meta" data-orb-pmeta="4">0 / 4 done</span>
+        </div>
+        <div class="orb-tasks">
+          <button type="button" class="orb-task" data-check-id="m3-0" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">COE arrives from KOSEN</span></button>
+          <button type="button" class="orb-task" data-check-id="m3-1" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Apply for Student Visa at Japan Embassy Dhaka (VFS Global)</span></button>
+          <button type="button" class="orb-task" data-check-id="m3-2" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Pack the part-time work permission form to hand in at the airport</span></button>
+          <button type="button" class="orb-task" data-check-id="m3-3" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Visa received: ~1–2 weeks after application</span></button>
+        </div>
+        <div class="orb-panel-foot"><button type="button" class="cpath-btn subtle" data-orb-go="3">← 6 Months Before</button><button type="button" class="cpath-btn subtle" data-orb-go="5">Next: Final Month →</button></div>
+      </div>
+
+      <div class="orb-panel" role="tabpanel" data-orb-panel="5">
+        <div class="orb-panel-head">
+          <div><span class="orb-panel-title">Final Month</span></div>
+          <span class="cpath-meta" data-orb-pmeta="5">0 / 5 done</span>
+        </div>
+        <div class="orb-tasks">
+          <button type="button" class="orb-task" data-check-id="m1-0" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Book flight (only AFTER visa confirmed)</span></button>
+          <button type="button" class="orb-task" data-check-id="m1-1" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Inform dormitory of arrival date</span></button>
+          <button type="button" class="orb-task" data-check-id="m1-2" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Pack: Laptop, JLPT cert, ALL original documents, clothes for all seasons (Kyoto: cold winters, hot summers)</span></button>
+          <button type="button" class="orb-task" data-check-id="m1-3" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">Exchange some yen (enough for 2 weeks) — rest from bank later</span></button>
+          <button type="button" class="orb-task" data-check-id="m1-4" aria-pressed="false"><span class="orb-check" aria-hidden="true">✓</span><span class="orb-task-text">SIM info: Buy at airport or arrange beforehand (IIJ, NTT Docomo)</span></button>
+        </div>
+        <div class="orb-panel-foot"><button type="button" class="cpath-btn subtle" data-orb-go="4">← 3 Months Before</button></div>
       </div>
     </div>
   </div>
@@ -1243,14 +2118,14 @@
   <div class="card-grid">
     <div class="card">
       <div class="card-label" style="color:var(--muted)">Without any scholarships</div>
-      <h4>Total 5-Year Education Cost</h4>
-      <p style="font-size:1.3em;font-weight:700;color:var(--ink)">~12.7–13.4 lakh BDT</p>
+      <h4>Total <span class="y3">3-Year</span><span class="y5">5-Year</span> Education Cost</h4>
+      <p style="font-size:1.3em;font-weight:700;color:var(--ink)"><span class="y3">~8.5 lakh BDT</span><span class="y5">~12.7–13.4 lakh BDT</span></p>
       <p style="font-size:0.85em;color:var(--muted)">Tuition + 2× admission fees + textbooks</p>
     </div>
     <div class="card green">
       <div class="card-label">With 50% tuition reduction every year</div>
-      <h4>Total 5-Year Education Cost</h4>
-      <p style="font-size:1.3em;font-weight:700;color:var(--green)">~6.6–7.7 lakh BDT</p>
+      <h4>Total <span class="y3">3-Year</span><span class="y5">5-Year</span> Education Cost</h4>
+      <p style="font-size:1.3em;font-weight:700;color:var(--green)"><span class="y3">~5.8 lakh BDT</span><span class="y5">~6.6–7.7 lakh BDT</span></p>
       <p style="font-size:0.85em;color:var(--green)">Apply for reduction at enrollment — ~20–30% of international students receive it</p>
     </div>
   </div>
@@ -1577,23 +2452,121 @@
     <h2>5-Year Financial Projection</h2>
   </div>
   <div class="callout blue"><strong>Rebuilt 26 Dec 2026 (estimates).</strong> Yearly costs ¥1,118,600: living ¥768,000 (12 full months), books and school fees ¥83,000, tuition ¥234,600, visa renewal ¥33,000. Wage ¥1,180. Not included: first-year setup, flights home, laptop, clothes. Expect less income in Year 1 while you find a job. BDT at 0.77.</div>
-<div class="split"><div class="split-col"><h3>One year: income minus costs</h3>
+  <div class="split split-wide-left"><div class="split-col"><h3>One year: income minus costs</h3>
 <div class="table-wrap"><table><thead><tr><th>Work</th><th>No aid</th><th>50% tuition cut</th><th>JASSO</th><th>Both</th></tr></thead><tbody><tr><td>No job</td><td>−¥1,119,000<br>−৳861,000</td><td>−¥1,001,000<br>−৳771,000</td><td>−¥543,000<br>−৳418,000</td><td>−¥425,000<br>−৳328,000</td></tr><tr><td>14 h/week (realistic in dorm)</td><td>−¥260,000<br>−৳200,000</td><td>−¥142,000<br>−৳110,000</td><td>+¥316,000<br>+৳244,000</td><td>+¥434,000<br>+৳334,000</td></tr><tr><td>20 h/week (busy)</td><td>+¥109,000<br>+৳84,000</td><td>+¥226,000<br>+৳174,000</td><td>+¥685,000<br>+৳527,000</td><td>+¥802,000<br>+৳617,000</td></tr><tr><td>Legal max: 28 h term, 40 h holidays</td><td>+¥769,000<br>+৳593,000</td><td>+¥887,000<br>+৳683,000</td><td>+¥1,345,000<br>+৳1,036,000</td><td>+¥1,463,000<br>+৳1,126,000</td></tr></tbody></table></div>
-<h3>Five years, no aid (includes ¥84,600 Year 4 admission)</h3>
-<div class="table-wrap"><table><thead><tr><th>Work</th><th>Total (¥)</th><th>Total (BDT)</th></tr></thead><tbody><tr><td>No job</td><td>−¥5,678,000</td><td>−৳4,371,000</td></tr><tr><td>14 h/week (realistic in dorm)</td><td>−¥1,382,000</td><td>−৳1,065,000</td></tr><tr><td>20 h/week (busy)</td><td>+¥458,000</td><td>+৳353,000</td></tr><tr><td>Legal max: 28 h term, 40 h holidays</td><td>+¥3,762,000</td><td>+৳2,897,000</td></tr></tbody></table></div>
-
-
+  </div><div class="constel" aria-hidden="true"></div><div class="split-col">
+<div class="yt"><button type="button" data-y="3">3 years: Year 3 to graduation</button><button type="button" data-y="5">5 years: + Advanced Course</button></div>
+<div class="y3"><h3>Three years (Year 3 to graduation), no aid</h3><div class="table-wrap"><table><thead><tr><th>Work</th><th>Total (¥)</th><th>Total (BDT)</th></tr></thead><tbody><tr><td>No job</td><td>−¥3,355,800</td><td>−৳2,584,000</td></tr><tr><td>14 h/week (realistic in dorm)</td><td>−¥778,680</td><td>−৳600,000</td></tr><tr><td>20 h/week (busy)</td><td>+¥325,800</td><td>+৳251,000</td></tr><tr><td>Legal max</td><td>+¥2,308,200</td><td>+৳1,777,000</td></tr></tbody></table></div></div>
+<div class="y5"><h3>Five years with Advanced Course, no aid (includes ¥84,600 admission)</h3><div class="table-wrap"><table><thead><tr><th>Work</th><th>Total (¥)</th><th>Total (BDT)</th></tr></thead><tbody><tr><td>No job</td><td>−¥5,677,600</td><td>−৳4,372,000</td></tr><tr><td>14 h/week (realistic in dorm)</td><td>−¥1,382,400</td><td>−৳1,064,000</td></tr><tr><td>20 h/week (busy)</td><td>+¥458,400</td><td>+৳353,000</td></tr><tr><td>Legal max</td><td>+¥3,762,400</td><td>+৳2,897,000</td></tr></tbody></table></div></div>
   </div></div>
+  <div class="callout blue">You enter in Year 3, so graduation takes 3 years. The 2-year Advanced Course is optional and gives the Bachelor’s. Maizuru’s academic office confirmed Year 3 entry in principle by email (June).</div>
+
+  <div class="calc-panel" id="budgetCalc" aria-label="Interactive break-even and salary calculator">
+    <div class="calc-head">
+      <div class="calc-kicker"><span class="dot" aria-hidden="true"></span>Live Break-Even &amp; Salary Calculator</div>
+      <div class="calc-head-actions">
+        <div class="calc-horizon" role="group" aria-label="Projection horizon">
+          <button type="button" class="calc-hbtn" data-calc-y="3" aria-pressed="true">3 Years</button>
+          <button type="button" class="calc-hbtn" data-calc-y="5" aria-pressed="false">5 Years</button>
+        </div>
+        <button type="button" class="calc-reset" id="calcReset">Reset</button>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="calc-controls">
+        <div class="calc-field">
+          <div class="calc-row-top">
+            <label class="calc-label" for="calcHours">Term Work Hours</label>
+            <span class="calc-val" id="calcHoursVal">14 h/week</span>
+          </div>
+          <input class="calc-range" id="calcHours" type="range" min="0" max="28" step="1" value="14">
+          <div class="calc-presets">
+            <button type="button" class="calc-chip" data-calc-preset="0" aria-pressed="false">No job (0h)</button>
+            <button type="button" class="calc-chip" data-calc-preset="14" aria-pressed="true">14h realistic</button>
+            <button type="button" class="calc-chip" data-calc-preset="20" aria-pressed="false">20h busy</button>
+            <button type="button" class="calc-chip" data-calc-preset="28" aria-pressed="false">28h legal max</button>
+          </div>
+        </div>
+
+        <div class="calc-field">
+          <div class="calc-row-top">
+            <label class="calc-label" for="calcWage">Hourly Wage</label>
+            <span class="calc-val" id="calcWageVal">¥1,180 / hr</span>
+          </div>
+          <input class="calc-range" id="calcWage" type="range" min="950" max="1600" step="10" value="1180">
+        </div>
+
+        <div class="calc-field">
+          <div class="calc-row-top">
+            <label class="calc-label" for="calcFx">BDT Rate (per ¥1)</label>
+            <span class="calc-val" id="calcFxVal">0.77 BDT</span>
+          </div>
+          <input class="calc-range" id="calcFx" type="range" min="0.60" max="0.95" step="0.01" value="0.77">
+        </div>
+
+        <div class="calc-field">
+          <span class="calc-label">Aid &amp; Holiday Options</span>
+          <div class="calc-toggles">
+            <button type="button" class="calc-tog is-holiday" id="calcHoliday" aria-pressed="false">40h holiday weeks</button>
+            <button type="button" class="calc-tog" id="calcCut" aria-pressed="false">50% tuition cut</button>
+            <button type="button" class="calc-tog" id="calcJasso" aria-pressed="false">JASSO (¥48k/mo)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-results">
+        <div class="calc-metrics">
+          <div class="calc-stat">
+            <span class="calc-stat-k">1-Year Net</span>
+            <span class="calc-stat-v" id="calcYearNet">−¥259,560</span>
+            <span class="calc-stat-sub" id="calcYearNetBdt">−৳199,861</span>
+          </div>
+          <div class="calc-stat">
+            <span class="calc-stat-k" id="calcSpanLabel">3-Year Total</span>
+            <span class="calc-stat-v" id="calcSpanNet">−¥778,680</span>
+            <span class="calc-stat-sub" id="calcSpanSub">−৳599,584</span>
+          </div>
+          <div class="calc-stat">
+            <span class="calc-stat-k">Break-Even Pace</span>
+            <span class="calc-stat-v gold" id="calcBreakEven">18.3 h/wk</span>
+            <span class="calc-stat-sub" id="calcBreakEvenSub">to hit ¥0 each year</span>
+          </div>
+          <div class="calc-stat">
+            <span class="calc-stat-k">Income vs Costs / Yr</span>
+            <span class="calc-stat-v" id="calcCoveragePct">77%</span>
+            <span class="calc-stat-sub" id="calcBreakdown">¥859,040 vs ¥1,118,600</span>
+          </div>
+        </div>
+
+        <div class="calc-meter">
+          <div class="calc-meter-head">
+            <span id="calcMeterLeft">Yearly cost coverage (work + aid)</span>
+            <span id="calcMeterRight">¥859,040 / ¥1,118,600</span>
+          </div>
+          <div class="calc-track"><div class="calc-fill" id="calcFill"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-salaries">
+      <div class="calc-label">Post-Graduation Monthly Pay at <span id="calcSalFx">0.77</span> BDT / ¥1</div>
+      <div class="calc-sal-grid">
+        <div class="calc-sal-item"><span>KOSEN (3 yrs)</span><strong>~¥235,500</strong><em id="calcSalKosen">~৳181,300</em></div>
+        <div class="calc-sal-item"><span>Bachelor’s (5 yrs)</span><strong>~¥262,300</strong><em id="calcSalBach">~৳202,000</em></div>
+        <div class="calc-sal-item"><span>Dev, age 25–29</span><strong>~¥404,000</strong><em id="calcSalDev25">~৳311,100</em></div>
+        <div class="calc-sal-item"><span>Dev, all ages</span><strong>~¥482,000</strong><em id="calcSalDevAll">~৳371,100</em></div>
+      </div>
+      <div class="calc-note" id="calcPaybackNote"></div>
+    </div>
+  </div>
+
   <h3>After Graduation — Salary Trajectory</h3>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Stage</th><th>Monthly Salary (¥)</th><th>BDT (~)</th></tr></thead>
       <tbody>
-        <tr><td>Starting (Associate Degree — after Year 3)</td><td>~¥208,000</td><td class="amt save">~৳160,000</td></tr>
-        <tr><td>Starting (Bachelor's via Advanced Course)</td><td>~¥230,000–250,000</td><td class="amt save">~৳177,000–193,000</td></tr>
-        <tr><td>3–5 years IT experience</td><td>¥500,000–750,000</td><td class="amt save">~৳385,000–578,000</td></tr>
-        <tr><td>Senior engineer (10+ years)</td><td>up to ¥1,100,000</td><td class="amt save">~৳847,000</td></tr>
-      </tbody>
+        <tr><td>Start after KOSEN (3 years in Japan)</td><td>~¥235,500</td><td class="amt save">~৳181,000</td></tr><tr><td>Start with Bachelor’s</td><td>~¥262,300</td><td class="amt save">~৳202,000</td></tr><tr><td>Software developer, age 25–29 (yearly ÷ 12, with bonus)</td><td>~¥404,000</td><td class="amt save">~৳311,000</td></tr><tr><td>Software developer, all ages (yearly ÷ 12)</td><td>~¥482,000</td><td class="amt save">~৳371,000</td></tr></tbody>
     </table>
   </div>
 </div>
@@ -1743,10 +2716,10 @@
   <div class="card green">
     <div class="card-label">Option A — Work in Japan (Most Likely)</div>
     <ul class="plain">
-      <li>After Advanced Course: Convert student visa to work visa (技術・人文知識・国際業務)</li>
+      <li>After KOSEN graduation (or the Advanced Course), change to a work visa (技術・人文知識・国際業務). Immigration judges KOSEN study much like university study (<a href="https://www.moj.go.jp/isa/content/001413895.pdf" target="_blank" rel="noopener">ISA work visa guideline</a>)</li>
       <li>Japan's IT industry has a massive shortage of engineers — foreigners welcome</li>
-      <li>Starting salary (Bachelor's): ¥230,000–250,000/month (~৳177,000–193,000)</li>
-      <li>Within 5 years of work experience: ¥500,000–750,000/month possible</li>
+      <li>Average starting pay: ¥235,500 after KOSEN, ¥262,300 with a Bachelor’s, all industries (<a href="https://finance-no1.com/bank-starting-salary.php" target="_blank" rel="noopener">MHLW 2025 starting pay (summary)</a>)</li>
+      <li>Software developers aged 25–29 average about ¥4.85M a year. The old ¥500,000–750,000 a month was too high (<a href="https://techstudywork.jp/articles/engineer-real-salary-2025" target="_blank" rel="noopener">engineer pay by age (MHLW data)</a>)</li>
       <li>KOSEN graduates have ~100% employment rates — many major companies recruit directly from KOSEN</li>
     </ul>
   </div>
@@ -1834,7 +2807,7 @@
         <tr><td><strong>Education</strong></td><td class="amt">Bachelor's 10<br>Master's 20<br>Doctorate 30</td><td>Your Advanced Course Bachelor's gives 10. A Master's later (for example via MEXT) would give 20.</td></tr>
         <tr><td><strong>Work experience</strong> (same field)</td><td class="amt">3 yrs 5<br>5 yrs 10<br>7 yrs 15<br>10+ yrs 20</td><td>Only work that matches your HSP activity counts.</td></tr>
         <tr><td><strong>Annual salary</strong></td><td class="amt">Under 30:<br>¥4M 10 · ¥5M 15 · ¥6M 20<br>¥7M 25 · ¥8M 30 · ¥9M 35<br>¥10M+ 40</td><td>Age 30–34 earns nothing below ¥5M; age 35–39 nothing below ¥6M. Bonuses count; overtime, housing and commuting allowances do not. Below ¥3M a year there is no HSP at all.</td></tr>
-        <tr><td><strong>Age</strong></td><td class="amt">Under 30: 15<br>30–34: 10<br>35–39: 5</td><td>You will graduate around age 26–27, so you start work inside the 15-point band.</td></tr>
+        <tr><td><strong>Age</strong></td><td class="amt">Under 30: 15<br>30–34: 10<br>35–39: 5</td><td>You should finish well under 30, so you start work inside the 15-point band.</td></tr>
         <tr><td><strong>Japanese ability</strong></td><td class="amt">N1 15<br>N2 10</td><td>Cannot be added to the Japanese-degree bonus below.</td></tr>
         <tr><td><strong>Degree from a Japanese higher-education institution</strong></td><td class="amt">+10</td><td>To confirm: does the KOSEN Advanced Course Bachelor's qualify? If yes, N2 adds nothing on top (N1 would give 15 instead of 10).</td></tr>
         <tr><td><strong>IT exams on the Ministry of Justice "IT Notice"</strong></td><td class="amt">5 each</td><td>FE, Applied IT Engineer (AP), the specialist exams. They count with national qualifications, 10 points at most combined.</td></tr>
@@ -1865,7 +2838,7 @@
       </tbody>
     </table>
   </div>
-  <p>The swing factors are salary and the kind of employer, not extra certificates. Your own salary projection in § 15 (¥500,000–750,000 a month after 3–5 years of IT experience) works out to ¥6–9M a year, which is 20–35 salary points.</p>
+  <p>The swing factors are salary and the kind of employer, not extra certificates. <strong>Corrected:</strong> the average developer aged 25–29 earns about ¥4.85M, worth 10 salary points under 30. Degree 10 + age 15 + 3 years’ work 5 + salary 10 + Japanese 10 + FE 5 = <strong>55, not 70</strong>. Reaching 70 needs, for example, a +10 employer and N1 (+5 more). Plan on the 10-year route and treat HSP as a stretch.</p>
 
   <h3>2026–27 rule changes <span class="date-tag">Check again when you apply</span></h3>
   <div class="table-wrap">
@@ -1877,7 +2850,7 @@
         <tr><td><strong>Japanese ability</strong></td><td>For applications from 1 April 2027, roughly B1 is expected (between a high N3 and a low N2). HSP holders and their families are exempt.</td><td>N2 covers you either way.</td></tr>
         <tr><td><strong>Time abroad</strong></td><td>A single trip of 6 months or more, or 2.5 years or more in total over the last 10 years, counts against you without a good reason.</td><td>Visits home are fine. Avoid stretches near 6 months.</td></tr>
         <tr><td><strong>Tax, pension, insurance</strong></td><td>Late payments, even if settled later, are treated as a negative.</td><td>Set up automatic payment from the first month.</td></tr>
-        <tr><td><strong>Fees</strong></td><td>From 1 Oct 2026: PR application ¥10,000 → ¥200,000. Visa extension and change fees rise from ¥6,000 to between ¥10,000 and ¥75,000 depending on the period granted.</td><td>Budget for it. The Visa &amp; Legal and Financial sections of this plan do not include the new renewal fees yet.</td></tr>
+        <tr><td><strong>Pension</strong></td><td>Expected pension must match about 30 years of employee pension at your income when you apply, from April 2027 (<a href="https://www.sakigake.jp/news/article/20261001CO0007/" target="_blank" rel="noopener">news on the pension rule</a> · <a href="https://www.moj.go.jp/isa/10_00279" target="_blank" rel="noopener">ISA PR guideline, 1 Oct 2026</a>).</td><td>Stay enrolled and earn steadily.</td></tr><tr><td><strong>Fees</strong></td><td>From 1 Oct 2026: PR application ¥10,000 → ¥200,000. Visa extension and change fees rise from ¥6,000 to between ¥10,000 and ¥75,000 depending on the period granted.</td><td>Budget for it. The budget tables now include renewals.</td></tr>
       </tbody>
     </table>
   </div>
@@ -1995,19 +2968,19 @@
       <div class="qr-sub">~৳180,000 (no discount)</div>
     </div>
     <div class="qr-item">
-      <div class="qr-label">5-year result, 20 h/week</div>
-<div class="qr-val">~+৳3.5 lakh</div>
+      <div class="qr-label"><span class="y3">3-year</span><span class="y5">5-year</span> result, 20 h/week</div>
+<div class="qr-val"><span class="y3">~+৳2.5 lakh</span><span class="y5">~+৳3.5 lakh</span></div>
 <div class="qr-sub">No scholarship</div>
     </div>
     <div class="qr-item">
-      <div class="qr-label">5-year result, 14 h/week</div>
-<div class="qr-val">~−৳10.6 lakh</div>
+      <div class="qr-label"><span class="y3">3-year</span><span class="y5">5-year</span> result, 14 h/week</div>
+<div class="qr-val"><span class="y3">~−৳6.0 lakh</span><span class="y5">~−৳10.6 lakh</span></div>
 <div class="qr-sub">No scholarship</div>
     </div>
     <div class="qr-item">
       <div class="qr-label">Starting salary (Bachelor's)</div>
-      <div class="qr-val">¥230,000–250,000</div>
-      <div class="qr-sub">~৳177,000–193,000/month</div>
+      <div class="qr-val">~¥262,300</div>
+      <div class="qr-sub">~৳202,000/month (national average)</div>
     </div>
     <div class="qr-item">
       <div class="qr-label">PR via HSP points</div>
@@ -2117,7 +3090,7 @@
   var ctx = canvas.getContext('2d');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W, H, DPR, mobile;
-  var mouse = { x: -9999, y: -9999, tx: 0, ty: 0, sx: 0, sy: 0, dx: 0, dy: 0 };
+  var mouse = { x: -9999, y: -9999, tx: 0, ty: 0, sx: 0, sy: 0, dx: 0, dy: 0, pdx: 0, pdy: 0 };
   var lastPointer = null;
   var starRGB = '225,230,255', accentRGB = '255,170,140';
   var particles = [], bg = [], shapes = [], N;
@@ -2256,35 +3229,105 @@
     return [Math.cos(a) * r * Math.cos(tilt) - y * Math.sin(tilt),
             Math.cos(a) * r * Math.sin(tilt) + y * Math.cos(tilt), Math.sin(a)];
   }
-  function blackHoleBackdrop(x, y, radius, light) {
-    var h = radius * 3.8, g = ctx.createRadialGradient(x, y, radius * 0.48, x, y, h);
-    g.addColorStop(0, light ? 'rgba(110,39,20,.17)' : 'rgba(251,137,54,.20)');
-    g.addColorStop(.38, light ? 'rgba(177,73,30,.10)' : 'rgba(245,89,32,.11)');
+  function blackHoleBackdrop(x, y, radius, light, t) {
+    var pulse = 0.94 + 0.06 * Math.sin(t * 1.1);
+    var h = radius * 4.4;
+    var g = ctx.createRadialGradient(x, y, radius * 0.52, x, y, h);
+    g.addColorStop(0, light ? 'rgba(135,52,24,.20)' : 'rgba(255,152,66,.26)');
+    g.addColorStop(.26, light ? 'rgba(177,73,30,.12)' : 'rgba(248,100,36,.14)');
+    g.addColorStop(.55, light ? 'rgba(140,60,30,.04)' : 'rgba(160,62,28,.05)');
     g.addColorStop(1, 'rgba(255,100,30,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, h, 0, Math.PI * 2); ctx.fill();
+
     ctx.save(); ctx.translate(x, y); ctx.rotate(-0.22);
-    for (var k = 0; k < 4; k++) {
-      ctx.beginPath(); ctx.ellipse(0, 0, radius * (1.65 + k * .27), radius * (.55 + k * .095), 0, 0, Math.PI * 2);
-      ctx.strokeStyle = light ? 'rgba(143,62,28,' + (.055 - k * .01) + ')' : 'rgba(255,132,58,' + (.065 - k * .012) + ')';
-      ctx.lineWidth = radius * (.12 + k * .04); ctx.stroke();
+
+    // Subtle Doppler-shifted ambient glow (cooler/brighter approaching left limb, warmer receding right limb)
+    var dg = ctx.createLinearGradient(-radius * 3.1, 0, radius * 3.1, 0);
+    dg.addColorStop(0, light ? 'rgba(65,108,195,.05)' : 'rgba(160,202,255,.09)');
+    dg.addColorStop(.45, light ? 'rgba(195,98,42,.08)' : 'rgba(255,168,90,.09)');
+    dg.addColorStop(1, light ? 'rgba(165,68,26,.02)' : 'rgba(255,106,42,.03)');
+    ctx.fillStyle = dg;
+    ctx.beginPath(); ctx.ellipse(0, 0, radius * 3.55, radius * 1.05, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Gravitational lensing: warped upper and lower light arches from the far side of the disk.
+    for (var l = 0; l < 3; l++) {
+      var lrx = radius * (1.16 + l * 0.14);
+      var lry = radius * (1.14 + l * 0.17);
+      var la = (0.28 - l * 0.08) * pulse;
+      var lg = ctx.createLinearGradient(-lrx, -lry, lrx, lry * 0.2);
+      lg.addColorStop(0, light ? 'rgba(232,158,92,' + (la * .9).toFixed(3) + ')' : 'rgba(220,235,255,' + (la * 1.1).toFixed(3) + ')');
+      lg.addColorStop(.45, light ? 'rgba(205,108,46,' + la.toFixed(3) + ')' : 'rgba(255,172,94,' + la.toFixed(3) + ')');
+      lg.addColorStop(1, light ? 'rgba(155,66,28,' + (la * .55).toFixed(3) + ')' : 'rgba(255,112,48,' + (la * .55).toFixed(3) + ')');
+      ctx.strokeStyle = lg;
+      ctx.lineWidth = radius * (0.095 + l * 0.055);
+      ctx.lineCap = 'round';
+      // Upper warped arch
+      ctx.beginPath(); ctx.ellipse(0, 0, lrx, lry, 0, Math.PI * 1.04, Math.PI * 1.96); ctx.stroke();
+      // Softer lower warped arch
+      ctx.globalAlpha = 0.62;
+      ctx.beginPath(); ctx.ellipse(0, 0, lrx * 0.99, lry * 0.88, 0, Math.PI * 0.08, Math.PI * 0.92); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    // Layered tilted accretion disk rings behind the shadow.
+    for (var k = 0; k < 5; k++) {
+      var rk = radius * (1.42 + k * .29);
+      var ryk = radius * (.44 + k * .095);
+      var ka = (0.095 - k * .014) * pulse;
+      var rg = ctx.createLinearGradient(-rk, 0, rk, 0);
+      rg.addColorStop(0, light ? 'rgba(92,120,185,' + (ka * .8).toFixed(3) + ')' : 'rgba(182,212,255,' + (ka * 1.1).toFixed(3) + ')');
+      rg.addColorStop(.42, light ? 'rgba(182,88,36,' + ka.toFixed(3) + ')' : 'rgba(255,158,78,' + ka.toFixed(3) + ')');
+      rg.addColorStop(1, light ? 'rgba(135,54,24,' + (ka * .5).toFixed(3) + ')' : 'rgba(255,98,38,' + (ka * .45).toFixed(3) + ')');
+      ctx.beginPath(); ctx.ellipse(0, 0, rk, ryk, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = rg;
+      ctx.lineWidth = radius * (.11 + k * .045); ctx.stroke();
     }
     ctx.restore();
   }
-  function blackHoleCore(x, y, radius, light) {
-    var g = ctx.createRadialGradient(x, y, radius * .82, x, y, radius * 1.48);
-    g.addColorStop(0, light ? 'rgba(11,10,15,1)' : 'rgba(0,0,3,1)');
-    g.addColorStop(.63, light ? 'rgba(11,10,15,1)' : 'rgba(0,0,3,1)');
-    g.addColorStop(.72, light ? 'rgba(246,238,218,.94)' : 'rgba(219,233,255,.95)');
-    g.addColorStop(.78, light ? 'rgba(238,150,76,.6)' : 'rgba(255,160,92,.62)');
-    g.addColorStop(.88, 'rgba(255,131,57,.10)');
-    g.addColorStop(1, 'rgba(255,131,57,0)');
+  function blackHoleCore(x, y, radius, light, t) {
+    var pulse = 0.94 + 0.06 * Math.sin(t * 1.8);
+    // Razor-sharp event horizon shadow with tight luminous photon edge hugging the horizon.
+    var g = ctx.createRadialGradient(x, y, 0, x, y, radius * 1.48);
+    g.addColorStop(0, light ? 'rgba(10,9,14,1)' : 'rgba(0,0,2,1)');
+    g.addColorStop(.64, light ? 'rgba(10,9,14,1)' : 'rgba(0,0,2,1)');
+    g.addColorStop(.685, light ? 'rgba(255,244,220,.95)' : 'rgba(244,246,255,.96)');
+    g.addColorStop(.725, light ? 'rgba(235,154,82,.68)' : 'rgba(255,176,102,.72)');
+    g.addColorStop(.84, light ? 'rgba(186,84,34,.14)' : 'rgba(255,126,52,.18)');
+    g.addColorStop(1, 'rgba(255,120,48,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, radius * 1.48, 0, Math.PI * 2); ctx.fill();
-    // A broken photon arc above the horizon, rather than a solid planetary ring.
+
+    // Crisp Einstein / photon ring hugging the horizon with Doppler asymmetry.
     ctx.save(); ctx.translate(x, y); ctx.rotate(-.22);
-    ctx.beginPath(); ctx.ellipse(0, 0, radius * 1.13, radius * 1.13, 0, Math.PI * 1.09, Math.PI * 1.87);
-    ctx.strokeStyle = light ? 'rgba(229,130,64,.54)' : 'rgba(255,206,132,.63)';
-    ctx.lineWidth = Math.max(1, radius * .022); ctx.shadowBlur = radius * .3;
-    ctx.shadowColor = light ? 'rgba(191,81,29,.3)' : 'rgba(255,131,49,.55)'; ctx.stroke();
+    var pr = ctx.createLinearGradient(-radius * 1.15, -radius * 0.4, radius * 1.15, radius * 0.4);
+    pr.addColorStop(0, light ? 'rgba(255,246,226,' + (.88 * pulse).toFixed(3) + ')' : 'rgba(220,238,255,' + (.94 * pulse).toFixed(3) + ')');
+    pr.addColorStop(.5, light ? 'rgba(238,154,78,' + (.75 * pulse).toFixed(3) + ')' : 'rgba(255,204,132,' + (.86 * pulse).toFixed(3) + ')');
+    pr.addColorStop(1, light ? 'rgba(196,96,42,' + (.42 * pulse).toFixed(3) + ')' : 'rgba(255,126,60,' + (.48 * pulse).toFixed(3) + ')');
+    ctx.strokeStyle = pr;
+    ctx.lineWidth = Math.max(1.1, radius * .026);
+    ctx.shadowBlur = radius * .34;
+    ctx.shadowColor = light ? 'rgba(205,96,38,.36)' : 'rgba(255,148,64,.62)';
+    ctx.beginPath(); ctx.ellipse(0, 0, radius * 1.02, radius * 1.02, 0, 0, Math.PI * 2); ctx.stroke();
+
+    // Second delicate upper photon crescent for sharper depth.
+    ctx.shadowBlur = radius * .18;
+    ctx.lineWidth = Math.max(.8, radius * .014);
+    ctx.strokeStyle = light ? 'rgba(255,248,232,.55)' : 'rgba(255,242,216,.68)';
+    ctx.beginPath(); ctx.ellipse(0, 0, radius * 1.09, radius * 1.12, 0, Math.PI * 1.06, Math.PI * 1.92); ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Subtle glowing foreground accretion bridge wrapping across the front of the shadow.
+    var fg = ctx.createLinearGradient(-radius * 2.2, 0, radius * 2.2, 0);
+    fg.addColorStop(0, 'rgba(255,160,80,0)');
+    fg.addColorStop(.22, light ? 'rgba(145,172,225,.24)' : 'rgba(196,222,255,.34)');
+    fg.addColorStop(.52, light ? 'rgba(232,144,74,.32)' : 'rgba(255,186,108,.40)');
+    fg.addColorStop(.78, light ? 'rgba(182,84,36,.18)' : 'rgba(255,118,52,.24)');
+    fg.addColorStop(1, 'rgba(255,100,40,0)');
+    ctx.strokeStyle = fg;
+    ctx.lineWidth = radius * .10;
+    ctx.beginPath(); ctx.ellipse(0, 0, radius * 2.15, radius * .54, 0, Math.PI * 0.04, Math.PI * 0.96); ctx.stroke();
+    ctx.lineWidth = Math.max(1, radius * .022);
+    ctx.strokeStyle = light ? 'rgba(255,242,214,.32)' : 'rgba(255,232,196,.44)';
+    ctx.beginPath(); ctx.ellipse(0, 0, radius * 2.02, radius * .48, 0, Math.PI * 0.12, Math.PI * 0.88); ctx.stroke();
     ctx.restore();
   }
   function build() {
@@ -2293,7 +3336,8 @@
     mobile = W < 900;
     canvas.width = W * DPR; canvas.height = H * DPR;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    N = reduce ? 700 : (mobile ? 900 : 1900);
+    var density = (window.__astraPrefs && window.__astraPrefs.density) || 1;
+    N = Math.round((reduce ? 700 : (mobile ? 900 : 1900)) * density);
     var serif = '300 SIZE "Noto Serif JP", serif';
     shapes = [galaxy(N), textPoints('日本', N, serif), fuji(N), sakura(N), planet(N), torii(N), accretionDisk(N), textPoints('END', N, '500 SIZE "Cormorant Garamond", serif')];
     galaxyPolar(); findGaps();
@@ -2305,7 +3349,7 @@
       drift: rand(0.35, 1.5) * (Math.random() < 0.85 ? 1 : -1),
       lift: rand(-0.35, 0.35),
       phase: Math.random() * Math.PI * 2, st: Math.random(), ry: Math.random(), side: i % 2 ? 1 : -1, sx: Math.random(), orb: rand(4, 14), spin: rand(0.5, 1.3) * (Math.random() < 0.5 ? 1 : -1),
-      temp: Math.random(), bright: Math.random() < 0.055
+      temp: Math.random(), bright: Math.random() < 0.055, calm: 0
     });
     bg = [];
     var nb = mobile ? 210 : 430;
@@ -2319,12 +3363,25 @@
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
   var arriveOn = false, arrive = 1; try { arriveOn = !reduce && !sessionStorage.getItem("astra-arrived"); if (arriveOn) { sessionStorage.setItem("astra-arrived", "1"); document.documentElement.classList.add("arriving"); arrive = 0; } } catch (e) {}
-  var lock = [], form = 0, flow = 0, flowV = 0, lastSY = window.scrollY, smoothP = 0, smoothSp = 0, gapC = 0, gaps = [], gal = [], meteors = [], nextMeteor = 7, mainEl = document.querySelector("main"), last = performance.now(), time = 0;
+  var lock = [], form = 0, flow = 0, flowV = 0, sbW = null, lastSY = window.scrollY, smoothP = 0, smoothSp = 0, gapC = 0, gaps = [], gal = [], meteors = [], nextMeteor = 7, mainEl = document.querySelector("main"), last = performance.now(), time = 0;
   function findGaps() { gaps = [].slice.call(document.querySelectorAll(".figure-gap")); }
   function galaxyPolar() { gal = shapes[0].map(function (s) { var yy = s[1] / 0.45; return [Math.hypot(s[0], yy), Math.atan2(yy, s[0])]; }); }
   function sstep(x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
   function stellarRGB(temp, light) {
-    if (light) return temp < .13 ? '137,63,31' : temp > .82 ? '39,73,145' : '48,52,82';
+    var th = document.documentElement.getAttribute('data-theme');
+    if (light || th === 'light') return temp < .13 ? '137,63,31' : temp > .82 ? '39,73,145' : '48,52,82';
+    if (th === 'sakura') {
+      if (temp < .18) return '255,158,192';
+      if (temp < .42) return '255,212,226';
+      if (temp > .82) return '255,208,148';
+      return '255,236,244';
+    }
+    if (th === 'aurora') {
+      if (temp < .18) return '110,231,200';
+      if (temp < .42) return '162,240,236';
+      if (temp > .84) return '132,202,255';
+      return '220,252,248';
+    }
     if (temp < .13) return '255,171,112';
     if (temp < .32) return '255,222,177';
     if (temp > .86) return '170,205,255';
@@ -2337,6 +3394,9 @@
     mouse.sx += (mouse.tx - mouse.sx) * (1 - Math.exp(-3 * dt));
     mouse.sy += (mouse.ty - mouse.sy) * (1 - Math.exp(-3 * dt));
     mouse.dx *= Math.exp(-19 * dt); mouse.dy *= Math.exp(-19 * dt);
+    var mdx = Math.max(-36, Math.min(36, mouse.pdx)), mdy = Math.max(-36, Math.min(36, mouse.pdy));
+    mouse.pdx = 0; mouse.pdy = 0;
+    var mSpeed = Math.hypot(mdx, mdy);
     ctx.clearRect(0, 0, W, H);
     if (arrive < 1) { arrive = Math.min(1, time / 1.3); }
 
@@ -2395,13 +3455,18 @@
     flowV += (rawV - flowV) * (1 - Math.exp(-3.2 * dt));
     if (!reduce) flow += (flowV + 10) * dt;
 
-    var baseScale = mobile ? Math.min(W, H) * 0.95 : Math.min(W * 0.55, H * 1.05);
-    var scale = (idx === K ? Math.min(W * (mobile ? .30 : .26), H * .62) : baseScale) * (1 + 0.015 * Math.sin(time * 0.7));
-    var cx = idx === 0 && !mobile ? W * 0.62 : W * 0.5, cy = H * 0.5, lcx = W * 0.5;
-    var A = shapes[idx], R = mobile ? 96 : 155, R2 = R * R;
+    var targetSbW = mobile ? 0 : (document.documentElement.classList.contains('sb-collapsed') ? 64 : 272);
+    if (sbW === null) sbW = targetSbW;
+    sbW += (targetSbW - sbW) * (1 - Math.exp(-9 * dt));
+    var availW = W - sbW, stageCX = sbW + availW * 0.5;
+    var baseScale = mobile ? Math.min(W, H) * 0.95 : Math.min(availW * 0.48, H * 0.95);
+    var scale = (idx === K ? Math.min(availW * (mobile ? .30 : .26), H * .62) : baseScale) * (1 + 0.015 * Math.sin(time * 0.7));
+    var cx = idx === 0 && !mobile ? sbW + availW * 0.6 : stageCX, cy = H * 0.5, lcx = stageCX;
+    var hoverMode = (window.__astraPrefs && window.__astraPrefs.hover) || 'normal';
+    var A = shapes[idx], R = hoverMode === 'calm' ? (mobile ? 72 : 115) : (mobile ? 96 : 155), R2 = R * R;
     var holeX = cx, holeY = cy, holeR = scale * .13, holeForm = idx === BH ? sstep((form - .28) / .58) : 0;
     var lightTheme = document.documentElement.getAttribute('data-theme') === 'light';
-    if (holeForm > 0.01) { ctx.save(); ctx.globalAlpha = holeForm; blackHoleBackdrop(holeX, holeY, holeR, lightTheme); ctx.restore(); }
+    if (holeForm > 0.01) { ctx.save(); ctx.globalAlpha = holeForm; blackHoleBackdrop(holeX, holeY, holeR, lightTheme, reduce ? 0 : time); ctx.restore(); }
     var nearDisk = [];
     var yaw = Math.sin(time * 0.25) * 0.05, cw = Math.cos(yaw), sw = Math.sin(yaw);
 
@@ -2410,9 +3475,20 @@
       if (idx === 0) { // galaxy keeps spinning, inner disc slightly ahead of the rim
         var q = gal[i], ang = q[1] + time * 0.14 + 0.35 * Math.sin(time * 0.3) * (1 - Math.min(1, q[0] / 0.62));
         x = Math.cos(ang) * q[0]; y = Math.sin(ang) * q[0] * 0.45;
-      } else if (idx === BH) { // Kepler-like orbital motion, faster near the event horizon
+      } else if (idx === BH) { // Kepler-like orbital motion with a subset gravitationally lensed over/under the shadow
         var disk = diskPoint(A[i], reduce ? 0 : time, scale);
         x = disk[0]; y = disk[1];
+        if (disk[2] < 0 && i % 4 === 0) {
+          var lSide = i % 8 === 0 ? -1 : 1;
+          var lr = 0.148 + (A[i][0] - 0.18) * 0.16;
+          var lx = x * 0.78;
+          if (Math.abs(lx) < lr * 0.99) {
+            var ly = lSide * Math.sqrt(Math.max(0, lr * lr - lx * lx)) * (lSide < 0 ? 1.04 : 0.88);
+            var tiltL = -0.22;
+            x = lx * Math.cos(tiltL) - ly * Math.sin(tiltL);
+            y = lx * Math.sin(tiltL) + ly * Math.cos(tiltL);
+          }
+        }
       } else { // formed figure: particles circle their home point
         x = A[i][0]; y = A[i][1];
         var th = time * p.spin + p.phase; ox = Math.cos(th) * p.orb; oy = Math.sin(th) * p.orb;
@@ -2420,45 +3496,85 @@
       var xs = cx + (x * cw - y * sw) * scale + ox, ys = cy + (x * sw + y * cw) * scale + oy;
       // loose state: two halves, one along each side, drifting with scroll
       var v = (((p.ry - flow * p.depth * 0.35 / H) % 1) + 1) % 1;
-      var xl = lcx + p.side * W * (0.30 + 0.20 * p.sx) + Math.sin(time * 0.3 + p.phase) * 18 + Math.sin(v * 9.4 + p.phase) * 26;
+      var xl = lcx + p.side * availW * (0.30 + 0.20 * p.sx) + Math.sin(time * 0.3 + p.phase) * 18 + Math.sin(v * 9.4 + p.phase) * 26;
       var yl = -0.1 * H + v * 1.2 * H;
       var fi = sstep(form * 1.45 - 0.45 * p.st);
       var px = xl + (xs - xl) * fi - mouse.sx * 4 * p.depth;
       var py = yl + (ys - yl) * fi + Math.sin(time * 0.6 + p.phase) * 1.4 - mouse.sy * 4 * p.depth;
       var wrapFade = 1 - (1 - fi) * Math.pow(Math.abs(2 * v - 1), 6);
 
-      // A wider, soft-edged wake briefly scatters nearby stars; the spring restores the figure.
+      // Hover physics controlled by Settings (Normal = original stubborn spring / Calm = gentle drag / Still = off).
       var dx = px + p.ox - mouse.x, dy = py + p.oy - mouse.y, d2 = dx * dx + dy * dy;
-      if (d2 < R2 && !reduce) {
-        var influence = Math.pow(1 - Math.sqrt(d2) / R, 2);
-        var distance = Math.max(1, Math.sqrt(d2));
-        p.vx += mouse.dx * influence * 10 * dt * 60 + dx / distance * influence * 140 * dt;
-        p.vy += mouse.dy * influence * 10 * dt * 60 + dy / distance * influence * 140 * dt;
+      var oDist = 0;
+      if (hoverMode === 'normal') {
+        if (d2 < R2 && !reduce) {
+          var dist = Math.max(1, Math.sqrt(d2));
+          var influence = Math.pow(1 - dist / R, 2);
+          p.vx += mouse.dx * influence * 10 * dt * 60 + dx / dist * influence * 140 * dt;
+          p.vy += mouse.dy * influence * 10 * dt * 60 + dy / dist * influence * 140 * dt;
+        }
+        p.vx += -p.ox * 19 * dt; p.vy += -p.oy * 19 * dt;
+        var dampN = Math.exp(-6 * dt); p.vx *= dampN; p.vy *= dampN;
+        p.ox = Math.max(-42, Math.min(42, p.ox + p.vx * dt));
+        p.oy = Math.max(-42, Math.min(42, p.oy + p.vy * dt));
+        oDist = Math.hypot(p.ox, p.oy);
+      } else {
+        if (hoverMode === 'calm' && d2 < R2 && mSpeed > 0.05 && !reduce) {
+          var inf = Math.pow(1 - Math.sqrt(d2) / R, 1.7);
+          var weight = 0.6 + (1 - p.depth / 1.35) * 0.65;
+          p.ox += mdx * inf * 0.85 * weight;
+          p.oy += mdy * inf * 0.85 * weight;
+          p.vx += mdx * inf * 3.2 * weight;
+          p.vy += mdy * inf * 3.2 * weight;
+          p.calm = Math.max(p.calm, Math.min(2.2, 0.55 + inf * 1.4));
+        }
+        if (p.calm > 0) p.calm = Math.max(0, p.calm - dt);
+        var returnPull = p.calm > 0 ? 0.22 + (1 - Math.min(1, p.calm)) * 0.85 : 1.85;
+        p.vx += -p.ox * returnPull * dt; p.vy += -p.oy * returnPull * dt;
+        var dampC = Math.exp(-3.6 * dt); p.vx *= dampC; p.vy *= dampC;
+        p.ox += p.vx * dt; p.oy += p.vy * dt;
+        oDist = Math.hypot(p.ox, p.oy);
+        var maxO = mobile ? 140 : 240;
+        if (oDist > maxO) { var sc = maxO / oDist; p.ox *= sc; p.oy *= sc; p.vx *= 0.6; p.vy *= 0.6; oDist = maxO; }
       }
-      p.vx += -p.ox * 19 * dt; p.vy += -p.oy * 19 * dt;
-      var damp = Math.exp(-6 * dt); p.vx *= damp; p.vy *= damp;
-      p.ox = Math.max(-42, Math.min(42, p.ox + p.vx * dt));
-      p.oy = Math.max(-42, Math.min(42, p.oy + p.vy * dt));
 
       var fx = px + p.ox, fy = py + p.oy;
       if (arrive < 1) { var la = sstep((arrive - p.st * .35) / .65), ea = p.phase * 3.1 + i, er = Math.hypot(W, H) * .62; fx = W * .5 + Math.cos(ea) * er + (fx - W * .5 - Math.cos(ea) * er) * la; fy = H * .5 + Math.sin(ea) * er + (fy - H * .5 - Math.sin(ea) * er) * la; }
+      var pStyle = (window.__astraPrefs && window.__astraPrefs.style) || 'stars';
       var tw = .7 + .3 * Math.sin(time * (0.65 + p.depth) + p.phase);
       var glint = Math.pow(Math.max(0, Math.sin(time * (0.9 + p.depth * .7) + p.phase * 1.7)), 9);
-      var alpha = (0.68 + .38 * tw + .28 * glint) * (0.82 + .18 * fi) * wrapFade;
+      var stirGlow = Math.min(1, oDist / 90) * 0.22;
+      var alpha = (0.68 + .38 * tw + .28 * glint + stirGlow) * (0.82 + .18 * fi) * wrapFade;
       if (idx === K) alpha *= .92 + .08 * Math.sin(time * .45 + p.phase);
-      var sz = p.size * (1 + .34 * glint), rgb = stellarRGB(p.temp, lightTheme);
+      var sz = p.size * (1 + .34 * glint + stirGlow * 0.6), rgb = stellarRGB(p.temp, lightTheme);
+      if (pStyle === 'petals') {
+        rgb = lightTheme ? (p.temp < .35 ? '194,78,112' : '168,94,126') : (p.temp < .32 ? '255,176,204' : (p.temp > .78 ? '255,222,232' : '255,204,224'));
+        sz *= 1.32;
+      } else if (pStyle === 'ember') {
+        rgb = lightTheme ? (p.temp < .4 ? '186,74,22' : '168,108,24') : (p.temp < .35 ? '255,126,64' : (p.temp > .75 ? '255,224,132' : '255,176,84'));
+        alpha *= .9 + .25 * Math.sin(time * (1.2 + p.depth * .8) + p.phase * 2.1);
+        sz *= 1.12;
+      } else if (pStyle === 'shards') {
+        rgb = lightTheme ? (p.temp < .5 ? '42,68,136' : '74,88,128') : (p.temp < .35 ? '168,218,255' : (p.temp > .78 ? '235,244,255' : '198,212,255'));
+        sz *= 1.28;
+      }
       // The denser galactic nucleus reads brighter without turning into a solid light source.
       var core = idx === 0 ? Math.pow(Math.max(0, 1 - gal[i][0] / .20), 1.5) * fi : 0;
       alpha *= 1 + .32 * core;
       sz *= 1 + .30 * core;
-      if (idx === BH) {
+      var bhBlend = idx === BH ? sstep((fi - 0.08) / 0.85) : 0;
+      if (bhBlend > 0.001) {
         var orbitalR = A[i][0], approaching = .5 + .5 * Math.cos(A[i][1] + time * .46 / Math.pow(orbitalR / .3, 1.42) + .8);
-        // Doppler beaming: gas swinging toward the viewer is brighter and blue-shifted.
+        // Doppler beaming: smoothly blended by bhBlend so particles never snap bright/dim on scroll.
         var shift = Math.pow(approaching, 1.7);
         var ca = lightTheme ? [150, 63, 26] : [255, 145, 70], cb = lightTheme ? [61, 105, 197] : [172, 206, 255];
-        rgb = Math.round(ca[0] + (cb[0] - ca[0]) * shift) + ',' + Math.round(ca[1] + (cb[1] - ca[1]) * shift) + ',' + Math.round(ca[2] + (cb[2] - ca[2]) * shift);
-        alpha *= (lightTheme ? .95 : 1.3) * (.5 + approaching * .62 + .25 * shift);
-        sz *= 1.2 + .6 * (1 - orbitalR) + .55 * shift;
+        var baseC = rgb.split(',');
+        var tr = ca[0] + (cb[0] - ca[0]) * shift, tg = ca[1] + (cb[1] - ca[1]) * shift, tb = ca[2] + (cb[2] - ca[2]) * shift;
+        rgb = Math.round(+baseC[0] + (tr - +baseC[0]) * bhBlend) + ',' + Math.round(+baseC[1] + (tg - +baseC[1]) * bhBlend) + ',' + Math.round(+baseC[2] + (tb - +baseC[2]) * bhBlend);
+        var bhAlphaMul = (lightTheme ? .95 : 1.3) * (.5 + approaching * .62 + .25 * shift);
+        var bhSizeMul = 1.2 + .6 * (1 - orbitalR) + .55 * shift;
+        alpha *= 1 + (bhAlphaMul - 1) * bhBlend;
+        sz *= 1 + (bhSizeMul - 1) * bhBlend;
       }
       var sb = 4 * fi * (1 - fi);
       if (sb > 0.2) {
@@ -2483,25 +3599,63 @@
         ctx.lineTo(fx, fy); ctx.stroke();
       }
       var ha = Math.min(1, alpha);
-      ctx.fillStyle = 'rgba(' + rgb + ',' + (ha * (.06 + .12 * glint + .10 * core)).toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(fx, fy, sz * (2.7 + 2.3 * glint), 0, 6.2832); ctx.fill();
-      ctx.fillStyle = 'rgba(' + rgb + ',' + ha.toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(fx, fy, Math.max(.32, sz), 0, 6.2832); ctx.fill();
-      if (p.bright && fi > .42 && idx !== BH) {
-        ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * .23).toFixed(3) + ')';
-        ctx.lineWidth = .55; var span = sz * 3.8;
-        ctx.beginPath(); ctx.moveTo(fx - span, fy); ctx.lineTo(fx + span, fy);
-        ctx.moveTo(fx, fy - span); ctx.lineTo(fx, fy + span); ctx.stroke();
-        ctx.fillStyle = 'rgba(' + rgb + ',' + (alpha * .095).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(fx, fy, sz * 5, 0, 6.2832); ctx.fill();
+      var spikeFade = 1 - bhBlend;
+      if (pStyle === 'petals') {
+        var pRot = p.phase + time * p.spin * 0.65;
+        ctx.save();
+        ctx.translate(fx, fy);
+        ctx.rotate(pRot);
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (ha * .12).toFixed(3) + ')';
+        ctx.beginPath(); ctx.ellipse(0, 0, sz * 2.4, sz * 1.25, 0, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (ha * .88).toFixed(3) + ')';
+        ctx.beginPath(); ctx.ellipse(0, 0, Math.max(.7, sz * 1.75), Math.max(.42, sz * .86), 0, 0, 6.2832); ctx.fill();
+        ctx.restore();
+      } else if (pStyle === 'ember') {
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (ha * (.10 + .12 * glint + .08 * core)).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(fx, fy, sz * (4.1 + 1.8 * glint), 0, 6.2832); ctx.fill();
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (ha * .28).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(fx, fy, sz * 2.0, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = 'rgba(' + (lightTheme ? rgb : '255,244,218') + ',' + Math.min(1, ha * .96).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(fx, fy, Math.max(.35, sz * .88), 0, 6.2832); ctx.fill();
+      } else if (pStyle === 'shards') {
+        var sRot = p.phase * 1.3 + time * p.spin * 0.4;
+        var shW = Math.max(.75, sz * 1.1), shH = Math.max(1.1, sz * 1.85);
+        ctx.save();
+        ctx.translate(fx, fy);
+        ctx.rotate(sRot);
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (ha * .12).toFixed(3) + ')';
+        ctx.beginPath(); ctx.moveTo(0, -shH * 1.45); ctx.lineTo(shW * 1.45, 0); ctx.lineTo(0, shH * 1.45); ctx.lineTo(-shW * 1.45, 0); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (ha * .88).toFixed(3) + ')';
+        ctx.beginPath(); ctx.moveTo(0, -shH); ctx.lineTo(shW, 0); ctx.lineTo(0, shH); ctx.lineTo(-shW, 0); ctx.closePath(); ctx.fill();
+        if (p.bright && fi > .42 && spikeFade > 0.02) {
+          ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * .45 * spikeFade).toFixed(3) + ')';
+          ctx.lineWidth = .6;
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else {
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (ha * (.06 + .12 * glint + .10 * core)).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(fx, fy, sz * (2.7 + 2.3 * glint), 0, 6.2832); ctx.fill();
+        ctx.fillStyle = 'rgba(' + rgb + ',' + ha.toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(fx, fy, Math.max(.32, sz), 0, 6.2832); ctx.fill();
+        if (p.bright && fi > .42 && spikeFade > 0.02) {
+          ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * .23 * spikeFade).toFixed(3) + ')';
+          ctx.lineWidth = .55; var span = sz * 3.8;
+          ctx.beginPath(); ctx.moveTo(fx - span, fy); ctx.lineTo(fx + span, fy);
+          ctx.moveTo(fx, fy - span); ctx.lineTo(fx, fy + span); ctx.stroke();
+          ctx.fillStyle = 'rgba(' + rgb + ',' + (alpha * .095 * spikeFade).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(fx, fy, sz * 5, 0, 6.2832); ctx.fill();
+        }
       }
     }
     if (holeForm > .01) {
-      ctx.save(); ctx.globalAlpha = holeForm; blackHoleCore(holeX, holeY, holeR, lightTheme);
+      ctx.save(); ctx.globalAlpha = holeForm; blackHoleCore(holeX, holeY, holeR, lightTheme, reduce ? 0 : time);
       for (var n = 0; n < nearDisk.length; n++) {
         var f = nearDisk[n];
-        if (Math.hypot(f[0] - holeX, f[1] - holeY) > holeR * .91) {
-          ctx.fillStyle = 'rgba(' + f[4] + ',' + (f[3] * .78).toFixed(3) + ')';
+        if (Math.hypot(f[0] - holeX, f[1] - holeY) > holeR * .90) {
+          ctx.fillStyle = 'rgba(' + f[4] + ',' + (f[3] * .26).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(f[0], f[1], f[2] * 2.1, 0, 6.2832); ctx.fill();
+          ctx.fillStyle = 'rgba(' + f[4] + ',' + Math.min(1, f[3] * .92).toFixed(3) + ')';
           ctx.beginPath(); ctx.arc(f[0], f[1], f[2], 0, 6.2832); ctx.fill();
         }
       }
@@ -2515,20 +3669,34 @@ window.__astra = { idx: idx, form: form, lock: lock.slice(0, gaps.length) };
 
   window.addEventListener('mousemove', function (ev) {
     if (lastPointer) {
-      mouse.dx = Math.max(-24, Math.min(24, ev.clientX - lastPointer.x));
-      mouse.dy = Math.max(-24, Math.min(24, ev.clientY - lastPointer.y));
+      var sx = Math.max(-28, Math.min(28, ev.clientX - lastPointer.x));
+      var sy = Math.max(-28, Math.min(28, ev.clientY - lastPointer.y));
+      mouse.dx = sx; mouse.dy = sy;
+      mouse.pdx += sx; mouse.pdy += sy;
     }
     lastPointer = { x: ev.clientX, y: ev.clientY };
     mouse.x = ev.clientX; mouse.y = ev.clientY;
     mouse.tx = ev.clientX / W - 0.5; mouse.ty = ev.clientY / H - 0.5;
   }, { passive: true });
-  window.addEventListener('mouseleave', function () { mouse.x = mouse.y = -9999; mouse.dx = mouse.dy = 0; lastPointer = null; });
+  window.addEventListener('mouseleave', function () { mouse.x = mouse.y = -9999; mouse.dx = mouse.dy = mouse.pdx = mouse.pdy = 0; lastPointer = null; });
   window.addEventListener('touchmove', function (ev) {
-    var t = ev.touches[0]; if (t) { mouse.x = t.clientX; mouse.y = t.clientY; mouse.dx = mouse.dy = 0; }
+    var t = ev.touches[0];
+    if (t) {
+      if (lastPointer) {
+        mouse.pdx += Math.max(-28, Math.min(28, t.clientX - lastPointer.x));
+        mouse.pdy += Math.max(-28, Math.min(28, t.clientY - lastPointer.y));
+      }
+      lastPointer = { x: t.clientX, y: t.clientY };
+      mouse.x = t.clientX; mouse.y = t.clientY; mouse.dx = mouse.dy = 0;
+    }
   }, { passive: true });
-  window.addEventListener('touchend', function () { mouse.x = mouse.y = -9999; });
+  window.addEventListener('touchend', function () { mouse.x = mouse.y = -9999; mouse.pdx = mouse.pdy = 0; lastPointer = null; });
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
   window.addEventListener('themechange', readColors);
+  window.addEventListener('settingschange', function (ev) {
+    readColors();
+    if (ev.detail && ev.detail.rebuild) build();
+  });
   if (reduce) window.addEventListener('scroll', function () { requestAnimationFrame(frame); }, { passive: true });
 
   readColors();
@@ -2599,16 +3767,127 @@ window.__astra = { idx: idx, form: form, lock: lock.slice(0, gaps.length) };
   });
 })();
 
-/* ── Theme toggle ── */
+/* ── Theme toggle & Settings popover ── */
 (function () {
-  var root = document.documentElement, btn = document.getElementById('themeBtn'); if (!btn) return;
-  function sync() { var l = root.getAttribute('data-theme') === 'light'; btn.setAttribute('aria-label', l ? 'Switch to dark theme' : 'Switch to light theme'); btn.title = btn.getAttribute('aria-label'); }
-  sync();
-  btn.addEventListener('click', function () {
-    var n = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    root.setAttribute('data-theme', n); try { localStorage.setItem('japan-plan-theme', n); } catch (e) {}
-    window.dispatchEvent(new CustomEvent('themechange', { detail: n })); sync();
+  var root = document.documentElement, themeBtn = document.getElementById('themeBtn');
+  var gear = document.getElementById('gearBtn'), pop = document.getElementById('settingsPop');
+  var closeBtn = document.getElementById('spClose'), resetBtn = document.getElementById('spReset');
+  var defaults = { theme: 'dark', font: 'astra', size: '15px', density: 1, hover: 'normal', style: 'stars', atmosphere: false };
+  var state = Object.assign({}, defaults);
+  try {
+    var saved = JSON.parse(localStorage.getItem('japan-plan-settings') || '{}');
+    if (saved.theme) state.theme = saved.theme;
+    else { var lt = localStorage.getItem('japan-plan-theme'); if (lt) state.theme = lt; }
+    if (saved.font) state.font = saved.font;
+    if (saved.size) state.size = saved.size;
+    if (saved.density !== undefined) state.density = Number(saved.density);
+    if (saved.hover && ['normal', 'calm', 'still'].indexOf(saved.hover) >= 0) state.hover = saved.hover;
+    if (saved.style) state.style = saved.style;
+    if (typeof saved.atmosphere === 'boolean') state.atmosphere = saved.atmosphere;
+  } catch (e) {}
+
+  function save() {
+    try {
+      localStorage.setItem('japan-plan-settings', JSON.stringify(state));
+      localStorage.setItem('japan-plan-theme', state.theme);
+    } catch (e) {}
+  }
+  function syncUI() {
+    if (themeBtn) {
+      var l = state.theme === 'light';
+      themeBtn.setAttribute('aria-label', l ? 'Switch to dark theme' : 'Switch to light theme');
+      themeBtn.title = themeBtn.getAttribute('aria-label');
+    }
+    if (!pop) return;
+    pop.querySelectorAll('[data-set-theme]').forEach(function (b) { b.classList.toggle('active', b.dataset.setTheme === state.theme); });
+    pop.querySelectorAll('[data-set-font]').forEach(function (b) { b.classList.toggle('active', b.dataset.setFont === state.font); });
+    pop.querySelectorAll('[data-set-size]').forEach(function (b) { b.classList.toggle('active', b.dataset.setSize === state.size); });
+    pop.querySelectorAll('[data-set-density]').forEach(function (b) { b.classList.toggle('active', Number(b.dataset.setDensity) === state.density); });
+    pop.querySelectorAll('[data-set-hover]').forEach(function (b) { b.classList.toggle('active', b.dataset.setHover === state.hover); });
+    pop.querySelectorAll('[data-set-style]').forEach(function (b) { b.classList.toggle('active', b.dataset.setStyle === state.style); });
+    pop.querySelectorAll('[data-set-atmosphere]').forEach(function (b) { b.classList.toggle('active', (b.dataset.setAtmosphere === 'on') === state.atmosphere); });
+  }
+  function apply(rebuild) {
+    root.setAttribute('data-theme', state.theme);
+    root.setAttribute('data-font', state.font);
+    root.style.setProperty('--body-size', state.size);
+    if (state.atmosphere) root.setAttribute('data-atmosphere', 'on');
+    else root.removeAttribute('data-atmosphere');
+    window.__astraPrefs = { density: state.density, hover: state.hover, style: state.style, atmosphere: state.atmosphere };
+    save(); syncUI();
+    window.dispatchEvent(new CustomEvent('themechange', { detail: state.theme }));
+    window.dispatchEvent(new CustomEvent('settingschange', { detail: { rebuild: !!rebuild } }));
+  }
+  function setOpen(open) {
+    if (!pop || !gear) return;
+    pop.classList.toggle('open', open);
+    pop.setAttribute('aria-hidden', String(!open));
+    gear.setAttribute('aria-expanded', String(open));
+  }
+
+  /* Chapter-linked atmosphere scroll observer (active only when enabled) */
+  var CHAPTER_MAP = {
+    about: 'foundation', academic: 'foundation', jlpt: 'foundation', roadmap: 'foundation', timeline: 'foundation',
+    financial: 'money', tuition: 'money', monthly: 'money', projection: 'money', scholarships: 'money', mext: 'money', eju: 'money',
+    visa: 'japan', dorm: 'japan', work: 'japan', firstweek: 'japan', saving: 'japan', kyoto: 'japan',
+    after: 'future', pr: 'future', fears: 'future', quickref: 'future', now: 'future'
+  };
+  var chapterSections = Array.prototype.slice.call(document.querySelectorAll('main .section[id]')).filter(function (s) { return CHAPTER_MAP[s.id]; });
+  var atmoTick = false;
+  function updateChapter() {
+    atmoTick = false;
+    if (!state.atmosphere) { root.removeAttribute('data-chapter'); return; }
+    var triggerY = window.innerHeight * 0.42;
+    var active = '';
+    for (var i = 0; i < chapterSections.length; i++) {
+      if (chapterSections[i].getBoundingClientRect().top <= triggerY) active = CHAPTER_MAP[chapterSections[i].id];
+      else break;
+    }
+    if (active) {
+      if (root.getAttribute('data-chapter') !== active) root.setAttribute('data-chapter', active);
+    } else if (root.hasAttribute('data-chapter')) {
+      root.removeAttribute('data-chapter');
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!state.atmosphere || atmoTick) return;
+    atmoTick = true;
+    requestAnimationFrame(updateChapter);
+  }, { passive: true });
+  window.addEventListener('settingschange', updateChapter);
+  if (state.atmosphere) root.setAttribute('data-atmosphere', 'on');
+  updateChapter();
+
+  syncUI();
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    state.theme = state.theme === 'light' ? 'dark' : 'light';
+    apply(false);
   });
+  if (gear && pop) {
+    gear.addEventListener('click', function (ev) { ev.stopPropagation(); setOpen(!pop.classList.contains('open')); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
+    pop.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('button'); if (!btn) return;
+      if (btn.dataset.setTheme) { state.theme = btn.dataset.setTheme; apply(false); }
+      else if (btn.dataset.setFont) { state.font = btn.dataset.setFont; apply(false); }
+      else if (btn.dataset.setSize) { state.size = btn.dataset.setSize; apply(false); }
+      else if (btn.dataset.setDensity) { state.density = Number(btn.dataset.setDensity); apply(true); }
+      else if (btn.dataset.setHover) { state.hover = btn.dataset.setHover; apply(false); }
+      else if (btn.dataset.setStyle) { state.style = btn.dataset.setStyle; apply(false); }
+      else if (btn.dataset.setAtmosphere) { state.atmosphere = btn.dataset.setAtmosphere === 'on'; apply(false); }
+    });
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      var needRebuild = state.density !== defaults.density;
+      state = Object.assign({}, defaults);
+      apply(needRebuild);
+    });
+    document.addEventListener('click', function (ev) {
+      if (pop.classList.contains('open') && !pop.contains(ev.target) && ev.target !== gear && !gear.contains(ev.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && pop.classList.contains('open')) setOpen(false);
+    });
+  }
 })();
 /* ── Download this plan ── */
 (function () {
@@ -2674,6 +3953,420 @@ window.__astra = { idx: idx, form: form, lock: lock.slice(0, gaps.length) };
     });
   }, { threshold: .4 });
   cells.forEach(function (c) { io.observe(c); });
+})();
+/* ── Smart tables & back-to-top ── */
+(function () {
+  var numRe = /^([+\-−~≈]?\s*[¥৳₹$€]?\s*[\d,.]+(?:\s*[–—\-]\s*[¥৳₹$€]?\s*[\d,.]+)?\s*(?:%|h\/week|days?|months?|years?)?)$/i;
+  document.querySelectorAll('.table-wrap table').forEach(function (tbl) {
+    var heads = [].slice.call(tbl.querySelectorAll('thead th'));
+    var labels = heads.map(function (th) { return th.textContent.replace(/\s+/g, ' ').trim(); });
+    var colStats = heads.map(function () { return { total: 0, numeric: 0 }; });
+    var rows = tbl.querySelectorAll('tbody tr');
+    rows.forEach(function (tr) {
+      var cells = tr.children, col = 0;
+      for (var i = 0; i < cells.length; i++) {
+        var td = cells[i], span = parseInt(td.getAttribute('colspan') || '1', 10);
+        if (span === 1 && labels[col]) td.setAttribute('data-label', labels[col]);
+        var txt = td.textContent.replace(/\s+/g, ' ').trim();
+        var firstLine = (td.innerText || txt).split('\n')[0].trim();
+        if (span === 1 && colStats[col] && txt && txt !== '—') {
+          colStats[col].total++;
+          if (numRe.test(firstLine) && /\d/.test(firstLine)) colStats[col].numeric++;
+        }
+        if (span === 1 && tbl.closest('#projection') && col > 0) {
+          if (/^[+]/.test(firstLine)) td.classList.add('pos');
+          else if (/^[−\-]/.test(firstLine)) td.classList.add('neg');
+        }
+        col += span;
+      }
+    });
+    colStats.forEach(function (st, idx) {
+      if (st.total > 0 && st.numeric / st.total >= 0.6) {
+        if (heads[idx]) heads[idx].classList.add('num');
+        rows.forEach(function (tr) {
+          var c = 0, cells = tr.children;
+          for (var i = 0; i < cells.length; i++) {
+            var td = cells[i], span = parseInt(td.getAttribute('colspan') || '1', 10);
+            if (span === 1 && c === idx) td.classList.add('num');
+            c += span;
+          }
+        });
+      }
+    });
+  });
+
+  var topBtn = document.getElementById('topBtn');
+  if (topBtn) {
+    function syncTop() { topBtn.classList.toggle('on', window.scrollY > window.innerHeight * 0.85); }
+    window.addEventListener('scroll', syncTop, { passive: true });
+    syncTop();
+    topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+})();
+</script>
+<style>.yt{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 6px}.yt button{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 13px;border:1px solid var(--line2);border-radius:999px;background:var(--glass);color:var(--text2);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .2s,color .2s,background .2s}.yt button:hover{border-color:var(--ink2);color:var(--ink)}.yt button[aria-pressed="true"]{background:var(--blue-bg);border-color:var(--ink2);color:var(--ink)}html:not(.show5) .y5{display:none}html.show5 .y3{display:none}</style>
+<script>(function(){var b=document.querySelectorAll('.yt button');function set(f){document.documentElement.classList.toggle('show5',f);b.forEach(function(x){x.setAttribute('aria-pressed',(x.dataset.y==='5')===f)})}b.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.y==='5')})});set(false)})();</script>
+<script>
+(function () {
+  var panel = document.getElementById('budgetCalc');
+  if (!panel) return;
+  var BASE_COST = 1118600;
+  var TUITION_CUT = 117300;
+  var JASSO_YEAR = 576000;
+  var ADV_ADMISSION = 84600;
+  var SALARIES = { kosen: 235500, bach: 262300, dev25: 404000, devAll: 482000 };
+
+  var elHours = document.getElementById('calcHours');
+  var elWage = document.getElementById('calcWage');
+  var elFx = document.getElementById('calcFx');
+  var elHoliday = document.getElementById('calcHoliday');
+  var elCut = document.getElementById('calcCut');
+  var elJasso = document.getElementById('calcJasso');
+  var elReset = document.getElementById('calcReset');
+  var presetBtns = panel.querySelectorAll('[data-calc-preset]');
+  var horizonBtns = panel.querySelectorAll('[data-calc-y]');
+
+  var elHoursVal = document.getElementById('calcHoursVal');
+  var elWageVal = document.getElementById('calcWageVal');
+  var elFxVal = document.getElementById('calcFxVal');
+  var elYearNet = document.getElementById('calcYearNet');
+  var elYearNetBdt = document.getElementById('calcYearNetBdt');
+  var elSpanLabel = document.getElementById('calcSpanLabel');
+  var elSpanNet = document.getElementById('calcSpanNet');
+  var elSpanSub = document.getElementById('calcSpanSub');
+  var elBreakEven = document.getElementById('calcBreakEven');
+  var elBreakEvenSub = document.getElementById('calcBreakEvenSub');
+  var elCoveragePct = document.getElementById('calcCoveragePct');
+  var elBreakdown = document.getElementById('calcBreakdown');
+  var elMeterRight = document.getElementById('calcMeterRight');
+  var elFill = document.getElementById('calcFill');
+  var elSalFx = document.getElementById('calcSalFx');
+  var elSalKosen = document.getElementById('calcSalKosen');
+  var elSalBach = document.getElementById('calcSalBach');
+  var elSalDev25 = document.getElementById('calcSalDev25');
+  var elSalDevAll = document.getElementById('calcSalDevAll');
+  var elPayback = document.getElementById('calcPaybackNote');
+
+  function fmtNum(n) { return Math.round(Math.abs(n)).toLocaleString('en-US'); }
+  function fmtSigned(n, sym) {
+    var r = Math.round(n);
+    return (r < 0 ? '−' : r > 0 ? '+' : '') + sym + Math.abs(r).toLocaleString('en-US');
+  }
+  function fmtBdtRound(n) { return '~৳' + (Math.round(n / 100) * 100).toLocaleString('en-US'); }
+
+  function update() {
+    var hrs = Number(elHours.value);
+    var wage = Number(elWage.value);
+    var fx = Number(elFx.value);
+    var useHoliday = elHoliday.getAttribute('aria-pressed') === 'true';
+    var useCut = elCut.getAttribute('aria-pressed') === 'true';
+    var useJasso = elJasso.getAttribute('aria-pressed') === 'true';
+    var is5 = document.documentElement.classList.contains('show5');
+    var years = is5 ? 5 : 3;
+
+    var aidYear = (useCut ? TUITION_CUT : 0) + (useJasso ? JASSO_YEAR : 0);
+    var effCost = BASE_COST - aidYear;
+    var annualHours = useHoliday ? (40 * hrs + 12 * 40) : (52 * hrs);
+    var workIncome = annualHours * wage;
+    var totalIn = workIncome + aidYear;
+    var yearNet = workIncome - effCost;
+    var spanNet = yearNet * years - (is5 ? ADV_ADMISSION : 0);
+
+    elHoursVal.textContent = hrs + ' h/week' + (useHoliday ? ' (+40h hol.)' : '');
+    elWageVal.textContent = '¥' + wage.toLocaleString('en-US') + ' / hr';
+    elFxVal.textContent = fx.toFixed(2) + ' BDT';
+
+    presetBtns.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', Number(btn.dataset.calcPreset) === hrs ? 'true' : 'false');
+    });
+    horizonBtns.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', ((btn.dataset.calcY === '5') === is5) ? 'true' : 'false');
+    });
+
+    elYearNet.textContent = fmtSigned(yearNet, '¥');
+    elYearNet.className = 'calc-stat-v ' + (yearNet >= 0 ? 'pos' : 'neg');
+    elYearNetBdt.textContent = fmtSigned(yearNet * fx, '৳');
+
+    elSpanLabel.textContent = years + '-Year Total';
+    elSpanNet.textContent = fmtSigned(spanNet, '¥');
+    elSpanNet.className = 'calc-stat-v ' + (spanNet >= 0 ? 'pos' : 'neg');
+    elSpanSub.textContent = fmtSigned(spanNet * fx, '৳') + (is5 ? ' (incl. ¥84,600 adm.)' : '');
+
+    var neededHrs;
+    if (effCost <= 0) {
+      elBreakEven.textContent = 'Covered';
+      elBreakEven.className = 'calc-stat-v pos';
+      elBreakEvenSub.textContent = 'aid covers yearly costs';
+    } else if (useHoliday) {
+      neededHrs = (effCost / wage - 480) / 40;
+      if (neededHrs <= 0) {
+        elBreakEven.textContent = '0 h term';
+        elBreakEven.className = 'calc-stat-v pos';
+        elBreakEvenSub.textContent = '40h holidays alone cover it';
+      } else {
+        elBreakEven.textContent = neededHrs.toFixed(1) + ' h/wk';
+        elBreakEven.className = 'calc-stat-v ' + (neededHrs > 28 ? 'neg' : 'gold');
+        elBreakEvenSub.textContent = neededHrs > 28 ? 'above 28h/wk legal term cap' : 'term wks (+40h holidays)';
+      }
+    } else {
+      neededHrs = effCost / (52 * wage);
+      elBreakEven.textContent = neededHrs.toFixed(1) + ' h/wk';
+      elBreakEven.className = 'calc-stat-v ' + (neededHrs > 28 ? 'neg' : 'gold');
+      elBreakEvenSub.textContent = neededHrs > 28 ? 'above 28h/wk legal cap' : 'to hit ¥0 each year';
+    }
+
+    var pct = Math.round((totalIn / BASE_COST) * 100);
+    elCoveragePct.textContent = pct + '%';
+    elCoveragePct.className = 'calc-stat-v ' + (pct >= 100 ? 'pos' : '');
+    elBreakdown.textContent = '¥' + fmtNum(totalIn) + ' vs ¥' + fmtNum(BASE_COST);
+    elMeterRight.textContent = '¥' + fmtNum(totalIn) + ' / ¥' + fmtNum(BASE_COST);
+    elFill.style.width = Math.min(100, Math.max(0, (totalIn / BASE_COST) * 100)) + '%';
+    elFill.classList.toggle('covered', totalIn >= BASE_COST);
+
+    elSalFx.textContent = fx.toFixed(2);
+    elSalKosen.textContent = fmtBdtRound(SALARIES.kosen * fx);
+    elSalBach.textContent = fmtBdtRound(SALARIES.bach * fx);
+    elSalDev25.textContent = fmtBdtRound(SALARIES.dev25 * fx);
+    elSalDevAll.textContent = fmtBdtRound(SALARIES.devAll * fx);
+
+    var startPay = is5 ? SALARIES.bach : SALARIES.kosen;
+    var pathLabel = is5 ? 'Bachelor’s' : 'KOSEN';
+    if (spanNet >= 0) {
+      elPayback.innerHTML = '<strong>Break-even reached during study:</strong> estimated ' + years + '-year surplus of <strong>' + fmtSigned(spanNet, '¥') + '</strong> (' + fmtSigned(spanNet * fx, '৳') + ') before your first full-time paycheck.';
+    } else {
+      var deficit = Math.abs(spanNet);
+      var grossMonths = (deficit / startPay).toFixed(1);
+      elPayback.innerHTML = '<strong>' + years + '-year gap:</strong> ¥' + fmtNum(deficit) + ' (≈ <strong>' + grossMonths + ' months</strong> of gross starting ' + pathLabel + ' pay at ¥' + fmtNum(startPay) + '/mo; does not include taxes, setup, or flights).';
+    }
+  }
+
+  [elHours, elWage, elFx].forEach(function (inp) { inp.addEventListener('input', update); });
+  [elHoliday, elCut, elJasso].forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      update();
+    });
+  });
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      elHours.value = btn.dataset.calcPreset;
+      update();
+    });
+  });
+  horizonBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.querySelector('.yt button[data-y="' + btn.dataset.calcY + '"]');
+      if (target) target.click();
+      update();
+    });
+  });
+  elReset.addEventListener('click', function () {
+    elHours.value = '14';
+    elWage.value = '1180';
+    elFx.value = '0.77';
+    elHoliday.setAttribute('aria-pressed', 'false');
+    elCut.setAttribute('aria-pressed', 'false');
+    elJasso.setAttribute('aria-pressed', 'false');
+    update();
+  });
+
+  if (window.MutationObserver) {
+    new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  }
+  update();
+})();
+</script>
+<script>
+/* ── Phase D: Interactive Constellation Roadmap & Orbital Prep Timeline ── */
+(function () {
+  var rmShell = document.getElementById('roadmapConstel');
+  if (rmShell) {
+    var RM_DATA = [
+      { roman: 'I', period: 'Year 1–2', actions: 'Learn Japanese (JLPT N5 → N3) + Study Diploma hard', goal: 'Build N2 foundation; CGPA 3.7+' },
+      { roman: 'II', period: 'Year 3', actions: 'Complete JLPT N2 + finish Diploma + secure CGPA 3.5+', goal: 'MEXT core preparation complete' },
+      { roman: 'III', period: 'End of Year 3', actions: '1st MEXT application (JLPT N2 + CGPA 3.5+)', goal: 'Take the chance early' },
+      { roman: 'IV', period: 'Year 4', actions: 'Wait for MEXT result + if unsuccessful: start EJU + IELTS prep', goal: 'Backup plan ready' },
+      { roman: 'V', period: 'End of Year 4', actions: 'If MEXT failed: reapply with EJU + IELTS + stronger profile', goal: 'Even stronger application' }
+    ];
+    var rmNodes = rmShell.querySelectorAll('[data-rm-idx]');
+    var rmLine = document.getElementById('rmLineLit');
+    var rmMeta = document.getElementById('rmMeta');
+    var rmStepTag = document.getElementById('rmStepTag');
+    var rmTitle = document.getElementById('rmTitle');
+    var rmActions = document.getElementById('rmActions');
+    var rmGoal = document.getElementById('rmGoal');
+    var rmPrev = document.getElementById('rmPrev');
+    var rmNext = document.getElementById('rmNext');
+    var rmToggleAll = document.getElementById('rmToggleAll');
+    var rmDetail = document.getElementById('rmDetail');
+    var rmIdx = 0;
+
+    /* Compute exact polyline segment lengths so lit path lands precisely on each star */
+    var rmPts = [[100,122],[300,66],[500,108],[700,54],[900,84]];
+    var rmCum = [0];
+    for (var i = 1; i < rmPts.length; i++) {
+      var dx = rmPts[i][0] - rmPts[i - 1][0], dy = rmPts[i][1] - rmPts[i - 1][1];
+      rmCum.push(rmCum[i - 1] + Math.sqrt(dx * dx + dy * dy));
+    }
+    var rmTotalLen = rmCum[rmCum.length - 1];
+    if (rmLine) {
+      rmLine.style.strokeDasharray = rmTotalLen + ' ' + rmTotalLen;
+    }
+
+    function setRm(idx, animate) {
+      rmIdx = Math.max(0, Math.min(RM_DATA.length - 1, idx));
+      var d = RM_DATA[rmIdx];
+      rmNodes.forEach(function (btn, j) {
+        var active = j === rmIdx;
+        btn.classList.toggle('is-active', active);
+        btn.classList.toggle('is-past', j < rmIdx);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      if (rmLine) {
+        rmLine.style.strokeDashoffset = String(rmTotalLen - rmCum[rmIdx]);
+      }
+      rmMeta.textContent = 'Stage ' + (rmIdx + 1) + ' of ' + RM_DATA.length;
+      rmStepTag.textContent = 'Milestone ' + d.roman + ' of V';
+      rmTitle.textContent = d.period;
+      rmActions.textContent = d.actions;
+      rmGoal.textContent = d.goal;
+      rmPrev.disabled = rmIdx === 0;
+      rmPrev.style.opacity = rmIdx === 0 ? '.4' : '1';
+      rmNext.disabled = rmIdx === RM_DATA.length - 1;
+      rmNext.style.opacity = rmIdx === RM_DATA.length - 1 ? '.4' : '1';
+      if (animate && rmDetail && !rmShell.classList.contains('show-all')) {
+        rmDetail.style.animation = 'none';
+        void rmDetail.offsetWidth;
+        rmDetail.style.animation = '';
+      }
+    }
+
+    rmNodes.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (rmShell.classList.contains('show-all')) {
+          rmShell.classList.remove('show-all');
+          rmToggleAll.setAttribute('aria-pressed', 'false');
+          rmToggleAll.textContent = 'View all';
+        }
+        setRm(Number(btn.dataset.rmIdx), true);
+      });
+      btn.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowRight') { ev.preventDefault(); setRm((rmIdx + 1) % RM_DATA.length, true); rmNodes[rmIdx].focus(); }
+        else if (ev.key === 'ArrowLeft') { ev.preventDefault(); setRm((rmIdx - 1 + RM_DATA.length) % RM_DATA.length, true); rmNodes[rmIdx].focus(); }
+      });
+    });
+    rmPrev.addEventListener('click', function () { setRm(rmIdx - 1, true); });
+    rmNext.addEventListener('click', function () { setRm(rmIdx + 1, true); });
+    rmToggleAll.addEventListener('click', function () {
+      var on = !rmShell.classList.contains('show-all');
+      rmShell.classList.toggle('show-all', on);
+      rmToggleAll.setAttribute('aria-pressed', String(on));
+      rmToggleAll.textContent = on ? 'Focus view' : 'View all';
+    });
+    rmShell.querySelectorAll('[data-rm-pick]').forEach(function (item) {
+      item.addEventListener('click', function () {
+        rmShell.classList.remove('show-all');
+        rmToggleAll.setAttribute('aria-pressed', 'false');
+        rmToggleAll.textContent = 'View all';
+        setRm(Number(item.dataset.rmPick), true);
+      });
+    });
+    setRm(0, false);
+  }
+
+  /* Orbital Preparation Timeline with persistent checklist progress */
+  var prepShell = document.getElementById('prepOrbit');
+  if (prepShell) {
+    var CHECK_KEY = 'japan-plan-prep-checks';
+    var checked = {};
+    try { checked = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}') || {}; } catch (e) { checked = {}; }
+    var orbNodes = prepShell.querySelectorAll('[data-orb-idx]');
+    var orbPanels = prepShell.querySelectorAll('[data-orb-panel]');
+    var taskBtns = prepShell.querySelectorAll('[data-check-id]');
+    var progEl = document.getElementById('prepProgress');
+    var barFill = document.getElementById('prepBarFill');
+    var resetBtn = document.getElementById('prepResetChecks');
+    var toggleAllBtn = document.getElementById('prepToggleAll');
+    var orbIdx = 0;
+
+    function saveChecks() {
+      try { localStorage.setItem(CHECK_KEY, JSON.stringify(checked)); } catch (e) {}
+    }
+
+    function syncProgress() {
+      var totalAll = taskBtns.length, doneAll = 0;
+      orbPanels.forEach(function (panel, pIdx) {
+        var pts = panel.querySelectorAll('[data-check-id]');
+        var done = 0;
+        pts.forEach(function (tb) {
+          var isOn = !!checked[tb.dataset.checkId];
+          tb.classList.toggle('is-checked', isOn);
+          tb.setAttribute('aria-pressed', String(isOn));
+          if (isOn) done++;
+        });
+        doneAll += done;
+        var countEl = prepShell.querySelector('[data-orb-count="' + pIdx + '"]');
+        var metaEl = prepShell.querySelector('[data-orb-pmeta="' + pIdx + '"]');
+        if (countEl) countEl.textContent = done + '/' + pts.length;
+        if (metaEl) metaEl.textContent = done + ' / ' + pts.length + ' done';
+        if (orbNodes[pIdx]) orbNodes[pIdx].classList.toggle('is-done', done === pts.length && pts.length > 0);
+      });
+      if (progEl) progEl.innerHTML = '<strong>' + doneAll + '</strong> / ' + totalAll + ' complete';
+      if (barFill) barFill.style.width = (totalAll ? (doneAll / totalAll) * 100 : 0) + '%';
+      if (resetBtn) resetBtn.hidden = doneAll === 0;
+    }
+
+    function setOrb(idx) {
+      orbIdx = Math.max(0, Math.min(orbPanels.length - 1, idx));
+      orbNodes.forEach(function (btn, j) {
+        var active = j === orbIdx;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      orbPanels.forEach(function (panel, j) {
+        panel.classList.toggle('is-active', j === orbIdx);
+      });
+    }
+
+    orbNodes.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (prepShell.classList.contains('show-all')) {
+          prepShell.classList.remove('show-all');
+          toggleAllBtn.setAttribute('aria-pressed', 'false');
+          toggleAllBtn.textContent = 'Show all';
+        }
+        setOrb(Number(btn.dataset.orbIdx));
+      });
+      btn.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowRight') { ev.preventDefault(); setOrb((orbIdx + 1) % orbPanels.length); orbNodes[orbIdx].focus(); }
+        else if (ev.key === 'ArrowLeft') { ev.preventDefault(); setOrb((orbIdx - 1 + orbPanels.length) % orbPanels.length); orbNodes[orbIdx].focus(); }
+      });
+    });
+    prepShell.querySelectorAll('[data-orb-go]').forEach(function (btn) {
+      btn.addEventListener('click', function () { setOrb(Number(btn.dataset.orbGo)); });
+    });
+    taskBtns.forEach(function (tb) {
+      tb.addEventListener('click', function () {
+        var id = tb.dataset.checkId;
+        if (checked[id]) delete checked[id];
+        else checked[id] = 1;
+        saveChecks(); syncProgress();
+      });
+    });
+    resetBtn.addEventListener('click', function () {
+      checked = {};
+      saveChecks(); syncProgress();
+    });
+    toggleAllBtn.addEventListener('click', function () {
+      var on = !prepShell.classList.contains('show-all');
+      prepShell.classList.toggle('show-all', on);
+      toggleAllBtn.setAttribute('aria-pressed', String(on));
+      toggleAllBtn.textContent = on ? 'Focus view' : 'Show all';
+    });
+
+    syncProgress();
+    setOrb(0);
+  }
 })();
 </script>
 </body>
